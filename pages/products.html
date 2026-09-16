@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm phòng - HomeStar</title>
+</head>
+<body>
+    <main>
+        <h1>Tìm phòng</h1>
+        <p>Chào mừng bạn đến với trang tìm phòng của chúng tôi!</p>
+        <section class="khu-vuc-tim-kiem">
+            <input type="text" class="o-tim-kiem"
+            placeholder="Nhập khu vực,địa chỉ, từ khóa,... bạn muốn tìm kiếm...">
+            <button type="button" class="nut-tim-kiem">
+                Tìm kiếm
+            </button>
+        </section>
+        <div class="bo-loc">
+            <h2>Bộ lọc</h2>
+            <h3>Xem theo khu vực</h3>
+                       <label>
+                <input type="checkbox" name="khu-vuc" value="ba-dinh">
+                Ba Đình
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="hoan-kiem">
+                Hoàn Kiếm
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="tay-ho">
+                Tây Hồ
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="long-bien">
+                Long Biên
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="cau-giay">
+                Cầu Giấy
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="đong-đa">
+                Đống Đa
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="hai-ba-trung">
+                Hai Bà Trưng
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="hoang-mai">
+                Hoàng Mai
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="thanh-xuan">
+                Thanh Xuân
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="nam-tu-liem">
+                Nam Từ Liêm
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="bac-tu-liem">  
+                Bắc Từ Liêm
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="ha-đong">
+                Hà Đông
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="thanh-tri">
+                Thanh Trì
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="gia-lam">
+                Gia Lâm
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="đong-anh">
+                Đông Anh
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="soc-son">
+                Sóc Sơn
+            </label>
+            <label> 
+                <input type="checkbox" name="khu-vuc" value="me-linh">
+                Mê Linh
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="thuong-tin">
+                Thường Tín  
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="phu-xuyen">
+                Phú Xuyên
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="thach-that">
+                Thạch Thất
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="quoc-oai">
+                Quốc Oai
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="chuong-my">
+                Chương Mỹ
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="thanh-oai">
+                Thanh Oai   
+            </label>
+            <label> 
+                <input type="checkbox" name="khu-vuc" value="ung-hoa">
+                Ứng Hòa                     
+            </label>
+            <label>     
+                <input type="checkbox" name="khu-vuc" value="my-duc">
+                Mỹ Đức
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="ba-vi">
+                Ba Vì
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="phuc-tho">
+                Phúc Thọ    
+            </label>
+            <label> 
+                <input type="checkbox" name="khu-vuc" value="dan-phuong">
+                Đan Phượng  
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="hoai-duc">
+                Hoài Đức        
+            </label>
+            <label>
+                <input type="checkbox" name="khu-vuc" value="son-tay">
+                Sơn Tây
+            </label>
+
+            <h3>Xem theo giá</h3>
+            <label>
+                <input type="checkbox" name="gia" value="duoi-2-trieu">
+                Dưới 2 triệu
+            </label>
+            <label>
+                <input type="checkbox" name="gia" value="2-4-trieu">
+                2 - 4 triệu 
+            </label>
+            <label> 
+                <input type="checkbox" name="gia" value="4-8-trieu">
+                4 - 8 triệu
+            </label>
+            <label>
+                <input type="checkbox" name="gia" value="tren-8-trieu">
+                Trên 8 triệu 
+            </label>
+            <h3>Xem theo diện tích</h3>
+            <label>
+                <input type="checkbox" name="dien-tich" value="duoi-20">
+                Dưới 20 m²
+            </label>
+            <label>
+                <input type="checkbox" name="dien-tich" value="20-30">
+                20 - 30 m²      
+            </label>
+            <label>
+                <input type="checkbox" name="dien-tich" value="30-50">
+                30 - 50 m²
+            </label>
+            <label>     
+                <input type="checkbox" name="dien-tich" value="tren-50">
+                Trên 50 m²
+            </label>
+            <h3>Xem theo tiện ích</h3>
+            <label>
+                <input type="checkbox" name="tien-ich" value="day-du-noi-that">
+                Đầy đủ nội thất
+            </label>
+            <label>
+                <input type="checkbox" name="tien-ich" value="co-cho-de-xe">
+                Có chỗ để xe
+            </label>
+            <label>
+                <input type="checkbox" name="tien-ich" value="co-bao-ve">
+                Có bảo vệ       
+            </label>
+            <label> 
+                <input type="checkbox" name="tien-ich" value="khong-chung-chu">
+                Không chung chủ
+            </label>    
+            <label>
+                <input type="checkbox" name="tien-ich" value="co-thang-may">
+                Có thang máy
+            </label>
+            <label>
+                <input type="checkbox" name="tien-ich" value="co-gac-xep">
+                Có gác xép
+            </label>
+            <label>
+                <input type="checkbox" name="tien-ich" value="co-ban-cong">
+                Có ban công
+            </label>
+            <label>
+                <input type="checkbox" name="tien-ich" value="gio-giac-tu-do">
+                Giờ giấc tự do
+            </label>
+            <label>
+                <input type="checkbox" name="tien-ich" value="ve-sinh-khep-kin">
+                Vệ sinh khép kín
+            </label>
+            <button type="button" class="nut-ap-dung">
+                Áp dụng
+            </button> 
+        </div>
+        <div class="sap-xep">
+            <h2>Sắp xếp</h2>
+            <label>
+                <input type="checkbox" name="sap-xep" value="gia-thap-den-cao">
+                Giá: Thấp đến cao
+            </label>
+            <label>
+                <input type="checkbox" name="sap-xep" value="gia-cao-den-thap">
+                Giá: Cao đến thấp
+            </label>
+            <label>
+                <input type="checkbox" name="sap-xep" value="dien-tich-nho-den-lon">
+                Diện tích: Nhỏ đến lớn
+            </label>
+            <label>
+                <input type="checkbox" name="sap-xep" value="dien-tich-lon-den-nho">
+                Diện tích: Lớn đến nhỏ
+            </label>
+        </div>
+        <div class="danh-sach-phong">
+            <h2>Danh sách phòng</h2>
+            <div class="the-phong">
+                <button type="button" class="nut-yeu-thich">
+                    Yêu thích
+                </button>
+                <button type="button" class="nut-xem-chi-tiet">
+                    Xem chi tiết      
+                </button>
+            </div>
+            <div class="phan-trang">
+            </div>
+        </div>
+    </main>
+</body>
+</html>
