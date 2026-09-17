@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>HomeStar</h1>
+                <h2>Đăng ký</h2>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Họ và tên</label>
+                    <input type="text" id="registerName" placeholder="Nhập họ và tên" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="Nhập email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Mật khẩu</label>
+                    <input type="password" id="registerPassword" placeholder="Nhập mật khẩu" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Xác nhận mật khẩu</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Xác nhận mật khẩu" required>
+                </div>
+                <div class="form-group">
+                    <label>Vai trò</label>
+                    <div class="role-options">
+                        <label>
+                            <input type="radio" name="role" value="tenant" checked>
+                            Người tìm phòng
+                        </label>
+                        <label>
+                            <input type="radio" name="role" value="landlord">
+                            Người cho thuê
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="auth-button">Đăng ký</button>
+                <p id="registerMessage"></p>
+            </form>
+            <div class="auth-footer">
+                <p>
+                    <a href="login.html">Đã có tài khoản? Đăng nhập</a>
+                </p>
+            </div>
+        </div>
+    </main>
+    <script src="../assets/js/script.js"></script>
+</body>
+
+</html>
