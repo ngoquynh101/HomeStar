@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết phòng</title>
+</head>
+<body>
+
+    <!-- 2. BREADCRUMB (Điều hướng) -->
+    <nav class="breadcrumb">
+        <p><a href="../index.html">Trang chủ</a> &rarr; <a href="products.html">Tìm phòng</a> &rarr; Chi tiết phòng</p>
+    </nav>
+
+    <!-- NỘI DUNG CHÍNH  -->
+    <main>
+        <article>
+            
+            <!-- A. KHU VỰC XEM PHÒNG 360°  -->
+            <section class="media-section">
+                <div class="viewer-container" id="viewer-360">
+                    <p>KHÔNG GIAN 360°</p>
+                    <p>[ Khu vực phòng ]</p>
+                    <button>&lt; Trước</button>
+                    <button>Sau &gt;</button>
+                </div>
+                
+                <div class="viewer-controls">
+                    <button>Phòng ngủ</button>
+                    <button>Phòng khách</button>
+                    <button>Bếp</button>
+                    <button>WC</button>
+                </div>
+
+                <div class="viewer-thumbnails">
+                    <img src="thumb1.jpg" alt="[Ảnh thu nhỏ 1]">
+                    <img src="thumb2.jpg" alt="[Ảnh thu nhỏ 2]">
+                    <img src="thumb3.jpg" alt="[Ảnh thu nhỏ 3]">
+                    <img src="thumb4.jpg" alt="[Ảnh thu nhỏ 4]">
+                </div>
+            </section>
+
+            <!-- B. TIÊU ĐỀ & TỔNG QUAN PHÒNG -->
+            <section class="overview-section">
+                <h1>Phòng studio đầy đủ nội thất</h1>
+                <p class="price-area">
+                    <strong>2.800.000đ/tháng</strong> - <strong>25m²</strong>
+                </p>
+                <p class="address"><strong>Địa chỉ:</strong> Số 10, ngõ 123, Đường Cầu Giấy, Hà Nội</p>
+                <p class="status"><strong>Trạng thái phòng:</strong> Còn trống</p>
+                
+                <div class="action-buttons">
+                    <!-- Nút này sau này sẽ dùng JS để mở thẻ <dialog> bên dưới -->
+                    <button type="button" id="btn-open-booking">Đặt lịch xem</button> 
+                    <button type="button">Liên hệ</button>
+                    <button type="button">&#9825; Yêu thích</button>
+                </div>
+            </section>
+
+            <!-- C. THÔNG TIN MÔ TẢ & TIỆN ÍCH -->
+            <section class="description-section">
+                <h2>Thông tin mô tả</h2>
+                <p>Phòng rộng 25m², thiết kế hiện đại, ngập tràn ánh sáng tự nhiên. Tình trạng phòng mới, dọn dẹp sạch sẽ. Thời gian có thể chuyển vào: Ngay đầu tháng.</p>
+                <p><strong>Quy định cơ bản:</strong> Giờ giấc tự do, không nuôi thú cưng.</p>
+                
+                <h3>Tiện ích phòng</h3>
+                <ul>
+                    <li>Wifi</li>
+                    <li>Điều hòa</li>
+                    <li>Máy nóng lạnh</li>
+                    <li>Máy giặt</li>
+                    <li>Chỗ để xe</li>
+                    <li>Thang máy</li>
+                    <li>Camera an ninh</li>
+                </ul>
+            </section>
+
+            <!-- D. THÔNG TIN LIÊN HỆ -->
+            <section class="contact-section">
+                <h2>Thông tin liên hệ</h2>
+                <ul>
+                    <li><strong>Người cho thuê:</strong> Nguyễn Văn A</li>
+                    <li><strong>Số điện thoại:</strong> 0987.654.321</li>
+                    <li><strong>Email:</strong> chuthue@homestar.vn</li>
+                </ul>
+            </section>
+
+            <!-- E. BẢN ĐỒ / VỊ TRÍ -->
+            <section class="map-section">
+                <h2>Bản đồ vị trí</h2>
+                <p><strong>Khu vực:</strong> Cầu Giấy, Hà Nội</p>
+                <p><strong>Tiện ích xung quanh:</strong> Gần Đại học Quốc Gia, gần siêu thị Winmart, gần bến xe bus.</p>
+                <div class="map-placeholder">
+                    <p>[ KHUNG BẢN ĐỒ GOOGLE MAPS ]</p>
+                </div>
+            </section>
+
+        </article>
+
+        <hr>
+
+        <!-- F. PHÒNG TƯƠNG TỰ (Đề xuất thêm) -->
+        <section class="similar-rooms-section">
+            <h2>Phòng tương tự</h2>
+            <div class="similar-room-list">
+                <article class="room-card">
+                    <div class="thumbnail">[Ảnh đại diện 360°]</div>
+                    <h3>Phòng trọ khép kín Cầu Giấy</h3>
+                    <p>2.500.000đ/tháng - 20m²</p>
+                    <button>Xem chi tiết</button>
+                </article>
+                
+                <article class="room-card">
+                    <div class="thumbnail">[Ảnh đại diện 360°]</div>
+                    <h3>Phòng ban công thoáng mát</h3>
+                    <p>3.200.000đ/tháng - 28m²</p>
+                    <button>Xem chi tiết</button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- 3. MODAL POPUP FORM ĐẶT LỊCH XEM PHÒNG (Nằm ngoài luồng trang) -->
+    <!-- Thẻ dialog mặc định sẽ ẩn đi, khi bạn click nút 'Đặt lịch xem', JS sẽ gọi dialog.showModal() -->
+    <dialog id="booking-modal">
+        <div class="modal-content">
+            <button type="button" class="close-modal">&times; Đóng</button>
+            <h2>Đăng ký xem phòng</h2>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Họ và tên:</label>
+                    <input type="text" id="fullname" name="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Số điện thoại:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="view_date">Ngày muốn xem:</label>
+                    <input type="date" id="view_date" name="view_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="view_time">Thời gian muốn xem:</label>
+                    <input type="time" id="view_time" name="view_time" required>
+                </div>
+                <div class="form-group">
+                    <label for="note">Ghi chú:</label>
+                    <textarea id="note" name="note" rows="4"></textarea>
+                </div>
+                <button type="submit">Xác nhận đặt lịch</button>
+            </form>
+        </div>
+    </dialog>
