@@ -12,112 +12,115 @@
 <body>
 
     <main class="calculator-page">
+
         <div class="calculator-title">
             <h1>Tính chi phí</h1>
-            <p>So sánh chi phí giữa các phòng yêu thích</p>
         </div>
 
         <div class="calculator-layout">
-            <section class="calculator-column">
+
+            <!-- PHÒNG YÊU THÍCH -->
+            <section class="calculator-column favorite-column">
+
                 <div class="column-title">
                     <h2>Phòng yêu thích</h2>
-                    <p>Chọn tối đa 6 phòng để so sánh</p>
+                    <p>Chọn từ 2 đến 6 phòng để so sánh</p>
                 </div>
 
                 <div id="favoriteRoomList" class="favorite-room-list">
-
-                    <!-- PHÒNG MẪU -->
-                    <div class="favorite-room">
-                        <div class="favorite-room-image">
-                            <img src="../assets/images/rooms/phong1.jpg" alt="Phòng studio đầy đủ nội thất">
-                        </div>
-                        <div class="favorite-room-info">
-                            <h3>Phòng studio đầy đủ nội thất</h3>
-                            <p>2.800.000đ/tháng</p>
-                        </div>
-                        <button type="button" class="add-room-btn">+</button>
-                    </div>
-
-                    <div class="favorite-room">
-                        <div class="favorite-room-image">
-                            <img src="../assets/images/rooms/phong2.jpg" alt="Phòng trọ khép kín Cầu Giấy">
-                        </div>
-                        <div class="favorite-room-info">
-                            <h3>Phòng trọ khép kín Cầu Giấy</h3>
-                            <p>2.500.000đ/tháng</p>
-                        </div>
-                        <button type="button" class="add-room-btn">+</button>
-                    </div>
-
-                    <div class="favorite-room">
-                        <div class="favorite-room-image">
-                            <img src="../assets/images/rooms/phong3.jpg" alt="Phòng ban công thoáng mát">
-                        </div>
-                        <div class="favorite-room-info">
-                            <h3>Phòng ban công thoáng mát</h3>
-                            <p>3.200.000đ/tháng</p>
-                        </div>
-                        <button type="button" class="add-room-btn">+</button>
-                    </div>
-
-                    <div class="favorite-room">
-                        <div class="favorite-room-image">
-                            <img src="../assets/images/rooms/phong4.jpg" alt="Phòng trọ gần trường đại học">
-                        </div>
-                        <div class="favorite-room-info">
-                            <h3>Phòng trọ gần trường đại học</h3>
-                            <p>2.300.000đ/tháng</p>
-                        </div>
-                        <button type="button" class="add-room-btn">+</button>
-                    </div>
-
+                    <!-- Danh sách phòng yêu thích -->
                 </div>
 
                 <div id="selectedCount" class="selected-count">
                     Đã chọn: 0/6 phòng
                 </div>
+
             </section>
 
-            <section class="calculator-column">
+            <!-- THÔNG TIN TÍNH CHI PHÍ -->
+            <section class="calculator-column input-column">
+
                 <div class="column-title">
                     <h2>Tính chi phí</h2>
                     <p>Nhập mức sử dụng dự kiến</p>
                 </div>
 
                 <div class="calculator-form-group">
-                    <label for="peopleCount">Số người:</label>
-                    <input type="number" id="peopleCount" min="1" value="1" placeholder="Nhập số người">
+                    <label for="peopleCount">Số người</label>
+                    <input type="number" id="peopleCount" min="1" placeholder="Nhập số người">
                 </div>
 
                 <div class="calculator-form-group">
-                    <label for="electricityUsage">Số điện:</label>
-                    <input type="number" id="electricityUsage" min="0" value="0" placeholder="kWh/tháng">
+                    <label for="electricityUsage">Số điện</label>
+                    <input type="number" id="electricityUsage" min="0" placeholder="kWh/tháng">
                 </div>
 
                 <div class="calculator-form-group">
-                    <label for="waterUsage">Số nước:</label>
-                    <input type="number" id="waterUsage" min="0" value="0" placeholder="m³/tháng">
+                    <label for="waterUsage">Số nước</label>
+                    <input type="number" id="waterUsage" min="0" placeholder="m³/tháng">
                 </div>
 
                 <button type="button" id="calculateBtn" class="calculate-btn">
                     Tính chi phí
                 </button>
+
             </section>
 
-            <section class="calculator-column">
-                <div class="column-title">
-                    <h2>Kết quả</h2>
-                    <p>Chi phí dự kiến của mỗi người</p>
-                </div>
+            <!-- KẾT QUẢ -->
+            <section class="calculator-column result-column">
 
-                <div id="resultList" class="result-list">
-                    <div class="empty-result">
-                        Chọn ít nhất 2 phòng để xem kết quả.
+                <div class="result-header">
+                    <div>
+                        <h2>Kết quả chi phí dự kiến</h2>
                     </div>
+
+                    <span class="result-unit">
+                        Đơn vị: VNĐ/tháng
+                    </span>
                 </div>
+
+                <div class="result-table-wrapper">
+
+                    <table class="result-table">
+
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Tên phòng</th>
+                                <th>Giá thuê</th>
+                                <th>Tiền điện</th>
+                                <th>Tiền nước</th>
+                                <th>Tiền Internet</th>
+                                <th>Dịch vụ chung</th>
+                                <th>Tổng chi phí</th>
+                                <th>Chi phí dự kiến<br>cho 1 người</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="resultTableBody">
+                            <!-- Các dòng kết quả ở đây -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="emptyResult" class="empty-result">
+                    Chọn ít nhất 2 phòng để xem kết quả.
+                </div>
+
+                <div class="result-note">
+                    Lưu ý: Kết quả chỉ mang tính chất tham khảo. Chi phí thực tế
+                    có thể thay đổi tùy theo mức sử dụng và quy định của từng phòng.
+                </div>
+
             </section>
+
         </div>
+
     </main>
+
+    <script src="../assets/js/calculator.js"></script>
 
 </body>
 
