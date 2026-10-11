@@ -94,3 +94,72 @@ h1,h2,h3,h4,h5,h6{
 .btn-outline:hover {
     background-color: var(--border);
 }
+
+/* HEADER */
+
+/*Khung header*/
+.site-header{
+    display:flex; /*Đặt các phần tử con theo hàng ngang*/
+    justify-content: space-between; /*Căn đều các phần tử con theo chiều ngang, đẩy logo về bên trái, menu về bên phải*/
+    align-items: center; /*Căn giữa logo và menu theo chiều dọc*/
+    gap:30px;
+    padding:16px 40px;
+    background-color: var(--primary-dark);
+    }
+/*Khung logo */
+.site-header-logo{
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    background-color: var(--surface);
+    border-radius: 6px;
+}
+/*Ảnh logo*/
+.site-header-logo img{
+    display:block; /*Loại bỏ khoảng trống thừa thường xuất hiện dưới ảnh*/
+    width:auto;
+    max-width: 180px;
+    height:50px;
+    object-fit: contain; /*Giữ tỉ lệ ảnh, không bị méo*/
+}
+/*Khung navigation */
+.site-nav {
+    display: flex;
+    align-items: center;
+}
+/*Danh sách menu */
+.site-nav ul{
+    display: flex;
+    flex-direction: row;  /*Đặt các mục theo hàng ngang*/
+    list-style: none; /*Loại bỏ dấu chấm đầu dòng*/
+    align-items: center;
+    gap:24px;
+    margin:0;
+    padding:0;
+}
+/* Từng mục menu */
+.site-nav ul li {
+    margin:0;
+    padding:0;
+}
+/* Đường link menu */
+.site-nav ul li a {
+    display:block; /*Đặt link thành khối để dễ dàng căn chỉnh và thêm padding*/
+    padding: 10px 12px;
+    color: var(--surface);
+    text-decoration: none; /*Loại bỏ gạch chân mặc định*/
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition:all 0.3s ease; /*Hiệu ứng chuyển màu mượt mà khi hover*/ 
+}
+/* Hiệu ứng hover cho link menu */
+.site-nav ul li a:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+/* Khi link được chọn */
+.site-nav ul li a.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
