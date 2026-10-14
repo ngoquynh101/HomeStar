@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+
+<body>
+    <header>
+        <!-- logo -->
+        <div>
+            <a href="index.html"><img src="assets/images/logo.jpg" alt="Logo Homestar" />
+            </a>
+        </div>
+        <!-- Menu -->
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Trang chủ</a></li>
+                <li><a href="pages/products.html">Tìm phòng</a></li>
+                <li><a href="pages/blogs.html">Tin tức</a></li>
+                <li><a href="pages/calculator.html">Tính chi phí</a></li>
+                <li><a href="pages/login.html" class="btn btn-outline">Đăng nhập</a></li>
+                <li><a href="pages/register.html" class="btn">Đăng ký</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>HomeStar</h1>
+                <h2>Đăng nhập</h2>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Nhập email" required>
+                </div>
+                <div class="form-group ">
+                    <label for="password">Mật khẩu</label>
+                    <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+                </div>
+                <div class="form-options">
+                    <a href="#">Quên mật khẩu?</a>
+                </div>
+                <button type="submit" class="auth-button">
+                    Đăng nhập
+                </button>
+                <p id="loginMessage"></p>
+            </form>
+            <div class="auth-footer">
+                <p>
+                    <a href="register.html"> Chưa có tài khoản? Đăng ký</a>
+                </p>
+            </div>
+            <!-- footer -->
+            <footer>
+                <div>
+                    <h3>Khám phá</h3>
+                    <ul>
+                        <li><a href="pages/about.html">Giới thiệu</a></li>
+                        <li><a href="pages/rules.html">Quy chế hoạt động</a></li>
+                        <li><a href="pages/terms.html">Quy định sử dụng</a></li>
+                        <li><a href="pages/privacy.html">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Dành cho khách hàng</h3>
+                    <ul>
+                        <li><a href="pages/questions.html">Câu hỏi thường gặp</a></li>
+                        <li><a href="pages/posting-rules.html">Quy định đăng tin</a></li>
+                        <li>
+                            <a href="pages/complaint-resolution.html">Giải quyết khiếu nại</a>
+                        </li>
+                        <li><a href="pages/contact.html">Liên hệ</a></li>
+                    </ul>
+                </div>
+            </footer>
+
+    </main>
+    <script src="../assets/js/script.js"></script>
+</body>
+
+
+</html>
