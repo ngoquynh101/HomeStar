@@ -1,0 +1,165 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+img { 
+max-width: 100%;
+height: auto;
+display: block;
+}
+
+/* Mau sac */
+:root{
+    --primary-color: #FF7A00;
+    --primary-dark: #0D2B45;
+    --primary-light: #FFF2E5;
+    --secondary-light: #E7F0FF;
+    --text-primary: #111827;
+    --text-secondary: #212227;
+    --background: #F8FAFC;
+    --surface: #FFFFFF;
+    --border: #E5E7EB;
+    --error: #DC2626;
+    --success: #16A34A;
+    --warning: #F59E0B;
+    --infor: #2563EB;
+}
+/* font chu */
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    background-color: var(--background); 
+}
+h1,h2,h3,h4,h5,h6{
+    line-height: 1.3;
+}
+.container{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+.card{
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.card img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.card-body{
+    padding: 16px; 
+}
+.card-title {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+.card-text {
+    color: var(--text-secondary);
+}
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit; 
+}
+/* button */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: var(--surface);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--warning);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--primary-color);
+}
+.btn-outline:hover {
+    background-color: var(--border);
+}
+
+/* HEADER */
+
+/*Khung header*/
+.site-header{
+    display:flex; /*Đặt các phần tử con theo hàng ngang*/
+    justify-content: space-between; /*Căn đều các phần tử con theo chiều ngang, đẩy logo về bên trái, menu về bên phải*/
+    align-items: center; /*Căn giữa logo và menu theo chiều dọc*/
+    gap:30px;
+    padding:16px 40px;
+    background-color: var(--primary-dark);
+    }
+/*Khung logo */
+.site-header-logo{
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    background-color: var(--surface);
+    border-radius: 6px;
+}
+/*Ảnh logo*/
+.site-header-logo img{
+    display:block; /*Loại bỏ khoảng trống thừa thường xuất hiện dưới ảnh*/
+    width:auto;
+    max-width: 180px;
+    height:50px;
+    object-fit: contain; /*Giữ tỉ lệ ảnh, không bị méo*/
+}
+/*Khung navigation */
+.site-nav {
+    display: flex;
+    align-items: center;
+}
+/*Danh sách menu */
+.site-nav ul{
+    display: flex;
+    flex-direction: row;  /*Đặt các mục theo hàng ngang*/
+    list-style: none; /*Loại bỏ dấu chấm đầu dòng*/
+    align-items: center;
+    gap:24px;
+    margin:0;
+    padding:0;
+}
+/* Từng mục menu */
+.site-nav ul li {
+    margin:0;
+    padding:0;
+}
+/* Đường link menu */
+.site-nav ul li a {
+    display:block; /*Đặt link thành khối để dễ dàng căn chỉnh và thêm padding*/
+    padding: 10px 12px;
+    color: var(--surface);
+    text-decoration: none; /*Loại bỏ gạch chân mặc định*/
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition:all 0.3s ease; /*Hiệu ứng chuyển màu mượt mà khi hover*/ 
+}
+/* Hiệu ứng hover cho link menu */
+.site-nav ul li a:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+/* Khi link được chọn */
+.site-nav ul li a.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}

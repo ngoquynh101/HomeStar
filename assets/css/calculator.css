@@ -1,0 +1,168 @@
+.calculator-page {
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: var(--background-color);
+}
+
+/*Tiêu đề*/
+.calculator-title {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.calculator-title h1 {
+    color: var(--primary-color);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/*BỐ CỤC CHÍNH*/
+.calculator-layout {
+    display: grid;
+    grid-template-columns: 400px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 24px;
+    row-gap: 24px;
+    align-items: start;
+}
+
+/*Các khu vực*/
+.calculator-column {
+    min-width: 0;
+    padding: 15px;
+    background-color: var(--background-color);
+    border-radius: 6px;
+}
+
+/*DANH SÁCH PHÒNG YÊU THÍCH*/
+.favorite-column {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    background-color: rgba(154, 154, 156, 0.128);
+}
+
+/*Tiêu đề*/
+.column-title {
+    margin-bottom: 18px;
+}
+
+.column-title h3,
+.result-header {
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+}
+
+.column-title p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Danh sách phòng*/
+.favorite-room-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.favorite-room-list>* {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+}
+
+/*Số lượng phòng đã chọn*/
+.selected-count {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.selected-count p {
+    margin: 0;
+}
+
+
+/*FORM NHẬP THÔNG TIN*/
+
+.input-column {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 225px;
+    max-width: 225px;
+    min-width: 0;
+    justify-self: start;
+    padding: 20px;
+}
+
+.calculator-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 14px;
+}
+
+.calculator-form-group label {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.calculator-form-group input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.calculator-form-group input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* Nút tính chi phí */
+.calculate-btn {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    margin: 2px 0 0;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: var(--surface);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+}
+
+/*Bảng kết quả*/
+.result-column {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+}

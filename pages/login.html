@@ -1,31 +1,30 @@
 <!DOCTYPE html>
 <html lang="vi">
 
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng nhập</title>
-    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
 </head>
 
-
 <body>
-    <header>
+    <header class="site-header">
         <!-- logo -->
-        <div>
-            <a href="index.html"><img src="assets/images/logo.jpg" alt="Logo Homestar" />
+        <div class="site-header-logo">
+            <a href="index.html"><img src="../assets/images/common/logo.jpg" alt="Logo Homestar" />
             </a>
         </div>
         <!-- Menu -->
-        <nav>
+        <nav class="site-nav">
             <ul>
-                <li><a href="index.html" class="active">Trang chủ</a></li>
-                <li><a href="pages/products.html">Tìm phòng</a></li>
-                <li><a href="pages/blogs.html">Tin tức</a></li>
-                <li><a href="pages/calculator.html">Tính chi phí</a></li>
-                <li><a href="pages/login.html" class="btn btn-outline">Đăng nhập</a></li>
-                <li><a href="pages/register.html" class="btn">Đăng ký</a></li>
+                <li><a href="../index.html">Trang chủ</a></li>
+                <li><a href="products.html">Tìm phòng</a></li>
+                <li><a href="blogs.html">Tin tức</a></li>
+                <li><a href="calculator.html">Tính chi phí</a></li>
+                <li><a href="login.html" class="btn btn-outline active">Đăng nhập</a></li>
+                <li><a href="register.html" class="btn">Đăng ký</a></li>
             </ul>
         </nav>
     </header>
@@ -55,36 +54,37 @@
             </form>
             <div class="auth-footer">
                 <p>
-                    <a href="register.html"> Chưa có tài khoản? Đăng ký</a>
+                    Chưa có tài khoản?
+                    <a href="register.html">Đăng ký</a>
                 </p>
             </div>
-            <!-- footer -->
-            <footer>
-                <div>
-                    <h3>Khám phá</h3>
-                    <ul>
-                        <li><a href="pages/about.html">Giới thiệu</a></li>
-                        <li><a href="pages/rules.html">Quy chế hoạt động</a></li>
-                        <li><a href="pages/terms.html">Quy định sử dụng</a></li>
-                        <li><a href="pages/privacy.html">Chính sách bảo mật</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Dành cho khách hàng</h3>
-                    <ul>
-                        <li><a href="pages/questions.html">Câu hỏi thường gặp</a></li>
-                        <li><a href="pages/posting-rules.html">Quy định đăng tin</a></li>
-                        <li>
-                            <a href="pages/complaint-resolution.html">Giải quyết khiếu nại</a>
-                        </li>
-                        <li><a href="pages/contact.html">Liên hệ</a></li>
-                    </ul>
-                </div>
-            </footer>
-
+        </div>
     </main>
+    <!-- footer -->
+    <footer>
+        <div>
+            <h3>Khám phá</h3>
+            <ul>
+                <li><a href="pages/about.html">Giới thiệu</a></li>
+                <li><a href="pages/rules.html">Quy chế hoạt động</a></li>
+                <li><a href="pages/terms.html">Quy định sử dụng</a></li>
+                <li><a href="pages/privacy.html">Chính sách bảo mật</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Dành cho khách hàng</h3>
+            <ul>
+                <li><a href="pages/questions.html">Câu hỏi thường gặp</a></li>
+                <li><a href="pages/posting-rules.html">Quy định đăng tin</a></li>
+                <li>
+                    <a href="pages/complaint-resolution.html">Giải quyết khiếu nại</a>
+                </li>
+                <li><a href="pages/contact.html">Liên hệ</a></li>
+            </ul>
+        </div>
+    </footer>
+
     <script src="../assets/js/script.js"></script>
 </body>
-
 
 </html>
