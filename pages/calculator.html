@@ -13,7 +13,8 @@
     <header class="site-header">
         <!-- logo -->
         <div class="site-header-logo">
-            <a href="index.html"><img src="../assets/images/common/logo.jpg" alt="Logo Homestar" />
+            <a href="index.html"><img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
+                    alt="Logo Homestar" />
             </a>
         </div>
         <!-- Menu -->
@@ -29,7 +30,7 @@
         </nav>
     </header>
 
-    <main class="calculator-page">
+    <main class="container calculator-page">
 
         <div class="calculator-title">
             <h1>Tính chi phí</h1>
@@ -46,7 +47,81 @@
                 </div>
 
                 <div id="favoriteRoomList" class="favorite-room-list">
-                    <!-- Danh sách phòng yêu thích -->
+                    <!-- PHÒNG 1 -->
+                    <div class="favorite-room-item">
+                        <div class="favorite-room-check">
+                            <input type="checkbox">
+                        </div>
+                        <div class="favorite-room-thumb">
+                            <img src="../assets/images/rooms/room1/room1_1.jpg" alt="Phòng trọ cao cấp với ban công">
+                        </div>
+                        <div class="favorite-room-info">
+                            <h3>Phòng trọ cao cấp với ban công</h3>
+                            <p>Địa chỉ: Số 12, ngõ 321, Đường Hoàng Quốc Việt, Hà Nội</p>
+                            <p>Giá: <b>4 500 000 VNĐ/tháng</b> Diện tích: <b>30m²</b></p>
+                        </div>
+                    </div>
+
+                    <!-- PHÒNG 2 -->
+                    <div class="favorite-room-item">
+                        <div class="favorite-room-check">
+                            <input type="checkbox">
+                        </div>
+                        <div class="favorite-room-thumb">
+                            <img src="../assets/images/rooms/room2/room2_1.jpg" alt="Phòng trọ tiện nghi khép kín">
+                        </div>
+                        <div class="favorite-room-info">
+                            <h3>Phòng trọ tiện nghi khép kín đầy đủ nội thất</h3>
+                            <p>Địa chỉ: Số 8, ngõ 456, Đường Láng, Hà Nội</p>
+                            <p>Giá: <b>3 000 000 VNĐ/tháng</b> Diện tích: <b>25m²</b></p>
+                        </div>
+                    </div>
+
+                    <!-- PHÒNG 3 -->
+                    <div class="favorite-room-item">
+                        <div class="favorite-room-check">
+                            <input type="checkbox">
+                        </div>
+                        <div class="favorite-room-thumb">
+                            <img src="../assets/images/rooms/room3/room3_1.jpg" alt="Phòng trọ giá rẻ cho sinh viên">
+                        </div>
+                        <div class="favorite-room-info">
+                            <h3>Phòng trọ giá rẻ cho sinh viên</h3>
+                            <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
+                            <p>Giá: <b>1 800 000 VNĐ/tháng</b> Diện tích: <b>18m²</b></p>
+                        </div>
+                    </div>
+
+                    <!-- PHÒNG 4 -->
+                    <div class="favorite-room-item">
+                        <div class="favorite-room-check">
+                            <input type="checkbox">
+                        </div>
+                        <div class="favorite-room-thumb">
+                            <img src="../assets/images/rooms/room4/room4_1.jpg" alt="Phòng trọ hiện đại">
+                        </div>
+                        <div class="favorite-room-info">
+                            <h3>Phòng trọ hiện đại, nội thất mới 100%</h3>
+                            <p>Địa chỉ: Số 15, ngõ 123, Đường Trần Hưng Đạo, Hà Nội</p>
+                            <p>Giá: <b>5 000 000 VNĐ/tháng</b> Diện tích: <b>35m²</b></p>
+                        </div>
+                    </div>
+
+                    <!-- PHÒNG 5 -->
+                    <div class="favorite-room-item">
+                        <div class="favorite-room-check">
+                            <input type="checkbox">
+                        </div>
+                        <div class="favorite-room-thumb">
+                            <img src="../assets/images/rooms/room5/room5_1.jpg" alt="Phòng trọ cao cấp view đẹp">
+                        </div>
+                        <div class="favorite-room-info">
+                            <h3>Phòng trọ cao cấp, view đẹp</h3>
+                            <p>Địa chỉ: Số 20, ngõ 456, Đường Kim Mã, Hà Nội</p>
+                            <p>Giá: <b>6 000 000 VNĐ/tháng</b> Diện tích: <b>40m²</b></p>
+                        </div>
+                    </div>
+
                 </div>
 
                 <div id="selectedCount" class="selected-count">
@@ -101,72 +176,153 @@
                     </span>
                 </div>
 
-                <div class="result-table-wrapper">
+                <div id="resultCards" class="result-cards">
 
-                    <table class="result-table">
+                    <!-- ========== CARD 1 ========== -->
+                    <div class="result-card">
+                        <div class="result-card-image">
+                            <img src="../assets/images/rooms/room1/room1_1.jpg" alt="Phòng trọ cao cấp với ban công">
+                            <span class="result-card-badge badge-priciest">⚠️ Đắt nhất</span>
+                        </div>
 
-                        <thead>
-                            <tr>
-                                <th>STT</th>
-                                <th>Tên phòng</th>
-                                <th>Giá thuê</th>
-                                <th>Tiền điện</th>
-                                <th>Tiền nước</th>
-                                <th>Tiền Internet</th>
-                                <th>Dịch vụ chung</th>
-                                <th>Tổng chi phí</th>
-                                <th>Chi phí dự kiến<br>cho 1 người</th>
-                            </tr>
-                        </thead>
+                        <div class="result-card-body">
+                            <div class="result-card-header">
+                                <h3>Phòng trọ cao cấp với ban công</h3>
+                                <p>Địa chỉ: Số 12, ngõ 321, Đường Hoàng Quốc Việt, Hà Nội</p>
+                                <p>Giá: <b>4 500 000 VNĐ/tháng</b> Diện tích: <b>30m²</b></p>
+                            </div>
 
-                        <tbody id="resultTableBody">
-                            <!-- Các dòng kết quả ở đây -->
-                        </tbody>
+                            <div class="result-card-cost">
+                                <div class="result-card-cost-row">
+                                    <span class="result-card-cost-label">Tổng chi phí</span>
+                                    <span class="result-card-cost-value">5 225 000 VNĐ</span>
+                                </div>
+                                <span class="result-card-cost-per-person">
+                                    1 người: <strong>2 612 500 VNĐ</strong>
+                                </span>
+                            </div>
 
+                            <div class="result-card-details">
+                                <div class="result-card-detail-row">
+                                    <span>Giá thuê</span>
+                                    <span>4 500 000 VNĐ</span>
+                                </div>
+                                <div class="result-card-detail-row">
+                                    <span>Tiền điện</span>
+                                    <span>350 000 VNĐ</span>
+                                </div>
+                                <div class="result-card-detail-row">
+                                    <span>Tiền nước</span>
+                                    <span>125 000 VNĐ</span>
+                                </div>
+                                <div class="result-card-detail-row">
+                                    <span>Internet</span>
+                                    <span>100 000 VNĐ</span>
+                                </div>
+                                <div class="result-card-detail-row">
+                                    <span>Dịch vụ chung</span>
+                                    <span>150 000 VNĐ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                    </table>
+                    <!-- ========== CARD 2 ========== -->
+                    <div class="result-card">
+                        <div class="result-card-image">
+                            <img src="../assets/images/rooms/room2/room2_1.jpg" alt="Phòng trọ tiện nghi khép kín">
+                            <span class="result-card-badge badge-cheapest">🏆 Rẻ nhất</span>
+                        </div>
 
+                        <div class="result-card-body">
+                            <div class="result-card-header">
+                                <h3>Phòng trọ tiện nghi khép kín đầy đủ nội thất</h3>
+                                <p>Địa chỉ: Số 8, ngõ 456, Đường Láng, Hà Nội</p>
+                                <p>Giá: <b>3 000 000 VNĐ/tháng</b> Diện tích: <b>25m²</b></p>
+                            </div>
 
-                </div>
+                            <div class="result-card-cost">
+                                <div class="result-card-cost-row">
+                                    <span class="result-card-cost-label">Tổng chi phí</span>
+                                    <span class="result-card-cost-value">3 725 000 VNĐ</span>
+                                </div>
+                                <span class="result-card-cost-per-person">
+                                    1 người: <strong>1 862 500 VNĐ</strong>
+                                </span>
+                            </div>
 
-
-                <div id="emptyResult" class="empty-result">
-                    Chọn ít nhất 2 phòng để xem kết quả.
-                </div>
-
-
-                <div class="result-note">
-                    Lưu ý: Kết quả chỉ mang tính chất tham khảo. Chi phí thực tế
-                    có thể thay đổi tùy theo mức sử dụng và quy định của từng phòng.
-                </div>
-
+                            <div class="result-card-details">
+                                <div class="result-card-detail-row">
+                                    <span>Giá thuê</span>
+                                    <span>3 000 000 VNĐ</span>
+                                </div>
+                                <div class="result-card-detail-row">
+                                    <span>Tiền điện</span>
+                                    <span>350 000 VNĐ</span>
+                                </div>
+                                <div class="result-card-detail-row">
+                                    <span>Tiền nước</span>
+                                    <span>125 000 VNĐ</span>
+                                </div>
+                                <div class="result-card-detail-row">
+                                    <span>Internet</span>
+                                    <span>100 000 VNĐ</span>
+                                </div>
+                                <div class="result-card-detail-row">
+                                    <span>Dịch vụ chung</span>
+                                    <span>150 000 VNĐ</span>
+                                </div>
+                            </div>
+                        </div>
 
             </section>
+
+            <div class="result-note">
+                Lưu ý: Kết quả chỉ mang tính chất tham khảo. Chi phí thực tế
+                có thể thay đổi tùy theo mức sử dụng và quy định của từng phòng.
+            </div>
+
 
 
         </div>
     </main>
     <!-- footer -->
-    <footer>
-        <div>
+    <footer class="site-footer">
+        <div class="footer-thong-tin">
+            <a href="index.html" class="site-footer-logo">
+                <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo HomeStar">
+            </a>
+            <h3>CÔNG TY TNHH HOMESTAR</h3>
+            <p>
+                Địa chỉ: 123 Đường ABC, Quận XYZ, Hà Nội
+            </p>
+            <p>
+                Điện thoại: 0123 456 789
+            </p>
+            <p>
+                Nhóm: Coconut
+            </p>
+        </div>
+        <div class="footer-cot">
             <h3>Khám phá</h3>
             <ul>
-                <li><a href="about.html">Giới thiệu</a></li>
-                <li><a href="rules.html">Quy chế hoạt động</a></li>
-                <li><a href="terms.html">Quy định sử dụng</a></li>
-                <li><a href="privacy.html">Chính sách bảo mật</a></li>
+                <li><a href="../pages/about.html">Giới thiệu</a></li>
+                <li><a href="../pages/rules.html">Quy chế hoạt động</a></li>
+                <li><a href="../pages/terms.html">Quy định sử dụng</a></li>
+                <li><a href="../pages/privacy.html">Chính sách bảo mật</a></li>
             </ul>
         </div>
-        <div>
+        <div class="footer-cot">
             <h3>Dành cho khách hàng</h3>
             <ul>
-                <li><a href="questions.html">Câu hỏi thường gặp</a></li>
-                <li><a href="posting-rules.html">Quy định đăng tin</a></li>
-                <li>
-                    <a href="complaint-resolution.html">Giải quyết khiếu nại</a>
-                </li>
-                <li><a href="contact.html">Liên hệ</a></li>
+                <li><a href="../pages/questions.html">Câu hỏi thường gặp</a></li>
+                <li><a href="../pages/posting-rules.html">Quy định đăng tin</a></li>
+                <li><a href="../pages/complaint-resolution.html">Giải quyết khiếu nại</a></li>
+                <li><a href="../pages/contact.html">Liên hệ</a></li>
             </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
 

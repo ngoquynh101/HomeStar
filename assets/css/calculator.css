@@ -1,90 +1,166 @@
 .calculator-page {
     width: 100%;
-    margin: 0 auto;
-    padding: 24px;
-    background-color: var(--background-color);
+    max-width: 1400px;
+    padding: 20px;
+    background-color: var(--background);
 }
 
-/*Tiêu đề*/
+/*TIÊU ĐỀ*/
+
 .calculator-title {
-    margin-bottom: 24px;
+    margin-bottom: 32px;
     text-align: center;
 }
 
 .calculator-title h1 {
-    color: var(--primary-color);
-    font-size: 32px;
+    margin: 0;
+    color: var(--primary-dark);
+    font-size: 28px;
     font-weight: 700;
+    display: inline-block;
 }
 
-/*BỐ CỤC CHÍNH*/
+/* BỐ CỤC */
+
 .calculator-layout {
     display: grid;
-    grid-template-columns: 400px minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-columns: 350px minmax(0, 1fr);
     column-gap: 24px;
-    row-gap: 24px;
+    row-gap: 0px;
     align-items: start;
 }
 
-/*Các khu vực*/
-.calculator-column {
-    min-width: 0;
-    padding: 15px;
-    background-color: var(--background-color);
-    border-radius: 6px;
-}
+/* DANH SÁCH PHÒNG */
 
-/*DANH SÁCH PHÒNG YÊU THÍCH*/
 .favorite-column {
     grid-column: 1;
     grid-row: 1 / span 2;
     display: flex;
     flex-direction: column;
-    width: 100%;
+    box-sizing: border-box;
     min-width: 0;
-    background-color: rgba(154, 154, 156, 0.128);
+    padding: 18px;
+    background-color: var(--surface);
+    border: 1.5px solid #9399a4;
+    border-radius: 16px;
 }
 
-/*Tiêu đề*/
-.column-title {
-    margin-bottom: 18px;
+.favorite-column .column-title {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
 }
 
-.column-title h3,
-.result-header {
-    margin-bottom: 8px;
+.favorite-column .column-title h3 {
+    margin: 0 0 6px;
     color: var(--primary-dark);
+    font-size: 17px;
+    font-weight: 700;
 }
 
-.column-title p {
+.favorite-column .column-title p {
+    margin: 0;
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/* Danh sách phòng*/
+/* Danh sách phòng */
 .favorite-room-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
     min-width: 0;
 }
 
-.favorite-room-list>* {
+/* Mỗi phòng — card ngang (ảnh nhỏ + thông tin) */
+.favorite-room-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    box-sizing: border-box;
     min-width: 0;
-    padding: 12px;
+    padding: 10px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: var(--surface);
 }
 
-/*Số lượng phòng đã chọn*/
+/* Checkbox */
+.favorite-room-check {
+    padding-top: 4px;
+    flex-shrink: 0;
+}
+
+.favorite-room-check input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+    display: block;
+}
+
+/* Ảnh nhỏ */
+.favorite-room-thumb {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--secondary-light);
+}
+
+.favorite-room-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Thông tin phòng */
+.favorite-room-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+}
+
+.favorite-room-info h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-dark);
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.favorite-room-info p {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.favorite-room-info p b {
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+/* Đếm số phòng đã chọn */
 .selected-count {
     margin-top: 16px;
     padding-top: 12px;
-    border-top: 1px solid var(--border);
+    border-top: 1px dashed var(--border);
     color: var(--primary-dark);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
 }
 
@@ -92,35 +168,53 @@
     margin: 0;
 }
 
-
-/*FORM NHẬP THÔNG TIN*/
+/* FORM NHẬP THÔNG TIN */
 
 .input-column {
     grid-column: 2;
     grid-row: 1;
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: 225px;
-    max-width: 225px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    box-sizing: border-box;
+    width: 100%;
     min-width: 0;
-    justify-self: start;
-    padding: 20px;
+    padding: 20px 24px;
+    background-color: var(--surface);
+    border: 1.5px solid #9399a4;
+    border-radius: 16px;
 }
 
+.input-column .column-title {
+    flex: 0 0 100%;
+    width: 100%;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.input-column .column-title h3 {
+    margin: 0;
+    color: var(--primary-dark);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Mỗi form-group nằm ngang */
 .calculator-form-group {
+    flex: 1 1 160px;
+    min-width: 140px;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    width: 100%;
-    min-width: 0;
-    margin: 0 0 14px;
+    margin: 0;
 }
 
 .calculator-form-group label {
     color: var(--text-primary);
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13.5px;
+    font-weight: 600;
 }
 
 .calculator-form-group input {
@@ -137,32 +231,280 @@
     font-size: 14px;
 }
 
-.calculator-form-group input:focus {
-    border-color: var(--primary-color);
-    outline: none;
+.calculator-form-group input::placeholder {
+    color: #9CA3AF;
+    opacity: 1;
 }
 
-/* Nút tính chi phí */
+.calculator-form-group input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* Nút tính */
 .calculate-btn {
-    display: block;
+    flex: 0 0 auto;
+    align-self: flex-end;
     box-sizing: border-box;
-    width: 100%;
-    min-height: 42px;
-    margin: 2px 0 0;
-    padding: 10px 16px;
+    min-height: 40px;
+    padding: 9px 22px;
+    margin: 0;
     border: none;
     border-radius: 8px;
-    background-color: var(--primary-color);
+    background: var(--primary-color);
     color: var(--surface);
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
     text-align: center;
+    white-space: nowrap;
     cursor: pointer;
 }
 
-/*Bảng kết quả*/
+.calculate-btn:active {
+    transform: translateY(1px);
+}
+
+.calculate-btn:focus-visible {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 3px;
+}
+
+/* KẾT QUẢ DỰ KIẾN */
+
 .result-column {
     grid-column: 2;
     grid-row: 2;
+    box-sizing: border-box;
     width: 100%;
+    min-width: 0;
+    padding: 20px 24px;
+    background-color: var(--surface);
+    border: 1.5px solid #9399a4;
+    border-radius: 16px;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.result-header h3 {
+    margin: 0;
+    color: var(--primary-dark);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.result-unit {
+    display: inline-block;
+    padding: 5px 12px;
+
+    background-color: var(--secondary-light);
+    color: var(--primary-dark);
+
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* CARD TỪNG PHÒNG */
+
+.result-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 4px;
+}
+
+/* Mỗi card kết quả */
+.result-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Ảnh */
+.result-card-image {
+    position: relative;
+    width: 100%;
+    height: 170px;
+    overflow: hidden;
+    background-color: var(--secondary-light);
+    flex-shrink: 0;
+}
+
+.result-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Body */
+.result-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+/* Header */
+.result-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.result-card-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.35;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.result-card-header p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+.result-card-header p b {
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+/* Tổng chi phí */
+.result-card-cost {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    padding: 12px 14px;
+    margin: 2px 0;
+
+    background: rgba(235, 193, 125, 0.21);
+}
+
+.result-card-cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.result-card-cost-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #9A3412;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.result-card-cost-value {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary-color);
+    line-height: 1.1;
+}
+
+.result-card-cost-per-person {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.result-card-cost-per-person strong {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+/* Chi tiết */
+.result-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+}
+
+.result-card-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 12.5px;
+    gap: 8px;
+}
+
+.result-card-detail-row span:first-child {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.result-card-detail-row span:last-child {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+}
+
+/* -----------------------------------------
+   8. TRẠNG THÁI RỖNG
+   ----------------------------------------- */
+
+.empty-result {
+    margin-top: 16px;
+    padding: 20px;
+
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+
+    background-color: var(--background);
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    text-align: center;
+}
+
+.empty-result.hidden {
+    display: none;
+}
+
+/* -----------------------------------------
+   9. GHI CHÚ
+   ----------------------------------------- */
+
+.result-note {
+    margin-top: 16px;
+    padding: 12px 16px;
+
+    border-left: 3px solid var(--primary-color);
+    border-radius: 0 8px 8px 0;
+
+    background-color: var(--primary-light);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    line-height: 1.6;
 }
