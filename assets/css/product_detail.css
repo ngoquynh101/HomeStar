@@ -1,0 +1,728 @@
+/* HEADER */
+
+/*Khung header*/
+.site-header{
+    display:flex; /*Đặt các phần tử con theo hàng ngang*/
+    justify-content: space-between; /*Căn đều các phần tử con theo chiều ngang, đẩy logo về bên trái, menu về bên phải*/
+    align-items: center; /*Căn giữa logo và menu theo chiều dọc*/
+    gap:30px;
+    padding:16px 40px;
+    background-color: var(--primary-dark);
+    }
+/*Khung logo */
+.site-header-logo{
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    background-color: var(--surface);
+    border-radius: 6px;
+}
+/*Ảnh logo*/
+.site-header-logo img{
+    display:block; /*Loại bỏ khoảng trống thừa thường xuất hiện dưới ảnh*/
+    width:auto;
+    max-width: 180px;
+    height:50px;
+    object-fit: contain; /*Giữ tỉ lệ ảnh, không bị méo*/
+}
+/*Khung navigation */
+.site-nav {
+    display: flex;
+    align-items: center;
+}
+/*Danh sách menu */
+.site-nav ul{
+    display: flex;
+    flex-direction: row;  /*Đặt các mục theo hàng ngang*/
+    list-style: none; /*Loại bỏ dấu chấm đầu dòng*/
+    align-items: center;
+    gap:24px;
+    margin:0;
+    padding:0;
+}
+/* Từng mục menu */
+.site-nav ul li {
+    margin:0;
+    padding:0;
+}
+/* Đường link menu */
+.site-nav ul li a {
+    display:block; /*Đặt link thành khối để dễ dàng căn chỉnh và thêm padding*/
+    padding: 10px 12px;
+    color: var(--surface);
+    text-decoration: none; /*Loại bỏ gạch chân mặc định*/
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition:all 0.3s ease; /*Hiệu ứng chuyển màu mượt mà khi hover*/ 
+}
+/* Hiệu ứng hover cho link menu */
+.site-nav ul li a:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+/* Khi link được chọn */
+.site-nav ul li a.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+
+/* ========================================
+   PRODUCT DETAIL - HOMESTAR
+======================================== */
+
+/* Căn giữa nội dung, tạo khoảng trắng hai bên */
+.room-page {
+    width: calc(100% - 80px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 0 48px;
+    box-sizing: border-box;
+}
+
+/* ĐƯỜNG DẪN */
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: var(--infor);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-color);
+}
+
+/* TIÊU ĐỀ */
+.room-title {
+    margin-bottom: 20px;
+    color: var(--primary-dark);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* THƯ VIỆN ẢNH */
+.room-gallery {
+    width: 100%;
+    margin-bottom: 24px;
+    padding: 0 12px 12px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(13, 43, 69, 0.08);
+}
+
+/* Khung ảnh lớn */
+.gallery-view {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+.gallery-view > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Bộ đếm ảnh */
+.gallery-counter {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 6px 12px;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Nút chuyển ảnh */
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 58px;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.gallery-arrow:hover {
+    background: var(--primary-color);
+}
+
+.gallery-prev {
+    left: 0;
+}
+
+.gallery-next {
+    right: 0;
+}
+
+/* Dãy ảnh thu nhỏ */
+.gallery-thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 4px 0;
+}
+
+/* Từng ảnh nhỏ */
+.thumbnail {
+    flex: 0 0 66px;
+    width: 66px;
+    height: 66px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail:hover {
+    opacity: 1;
+}
+
+.thumbnail.active {
+    border-color: var(--primary-color);
+    opacity: 1;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .gallery-view {
+        height: 360px;
+    }
+
+    .gallery-thumbnails {
+        justify-content: flex-start;
+    }
+
+    .thumbnail {
+        flex-basis: 60px;
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+    .room-gallery {
+        padding: 0 6px 8px;
+    }
+
+    .gallery-view {
+        height: 250px;
+    }
+
+    .gallery-thumbnails {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 10px 2px 5px;
+    }
+
+    .thumbnail {
+        flex: 0 0 58px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .gallery-arrow {
+        width: 34px;
+        height: 46px;
+        font-size: 22px;
+    }
+}
+/* BỐ CỤC NỘI DUNG */
+.room-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 24px;
+}
+
+.room-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.room-sidebar {
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+}
+
+/* CARD */
+.room-card {
+    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(13, 43, 69, 0.04);
+}
+
+.room-card h2 {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    color: var(--primary-dark);
+    font-size: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* GIÁ VÀ THÔNG TIN */
+.room-name {
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+    font-size: 26px;
+    font-weight: 600;
+}
+.room-price {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.room-quick-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.room-info {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 16px 16px;
+    margin: 0;
+}
+
+.room-info dt {
+    color: #64748b;
+}
+
+.room-info dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.room-info a {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+    .room-info {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .room-info dd {
+        margin-bottom: 10px;
+    }
+}
+.quick-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.quick-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.quick-item strong {
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+/* ĐỊA CHỈ */
+.room-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.info-icon {
+    color: var(--primary-color);
+    font-size: 24px;
+}
+
+.room-address strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.room-address p {
+    color: var(--text-secondary);
+}
+
+/* MÔ TẢ */
+.room-description {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* TIỆN ÍCH */
+.room-features {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 20px;
+    margin: 0;
+    padding: 0 0 24px;
+    list-style: none;
+    border-bottom: 1px solid var(--border);
+}
+.room-features li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 15px;
+}
+
+/* Dấu tích */
+.room-features li::before {
+    content: "✓";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Có tiện ích */
+.room-features .has-feature::before {
+    color: white;
+    background: #4caf50;
+}
+
+/* Không có tiện ích */
+.room-features .no-feature {
+    color: #d6d9de;
+}
+
+.room-features .no-feature::before {
+    color: white;
+    background: #e9ebee;
+}
+
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+}
+
+.feature-item span:first-child {
+    font-size: 20px;
+}
+
+
+/* BẢN ĐỒ GOOGLE MAPS */
+.room-map {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.room-map iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--infor);
+    text-decoration: none;
+}
+
+.map-link:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .room-map iframe {
+        height: 260px;
+    }
+}
+
+
+/* LIÊN HỆ */
+.contact-card h2 {
+    font-size: 19px;
+}
+
+.owner-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.owner-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.owner-info strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.owner-info p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.contact-note {
+    margin-bottom: 18px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* NÚT LIÊN HỆ */
+.contact-button,
+.message-button {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-button {
+    background-color: var(--primary-color);
+    color: var(--surface);
+}
+
+.contact-button:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.message-button {
+    background-color: var(--surface);
+    color: var(--primary-color);
+}
+
+.message-button:hover {
+    background-color: var(--primary-light);
+}
+
+.safety-note {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+.room-footer {
+    padding: 24px 20px;
+    background-color: var(--primary-dark);
+    color: var(--surface);
+    text-align: center;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+@media (max-width: 900px) {
+    .room-page {
+        padding: 20px 16px 36px;
+    }
+
+    .room-gallery {
+        height: 340px;
+    }
+
+    .room-layout {
+        grid-template-columns: minmax(0, 1fr) 270px;
+        gap: 16px;
+    }
+
+    .room-card {
+        padding: 18px;
+    }
+
+    .room-title {
+        font-size: 23px;
+    }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+@media (max-width: 680px) {
+    .room-page {
+        padding: 16px 12px 28px;
+    }
+
+    .room-title {
+        font-size: 21px;
+    }
+
+    .room-gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: 250px auto;
+        height: auto;
+    }
+
+    .gallery-side {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 120px;
+    }
+
+    .room-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .room-sidebar {
+        position: static;
+    }
+
+    .room-quick-info {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .room-features {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 10px;
+    }
+
+    .room-card {
+        padding: 16px;
+    }
+
+    .room-price {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 380px) {
+    .room-features {
+        grid-template-columns: 1fr;
+    }
+
+    .room-title {
+        font-size: 19px;
+    }
+}
+/* FOOTER */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap; /* cho phép phần tử xuống hàng khi cần */
+    justify-content: space-between; /* căn đều thẻ khám phá và khách hàng theo chiều ngang */
+    align-items: flex-start; /* căn phần đầu các cột thẳng hàng với nhau */
+    gap: 40px; /* khoảng cách giữa 2 thẻ */
+    padding: 32px 40px;
+    background-color: var(--primary-dark);
+    color: var(--surface);
+}
+/* Thong tin cong ty */
+.footer-thong-tin {
+    flex: 1;
+    min-width: 250px;
+}
+.footer-thong-tin h3, .footer-cot h3 {
+    margin-bottom: 16px;
+    font-size:18px;
+    color: var(--surface);
+}
+.footer-cot {
+    flex: 1;
+    min-width: 180px;
+}
+.footer-cot ul {
+    list-style: none; /* bỏ dấu chấm trước các mục danh sách */
+    margin: 0;
+    padding: 0;
+}
+.footer-cot li {
+    margin-bottom: 8px;
+}
+.footer-cot a {
+    color: var(--surface);
+    text-decoration: none; /*bỏ gạch chân*/
+    transition: color 0.3s ease;
+}
+.footer-cot a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+.footer-bottom {   
+    flex: 0 0 100%; /* bắt footer bottom chiếm toàn bộ chiều ngang */
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--primary-light);
+    font-size: 14px;}

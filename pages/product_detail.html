@@ -1,157 +1,314 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi tiết phòng</title>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homestar</title>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/product_detail.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <!-- logo -->
+      <div class="site-header-logo">
+        <a href="../index.html"
+          ><img src="../assets/images/common/logo.jpg" alt="Logo Homestar" />
+        </a>
+      </div>
+      <!-- Menu -->
+      <nav class="site-nav">
+        <ul>
+          <li><a href="../index.html" >Trang chủ</a></li>
+          <li><a href="../pages/products.html">Tìm phòng</a></li>
+          <li><a href="../pages/blogs.html" >Tin tức</a></li>
+          <li><a href="../pages/calculator.html">Tính chi phí</a></li>
+          <li><a href="../pages/account.html">Đăng nhập/Đăng ký</a></li>
+        </ul>
+      </nav>
+    </header>
+   </body>
+    <!-- NỘI DUNG -->
+    <main class="room-page">
 
-    <!-- 2. BREADCRUMB (Điều hướng) -->
-    <nav class="breadcrumb">
-        <p><a href="../index.html">Trang chủ</a> &rarr; <a href="products.html">Tìm phòng</a> &rarr; Chi tiết phòng</p>
-    </nav>
+        <!-- ĐƯỜNG DẪN -->
+        <nav class="breadcrumb">
+            <a href="../index.html">Trang chủ</a>
+            <span>/</span>
+            <a href="products.html">Tìm phòng</a>
+            <span>/</span>
+            <span>Chi tiết phòng</span>
+        </nav>
 
-    <!-- NỘI DUNG CHÍNH  -->
-    <main>
-        <article>
-            
-            <!-- A. KHU VỰC XEM PHÒNG 360°  -->
-            <section class="media-section">
-                <div class="viewer-container" id="viewer-360">
-                    <p>KHÔNG GIAN 360°</p>
-                    <p>[ Khu vực phòng ]</p>
-                    <button>&lt; Trước</button>
-                    <button>Sau &gt;</button>
-                </div>
-                
-                <div class="viewer-controls">
-                    <button>Phòng ngủ</button>
-                    <button>Phòng khách</button>
-                    <button>Bếp</button>
-                    <button>WC</button>
-                </div>
+        <!-- KHU VỰC ẢNH -->
+<!-- THƯ VIỆN ẢNH PHÒNG TRỌ -->
+<section class="room-gallery" aria-label="Thư viện ảnh phòng trọ">
 
-                <div class="viewer-thumbnails">
-                    <img src="thumb1.jpg" alt="[Ảnh thu nhỏ 1]">
-                    <img src="thumb2.jpg" alt="[Ảnh thu nhỏ 2]">
-                    <img src="thumb3.jpg" alt="[Ảnh thu nhỏ 3]">
-                    <img src="thumb4.jpg" alt="[Ảnh thu nhỏ 4]">
-                </div>
-            </section>
+    <!-- Ảnh lớn và nút chuyển ảnh -->
+    <div class="gallery-view">
+        <img
+            id="mainRoomImage"
+            src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1400&q=85"
+            alt="Ảnh phòng trọ 1"
+        >
 
-            <!-- B. TIÊU ĐỀ & TỔNG QUAN PHÒNG -->
-            <section class="overview-section">
-                <h1>Phòng studio đầy đủ nội thất</h1>
-                <p class="price-area">
-                    <strong>2.800.000đ/tháng</strong> - <strong>25m²</strong>
-                </p>
-                <p class="address"><strong>Địa chỉ:</strong> Số 10, ngõ 123, Đường Cầu Giấy, Hà Nội</p>
-                <p class="status"><strong>Trạng thái phòng:</strong> Còn trống</p>
-                
-                <div class="action-buttons">
-                    <!-- Nút này sau này sẽ dùng JS để mở thẻ <dialog> bên dưới -->
-                    <button type="button" id="btn-open-booking">Đặt lịch xem</button> 
-                    <button type="button">Liên hệ</button>
-                    <button type="button">&#9825; Yêu thích</button>
-                </div>
-            </section>
+        <span class="gallery-counter" id="galleryCounter">1 / 6</span>
 
-            <!-- C. THÔNG TIN MÔ TẢ & TIỆN ÍCH -->
-            <section class="description-section">
-                <h2>Thông tin mô tả</h2>
-                <p>Phòng rộng 25m², thiết kế hiện đại, ngập tràn ánh sáng tự nhiên. Tình trạng phòng mới, dọn dẹp sạch sẽ. Thời gian có thể chuyển vào: Ngay đầu tháng.</p>
-                <p><strong>Quy định cơ bản:</strong> Giờ giấc tự do, không nuôi thú cưng.</p>
-                
-                <h3>Tiện ích phòng</h3>
-                <ul>
-                    <li>Wifi</li>
-                    <li>Điều hòa</li>
-                    <li>Máy nóng lạnh</li>
-                    <li>Máy giặt</li>
-                    <li>Chỗ để xe</li>
-                    <li>Thang máy</li>
-                    <li>Camera an ninh</li>
-                </ul>
-            </section>
+        <button class="gallery-arrow gallery-prev"
+                type="button"
+                aria-label="Ảnh trước">
+            &#10094;
+        </button>
 
-            <!-- D. THÔNG TIN LIÊN HỆ -->
-            <section class="contact-section">
-                <h2>Thông tin liên hệ</h2>
-                <ul>
-                    <li><strong>Người cho thuê:</strong> Nguyễn Văn A</li>
-                    <li><strong>Số điện thoại:</strong> 0987.654.321</li>
-                    <li><strong>Email:</strong> chuthue@homestar.vn</li>
-                </ul>
-            </section>
+        <button class="gallery-arrow gallery-next"
+                type="button"
+                aria-label="Ảnh tiếp theo">
+            &#10095;
+        </button>
+    </div>
 
-            <!-- E. BẢN ĐỒ / VỊ TRÍ -->
-            <section class="map-section">
-                <h2>Bản đồ vị trí</h2>
-                <p><strong>Khu vực:</strong> Cầu Giấy, Hà Nội</p>
-                <p><strong>Tiện ích xung quanh:</strong> Gần Đại học Quốc Gia, gần siêu thị Winmart, gần bến xe bus.</p>
-                <div class="map-placeholder">
-                    <p>[ KHUNG BẢN ĐỒ GOOGLE MAPS ]</p>
-                </div>
-            </section>
+    <!-- Danh sách ảnh nhỏ -->
+    <div class="gallery-thumbnails" id="galleryThumbnails">
 
-        </article>
+        <button class="thumbnail active" type="button" aria-label="Xem ảnh 1">
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=300&q=75"
+                 data-full="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1400&q=85"
+                 alt="Phòng trọ 1">
+        </button>
 
-        <hr>
+        <button class="thumbnail" type="button" aria-label="Xem ảnh 2">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=300&q=75"
+                 data-full="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1400&q=85"
+                 alt="Phòng trọ 2">
+        </button>
 
-        <!-- F. PHÒNG TƯƠNG TỰ (Đề xuất thêm) -->
-        <section class="similar-rooms-section">
-            <h2>Phòng tương tự</h2>
-            <div class="similar-room-list">
-                <article class="room-card">
-                    <div class="thumbnail">[Ảnh đại diện 360°]</div>
-                    <h3>Phòng trọ khép kín Cầu Giấy</h3>
-                    <p>2.500.000đ/tháng - 20m²</p>
-                    <button>Xem chi tiết</button>
-                </article>
-                
-                <article class="room-card">
-                    <div class="thumbnail">[Ảnh đại diện 360°]</div>
-                    <h3>Phòng ban công thoáng mát</h3>
-                    <p>3.200.000đ/tháng - 28m²</p>
-                    <button>Xem chi tiết</button>
-                </article>
+        <button class="thumbnail" type="button" aria-label="Xem ảnh 3">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=300&q=75"
+                 data-full="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+                 alt="Phòng trọ 3">
+        </button>
+
+        <button class="thumbnail" type="button" aria-label="Xem ảnh 4">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=300&q=75"
+                 data-full="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85"
+                 alt="Phòng trọ 4">
+        </button>
+
+        <button class="thumbnail" type="button" aria-label="Xem ảnh 5">
+            <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=300&q=75"
+                 data-full="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1400&q=85"
+                 alt="Phòng trọ 5">
+        </button>
+
+        <button class="thumbnail" type="button" aria-label="Xem ảnh 6">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=300&q=75"
+                 data-full="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
+                 alt="Phòng trọ 6">
+        </button>
+
+    </div>
+</section>
+
+        <!-- NỘI DUNG VÀ SIDEBAR -->
+        <div class="room-layout">
+
+            <!-- CỘT TRÁI -->
+            <div class="room-main">
+
+                <!-- THÔNG TIN CƠ BẢN -->
+                <section class="room-card room-summary">
+                    <div class="room-name">
+                        Cho thuê phòng ngõ 185 Phạm Văn Đồng (gần Xuân Đỉnh)
+                    </div>
+                    <div class="room-price">
+                        Giá: 4.000.000 đ/tháng
+                    </div>
+
+                    <div class="room-quick-info">
+                        <div class="quick-item">
+                            <span class="quick-label">Diện tích</span>
+                            <strong>30 m²</strong>
+                        </div>
+
+                        <div class="quick-item">
+                            <span class="quick-label">Loại phòng</span>
+                            <strong>Phòng trọ</strong>
+                        </div>
+
+                        <div class="quick-item">
+                            <span class="quick-label">Tình trạng</span>
+                            <strong>Còn phòng</strong>
+                        </div>
+                    </div>
+
+                    <dl class="room-info">
+                       <dt>Quận huyện:</dt>
+                       <dd><a href="#">Nam Từ Liêm</a></dd>
+                       <dt>Địa chỉ:</dt>
+                       <dd>185 Đường Phạm Văn Đồng, Phường Xuân Đỉnh, Hà Nội</dd>
+                       <dt>Mã tin:</dt>
+                       <dd>#714693</dd>
+                       <dt>Ngày đăng:</dt>
+                       <dd>Thứ 5, 23:18 15/10/2026</dd>
+                       <dt>Ngày hết hạn:</dt>
+                       <dd>Thứ 3, 23:18 20/10/2026</dd>
+                   </dl>
+                </section>
+
+                <!-- MÔ TẢ -->
+                <section class="room-card">
+                    <h2>Thông tin mô tả</h2>
+
+                    <div class="room-description">
+                        <p>
+                            Phòng trọ có không gian thoáng mát,
+                            thiết kế gọn gàng, phù hợp với sinh viên
+                            và người đi làm.
+                        </p>
+
+                        <p>
+                            Phòng có khu vực sinh hoạt riêng,
+                            cửa sổ thông thoáng và các tiện ích
+                            phục vụ nhu cầu sinh hoạt hằng ngày.
+                        </p>
+
+                        <p>
+                            Vị trí thuận tiện cho việc đi lại,
+                            gần các tiện ích thiết yếu như chợ,
+                            cửa hàng tiện lợi và khu dân cư.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- ĐẶC ĐIỂM -->
+                <section class="room-card">
+                    <h2>Đặc điểm phòng trọ</h2>
+                            <ul class="room-features">
+                              <li class="has-feature">Đầy đủ nội thất</li>
+                              <li class="no-feature">Có gác</li>
+                              <li class="has-feature">Có kệ bếp</li>
+                              <li class="has-feature">Có máy lạnh</li>
+                              <li class="has-feature">Có máy giặt</li>
+                              <li class="has-feature">Có tủ lạnh</li>
+                              <li class="has-feature">Có thang máy</li>
+                              <li class="has-feature">Không chung chủ</li>
+                              <li class="has-feature">Giờ giấc tự do</li>
+                               <li class="no-feature">Có bảo vệ 24/24</li>
+                              <li class="has-feature">Có hầm để xe</li>
+                            </ul>
+                        </section>
+                </section>
+
+                <!-- VỊ TRÍ -->
+                <section class="room-card">
+                    <h2>Vị trí và bản đồ</h2>
+
+                    <p class="map-description">
+                        Địa chỉ: 185 Đường Phạm Văn Đồng, Phường Xuân Đỉnh, Hà Nội 
+                    </p>
+             <div class="room-map">
+               <iframe
+                   src="https://maps.google.com/maps?q=185%20Pham%20Van%20Dong%2C%20Ha%20Noi&output=embed"
+                   width="100%"
+                   height="350"
+                   style="border: 0;"
+                   loading="lazy"
+                   allowfullscreen
+                   referrerpolicy="no-referrer-when-downgrade"
+                   title="Bản đồ vị trí phòng trọ">
+               </iframe>
             </div>
-        </section>
-    </main>
 
-    <!-- 3. MODAL POPUP FORM ĐẶT LỊCH XEM PHÒNG (Nằm ngoài luồng trang) -->
-    <!-- Thẻ dialog mặc định sẽ ẩn đi, khi bạn click nút 'Đặt lịch xem', JS sẽ gọi dialog.showModal() -->
-    <dialog id="booking-modal">
-        <div class="modal-content">
-            <button type="button" class="close-modal">&times; Đóng</button>
-            <h2>Đăng ký xem phòng</h2>
-            <form action="#" method="POST">
-                <div class="form-group">
-                    <label for="fullname">Họ và tên:</label>
-                    <input type="text" id="fullname" name="fullname" required>
-                </div>
-                <div class="form-group">
-                    <label for="phone">Số điện thoại:</label>
-                    <input type="tel" id="phone" name="phone" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email">
-                </div>
-                <div class="form-group">
-                    <label for="view_date">Ngày muốn xem:</label>
-                    <input type="date" id="view_date" name="view_date" required>
-                </div>
-                <div class="form-group">
-                    <label for="view_time">Thời gian muốn xem:</label>
-                    <input type="time" id="view_time" name="view_time" required>
-                </div>
-                <div class="form-group">
-                    <label for="note">Ghi chú:</label>
-                    <textarea id="note" name="note" rows="4"></textarea>
-                </div>
-                <button type="submit">Xác nhận đặt lịch</button>
-            </form>
+                 <a
+                   class="map-link"
+                   href="https://www.google.com/maps/search/?api=1&query=185+Pham+Van+Dong%2C+Ha+Noi"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                 Xem đường đi trên Google Maps ↗
+                </a>
+
+                </section>
+
+            </div>
+
+            <!-- SIDEBAR LIÊN HỆ -->
+            <aside class="room-sidebar">
+
+                <section class="room-card contact-card">
+                    <h2>Thông tin liên hệ</h2>
+
+                    <div class="owner-info">
+                        <div class="owner-avatar">HS</div>
+
+                        <div>
+                            <strong>Chủ phòng trọ</strong>
+                            <p>Người đăng tin</p>
+                        </div>
+                    </div>
+
+                    <p class="contact-note">
+                        Liên hệ để hỏi thêm thông tin
+                        và đặt lịch xem phòng.
+                    </p>
+
+                    <a class="contact-button"
+                       href="tel:0000000000">
+                        Gọi điện
+                    </a>
+
+                    <a class="message-button"
+                       href="account.html">
+                        Nhắn tin
+                    </a>
+
+                    <p class="safety-note">
+                        Lưu ý: Hãy xem phòng thực tế và xác minh
+                        thông tin trước khi đặt cọc.
+                    </p>
+                </section>
+
+            </aside>
+
         </div>
-    </dialog>
+
+    </main>
+    <!-- footer -->
+    <footer class="site-footer">
+        <div class="footer-thong-tin">
+          <a href="index.html" class="site-footer-logo">
+            <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo HomeStar">
+          </a>
+          <h3>CÔNG TY TNHH HOMESTAR</h3>
+          <p>
+            Địa chỉ: 123 Đường ABC, Quận XYZ, Hà Nội
+          </p>
+          <p>
+            Điện thoại: 0123 456 789
+          </p>
+          <p>
+            Nhóm: Coconut
+          </p>
+        </div>
+        <div class="footer-cot">
+          <h3>Khám phá</h3>
+          <ul>
+            <li><a href="../pages/about.html">Giới thiệu</a></li>
+            <li><a href="../pages/rules.html">Quy chế hoạt động</a></li>
+            <li><a href="../pages/terms.html">Quy định sử dụng</a></li>
+            <li><a href="../pages/privacy.html">Chính sách bảo mật</a></li>
+          </ul>
+        </div>
+        <div class="footer-cot">
+          <h3>Dành cho khách hàng</h3>
+          <ul>
+            <li><a href="../pages/questions.html">Câu hỏi thường gặp</a></li>
+            <li><a href="../pages/posting-rules.html">Quy định đăng tin</a></li>
+            <li><a href="../pages/complaint-resolution.html">Giải quyết khiếu nại</a></li>
+            <li><a href="../pages/contact.html">Liên hệ</a></li>
+          </ul>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
+        </div>
+    </footer>
+</body>
+</html>
