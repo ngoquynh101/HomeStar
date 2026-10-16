@@ -107,6 +107,7 @@ h1,h2,h3,h4,h5,h6{
     background-color: var(--primary-dark);
     }
 /*Khung logo */
+<<<<<<< HEAD
 .site-header-logo{
     display: flex;
     align-items: center;
@@ -116,6 +117,16 @@ h1,h2,h3,h4,h5,h6{
 }
 /*Ảnh logo*/
 .site-header-logo img{
+=======
+.site-header-logo, .site-footer-logo {
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 6px;
+}
+/*Ảnh logo*/
+.site-header-logo img, .site-footer-logo img{
+>>>>>>> 73165f2afb49f87ff8ce2c12d3b93ae3e4c37b88
     display:block; /*Loại bỏ khoảng trống thừa thường xuất hiện dưới ảnh*/
     width:auto;
     max-width: 180px;
@@ -155,11 +166,66 @@ h1,h2,h3,h4,h5,h6{
 }
 /* Hiệu ứng hover cho link menu */
 .site-nav ul li a:hover {
+<<<<<<< HEAD
     background-color: var(--primary-light);
+=======
+>>>>>>> 73165f2afb49f87ff8ce2c12d3b93ae3e4c37b88
     color: var(--primary-color);
 }
 /* Khi link được chọn */
 .site-nav ul li a.active {
     background-color: var(--primary-light);
     color: var(--primary-color);
+<<<<<<< HEAD
+=======
+}
+/* FOOTER */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap; /* cho phép phần tử xuống hàng khi cần */
+    justify-content: space-between; /* căn đều thẻ khám phá và khách hàng theo chiều ngang */
+    align-items: flex-start; /* căn phần đầu các cột thẳng hàng với nhau */
+    gap: 40px; /* khoảng cách giữa 2 thẻ */
+    padding: 32px 40px;
+    background-color: var(--primary-dark);
+    color: var(--surface);
+}
+/* Thong tin cong ty */
+.footer-thong-tin {
+    flex: 1;
+    min-width: 250px;
+}
+.footer-thong-tin h3, .footer-cot h3 {
+    margin-bottom: 16px;
+    font-size:18px;
+    color: var(--surface);
+}
+.footer-cot {
+    flex: 1;
+    min-width: 180px;
+}
+.footer-cot ul {
+    list-style: none; /* bỏ dấu chấm trước các mục danh sách */
+    margin: 0;
+    padding: 0;
+}
+.footer-cot li {
+    margin-bottom: 8px;
+}
+.footer-cot a {
+    color: var(--surface);
+    text-decoration: none; /*bỏ gạch chân*/
+    transition: color 0.3s ease;
+}
+.footer-cot a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+.footer-bottom {   
+    flex: 0 0 100%; /* bắt footer bottom chiếm toàn bộ chiều ngang */
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--primary-light);
+    font-size: 14px;
+>>>>>>> 73165f2afb49f87ff8ce2c12d3b93ae3e4c37b88
 }
