@@ -33,7 +33,7 @@
         <section class="khu-vuc-tim-kiem">
             <input type="text" class="o-tim-kiem"
             placeholder="Nhập địa điểm, phòng trọ,... mà bạn muốn tìm kiếm">
-            <button type="button" class=" btn nut-tim-kiem">
+            <button type="submit" class="btn nut-tim-kiem">
                 Tìm kiếm
             </button>
         </section>
@@ -107,72 +107,77 @@
                 </div>
                 <h2>Danh sách phòng</h2>
                 <div class="danh-sach-phong">
-                    <!-- Phòng 1 -->
-                    <article class="the-phong">
-                        <div class="khung-anh-phong">
-                            <img src="../assets/images/rooms/room1/room1_1.jpg" alt="Phòng 1">
-                        </div>
-                        <div class="thong-tin-phong">
-                            <h3>Phòng trọ cao cấp với ban công</h3>
-                            <p>Địa chỉ: Số 12, ngõ 321, Đường Hoàng Quốc Việt, Hà Nội</p>
-                            <p>Giá: <b>4 500 000 VNĐ/tháng</b> Diện tích: <b>30m²</b></p>
-                            <a href="product_detail.html" class="nut-xem-chi-tiet">Xem chi tiết</a>
-                        </div>
-                    </article>
+                        <!-- Phòng 1 -->
+                        <a href="product_detail.html">
+                        <article class="card the-phong">
+                            <div class="khung-anh-phong">
+                                <img src="../assets/images/rooms/room1/room1_1.jpg" alt="Phòng 1">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Phòng trọ cao cấp với ban công</h3>
+                                <p class="card-text">Địa chỉ: Số 12, ngõ 321, Đường Hoàng Quốc Việt, Hà Nội</p>
+                                <p class="card-text">Giá: <b>4 500 000 VNĐ/tháng</b> Diện tích: <b>30m²</b></p>
+                            </div>
+                        </article>
+                        </a>
                     <!-- Phòng 2 -->
-                    <article class="the-phong">
-                        <div class="khung-anh-phong">
-                            <img src="../assets/images/rooms/room2/room2_1.jpg" alt="Phòng 2">
-                        </div>
-                        <div class="thong-tin-phong">
-                            <h3>Phòng trọ tiện nghi khép kín đầy đủ nội thất</h3>
-                            <p>Địa chỉ: Số 8, ngõ 456, Đường Láng, Hà Nội</p>
-                            <p>Giá: <b>3 000 000 VNĐ/tháng</b> Diện tích: <b>25m²</b></p>
-                            <a href="product_detail.html" class="nut-xem-chi-tiet">Xem chi tiết</a>
-                        </div>
-                    </article>
+                        <a href="product_detail.html" >
+                        <article class="card the-phong">
+                            <div class="khung-anh-phong">
+                                <img src="../assets/images/rooms/room2/room2_1.jpg" alt="Phòng 2">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Phòng trọ tiện nghi khép kín đầy đủ nội thất</h3>
+                                <p class="card-text">Địa chỉ: Số 8, ngõ 456, Đường Láng, Hà Nội</p>
+                                <p class="card-text">Giá: <b>3 000 000 VNĐ/tháng</b> Diện tích: <b>25m²</b></p>
+                            </div>
+                        </article>
+                        </a>
                     <!-- Phòng 3 -->
-                    <article class="the-phong">
-                        <div class="khung-anh-phong">
-                            <img src="../assets/images/rooms/room3/room3_1.jpg" alt="Phòng 3">
-                        </div>
-                        <div class="thong-tin-phong">
-                            <h3>Phòng trọ giá rẻ cho sinh viên</h3>
-                            <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
-                            <p>Giá: <b>1 800 000 VNĐ/tháng</b> Diện tích: <b>18m²</b></p>
-                            <a href="product_detail.html" class="nut-xem-chi-tiet">Xem chi tiết</a>
-                        </div>
-                    </article>
+                        <a href="product_detail.html">
+                        <article class="card the-phong">
+                            <div class="khung-anh-phong">
+                                <img src="../assets/images/rooms/room3/room3_1.jpg" alt="Phòng 3">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Phòng trọ giá rẻ cho sinh viên</h3>
+                                <p class="card-text">Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
+                                <p class="card-text">Giá: <b>1 800 000 VNĐ/tháng</b> Diện tích: <b>18m²</b></p>
+                            </div>
+                        </article>
+                        </a>
                     <!-- Phòng 4 -->
-                    <article class="the-phong">
-                        <div class="khung-anh-phong">
-                            <img src="../assets/images/rooms/room4/room4_1.jpg" alt="Phòng 4">
-                        </div>
-                        <div class="thong-tin-phong">
-                            <h3>Phòng trọ hiện đại, nội thất mới 100%</h3>
-                            <p>Địa chỉ: Số 15, ngõ 123, Đường Trần Hưng Đạo, Hà Nội</p>
-                            <p>Giá: <b>5 000 000 VNĐ/tháng</b> Diện tích: <b>35m²</b></p>
-                            <a href="product_detail.html" class="nut-xem-chi-tiet">Xem chi tiết</a>
-                        </div>
-                    </article>
+                        <a href="product_detail.html">
+                        <article class="card the-phong">
+                            <div class="khung-anh-phong">
+                                <img src="../assets/images/rooms/room4/room4_1.jpg" alt="Phòng 4">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Phòng trọ hiện đại, nội thất mới 100%</h3>
+                                <p class="card-text">Địa chỉ: Số 15, ngõ 123, Đường Trần Hưng Đạo, Hà Nội</p>
+                                <p class="card-text">Giá: <b>5 000 000 VNĐ/tháng</b> Diện tích: <b>35m²</b></p>
+                            </div>
+                        </article>
+                        </a>
                     <!-- Phòng 5 -->
-                    <article class="the-phong">
-                        <div class="khung-anh-phong">
-                            <img src="../assets/images/rooms/room5/room5_1.jpg" alt="Phòng 5">
-                        </div>
-                        <div class="thong-tin-phong">
-                            <h3>Phòng trọ cao cấp, view đẹp</h3>
-                            <p>Địa chỉ: Số 20, ngõ 456, Đường Kim Mã, Hà Nội</p>
-                            <p>Giá: <b>6 000 000 VNĐ/tháng</b> Diện tích: <b>40m²</b></p>
-                            <a href="product_detail.html" class="nut-xem-chi-tiet">Xem chi tiết</a>
-                        </div>
-                    </article>
+                        <a href="product_detail.html">
+                        <article class="card the-phong">
+                            <div class="khung-anh-phong">
+                                <img src="../assets/images/rooms/room5/room5_1.jpg" alt="Phòng 5">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Phòng trọ cao cấp, view đẹp</h3>
+                                <p class="card-text">Địa chỉ: Số 20, ngõ 456, Đường Kim Mã, Hà Nội</p>
+                                <p class="card-text">Giá: <b>6 000 000 VNĐ/tháng</b> Diện tích: <b>40m²</b></p>
+                            </div>
+                        </article>
+                        </a>
                     <div class="phan-trang">
-                        <button type ="button" class="nut-phan-trang">Trước</button>
-                        <button type ="button" class="nut-phan-trang">1</button>
+                        <button type ="button" class="nut-phan-trang">&laquo; Trước</button>
+                        <button type ="button" class="nut-phan-trang active">1</button>
                         <button type ="button" class="nut-phan-trang">2</button>
                         <button type ="button" class="nut-phan-trang">3</button>
-                        <button type ="button" class="nut-phan-trang">Sau</button>
+                        <button type ="button" class="nut-phan-trang">Sau &raquo;</button>
                     </div>
                 </div>
             </div>
