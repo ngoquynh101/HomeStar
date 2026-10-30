@@ -10,27 +10,30 @@
     <title>Tài khoản</title>
 
 
-    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/account.css">
+    <link rel="stylesheet" href="../assets/css/post_room.css">
 </head>
 
 
 <body>
 
-    <header>
+    <header class="site-header">
         <!-- logo -->
-        <div>
-            <a href="index.html"><img src="assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar" />
+        <div class="site-header-logo">
+            <a href="index.html"><img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
+                    alt="Logo Homestar" />
             </a>
         </div>
         <!-- Menu -->
-        <nav>
+        <nav class="site-nav">
             <ul>
-                <li><a href="index.html">Trang chủ</a></li>
-                <li><a href="pages/products.html">Tìm phòng</a></li>
-                <li><a href="pages/blogs.html">Tin tức</a></li>
-                <li><a href="pages/calculator.html">Tính chi phí</a></li>
-                <li><a href="pages/login.html" class="btn btn-outline">Đăng nhập</a></li>
-                <li><a href="pages/register.html" class="btn">Đăng ký</a></li>
+                <li><a href="../index.html">Trang chủ</a></li>
+                <li><a href="products.html">Tìm phòng</a></li>
+                <li><a href="blogs.html">Tin tức</a></li>
+                <li><a href="calculator.html">Tính chi phí</a></li>
+                <li><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
+                <li><a href="register.html" class="btn">Đăng ký</a></li>
             </ul>
         </nav>
     </header>
@@ -48,10 +51,6 @@
 
 
             <aside class="account-sidebar">
-                <div class="sidebar-logo">
-                    <img src="../assets/images/logo.jpg" alt="HomeStar">
-                </div>
-
 
                 <div class="sidebar-user">
                     <div class="user-avatar">
@@ -86,18 +85,13 @@
                     </a>
                 </nav>
 
-
             </aside>
-
 
             <!-- CONTENT -->
 
-
             <section class="account-content">
 
-
                 <!-- 1.Tổng quan -->
-
 
                 <section id="landlord-overview" class="account-section">
                     <div class="dashboard-header">
@@ -110,18 +104,14 @@
                             </p>
                         </div>
 
-
                         <!-- Nút đăng phòng -->
-
 
                         <button type="button" class="primary-button" id="openPostRoomBtn">
                             + Đăng phòng
                         </button>
                     </div>
 
-
                     <!-- Thống kê -->
-
 
                     <div class="dashboard-statistics">
                         <div class="stat-card">
@@ -135,7 +125,6 @@
                                 5
                             </strong>
                         </div>
-
 
                         <div class="stat-card">
                             <span class="stat-icon">
@@ -166,7 +155,6 @@
 
                     <!-- Phòng đang trống -->
 
-
                     <div class="dashboard-block">
                         <div class="section-header">
                             <div>
@@ -175,7 +163,7 @@
                                 </h2>
                             </div>
                             <a href="#landlord-rooms">
-                                Xem tất cả
+                                Xem tất cả >>
                             </a>
                         </div>
 
@@ -183,60 +171,41 @@
                         <div class="room-list">
                             <article class="room-card">
                                 <div class="room-image">
-                                    <img src="../assets/images/rooms/phong1.jpg" alt="Phòng 301">
+                                    <img src="../assets/images/rooms/room1/room1_1.jpg" alt="ảnh phòng">
                                 </div>
 
 
                                 <div class="room-info">
-                                    <h3>
-                                        Phòng 301
-                                    </h3>
-                                    <p>
-                                        Cầu Giấy, Hà Nội
-                                    </p>
-                                    <strong>
-                                        3.200.000đ/tháng
-                                    </strong>
+                                    <h3>Phòng studio đầy đủ nội thất</h3>
+                                    <p>Địa chỉ: Số 10, ngõ 123, Đường Cầu Giấy, Hà Nội</p>
+                                    <p>Giá: <b>3.200.000đ/tháng</b> Diện tích: <b>30m²</b></p>
                                 </div>
                             </article>
 
 
                             <article class="room-card">
                                 <div class="room-image">
-                                    <img src="../assets/images/rooms/phong2.jpg" alt="Phòng 202">
+                                    <img src="../assets/images/rooms/room2/room2_1.jpg" alt="ảnh phòng">
                                 </div>
 
-
                                 <div class="room-info">
-                                    <h3>
-                                        Phòng 202
-                                    </h3>
-                                    <p>
-                                        Đống Đa, Hà Nội
-                                    </p>
-                                    <strong>
-                                        2.800.000đ/tháng
-                                    </strong>
+                                    <h3>Phòng trọ tiện nghi gần trung tâm</h3>
+                                    <p>Địa chỉ: Số 5, ngõ 456, Đường Láng, Hà Nội</p>
+                                    <p>Giá: <b>3.500.000đ/tháng</b> Diện tích: <b>25m²</b></p>
                                 </div>
                             </article>
 
 
                             <article class="room-card">
                                 <div class="room-image">
-                                    <img src="../assets/images/rooms/phong3.jpg" alt="Phòng 105">
+                                    <img src="../assets/images/rooms/room3/room3_1.jpg" alt="ảnh phòng">
                                 </div>
 
 
                                 <div class="room-info">
-                                    <h3>
-                                        Phòng 105
-                                    </h3>
-                                    <p>
-                                        Thanh Xuân, Hà Nội
-                                    </p>
-                                    <strong>
-                                        3.500.000đ/tháng
-                                    </strong>
+                                    <h3>Phòng trọ giá rẻ cho sinh viên</h3>
+                                    <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
+                                    <p>Giá: <b>1.800.000đ/tháng</b> Diện tích: <b>18m²</b></p>
                                 </div>
                             </article>
                         </div>
@@ -254,7 +223,7 @@
                                 </h2>
                             </div>
                             <a href="#landlord-appointments">
-                                Xem tất cả
+                                Xem tất cả >>
                             </a>
                         </div>
 
@@ -336,20 +305,14 @@
                     <div class="management-list">
                         <div class="management-room">
                             <div class="management-room-image">
-                                <img src="../assets/images/rooms/phong1.jpg" alt="Phòng 301">
+                                <img src="../assets/images/rooms/room1/room1_1.jpg" alt="ảnh phòng 1_1">
                             </div>
 
 
                             <div class="management-room-info">
-                                <h3>
-                                    Phòng 301
-                                </h3>
-                                <p>
-                                    Cầu Giấy, Hà Nội
-                                </p>
-                                <strong>
-                                    3.200.000đ/tháng
-                                </strong>
+                                <h3>Phòng studio đầy đủ nội thất</h3>
+                                <p>Địa chỉ: Số 10, ngõ 123, Đường Cầu Giấy, Hà Nội</p>
+                                <p>Giá: <b>3.200.000đ/tháng</b> Diện tích: <b>30m²</b></p>
                                 <span class="status available">
                                     Đang trống
                                 </span>
@@ -376,20 +339,16 @@
 
                         <div class="management-room">
                             <div class="management-room-image">
-                                <img src="../assets/images/rooms/phong2.jpg" alt="Phòng 202">
+                                <img src="../assets/images/rooms/room2/room2_3.jpg" alt="ảnh phòng 2_3">
                             </div>
 
 
                             <div class="management-room-info">
-                                <h3>
-                                    Phòng 202
-                                </h3>
-                                <p>
-                                    Đống Đa, Hà Nội
-                                </p>
-                                <strong>
-                                    2.800.000đ/tháng
-                                </strong>
+                                <div class="room-info">
+                                    <h3>Phòng trọ tiện nghi gần trung tâm</h3>
+                                    <p>Địa chỉ: Số 5, ngõ 456, Đường Láng, Hà Nội</p>
+                                    <p>Giá: <b>3.500.000đ/tháng</b> Diện tích: <b>25m²</b></p>
+                                </div>
                                 <span class="status rented">
                                     Đã cho thuê
                                 </span>
@@ -416,20 +375,14 @@
 
                         <div class="management-room">
                             <div class="management-room-image">
-                                <img src="../assets/images/rooms/phong3.jpg" alt="Phòng 105">
+                                <img src="../assets/images/rooms/room3/room3_2.jpg" alt="ảnh phòng 3_2">
                             </div>
 
 
                             <div class="management-room-info">
-                                <h3>
-                                    Phòng 105
-                                </h3>
-                                <p>
-                                    Thanh Xuân, Hà Nội
-                                </p>
-                                <strong>
-                                    3.500.000đ/tháng
-                                </strong>
+                                <h3>Phòng trọ giá rẻ cho sinh viên</h3>
+                                <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
+                                <p>Giá: <b>1.800.000đ/tháng</b> Diện tích: <b>18m²</b></p>
                                 <span class="status available">
                                     Đang trống
                                 </span>
@@ -456,20 +409,14 @@
 
                         <div class="management-room">
                             <div class="management-room-image">
-                                <img src="../assets/images/rooms/phong4.jpg" alt="Phòng 402">
+                                <img src="../assets/images/rooms/room4/room4_2.jpg" alt="ảnh phòng 4_2">
                             </div>
 
 
                             <div class="management-room-info">
-                                <h3>
-                                    Phòng 402
-                                </h3>
-                                <p>
-                                    Hoàn Kiếm, Hà Nội
-                                </p>
-                                <strong>
-                                    4.000.000đ/tháng
-                                </strong>
+                                <h3>Phòng trọ mới khai trương</h3>
+                                <p>Địa chỉ: Đống Đa, Hà Nội</p>
+                                <p>Giá: <b>5 000 000đ/tháng</b> Diện tích: <b>30m²</b></p>
                                 <span class="status available">
                                     Đang trống
                                 </span>
@@ -496,20 +443,14 @@
 
                         <div class="management-room">
                             <div class="management-room-image">
-                                <img src="../assets/images/rooms/phong5.jpg" alt="Phòng 503">
+                                <img src="../assets/images/rooms/room5/room5_2.jpg" alt="ảnh phòng 5_2">
                             </div>
 
 
                             <div class="management-room-info">
-                                <h3>
-                                    Phòng 503
-                                </h3>
-                                <p>
-                                    Tây Hồ, Hà Nội
-                                </p>
-                                <strong>
-                                    3.800.000đ/tháng
-                                </strong>
+                                <h3>Phòng trọ gần trường HVNH</h3>
+                                <p>Địa chỉ: Đặng Văn Ngữ, Đống Đa, Hà Nội</p>
+                                <p>Giá: <b>2 300 000đ/tháng</b> Diện tích: <b>24m²</b></p>
                                 <span class="status available">
                                     Đang trống
                                 </span>
@@ -768,374 +709,376 @@
 
         <!-- FORM ĐĂNG PHÒNG -->
         <section id="post-room-section" class="post-room-section">
-            <div class="post-room-header">
-                <div>
-                    <h1>Đăng phòng cho thuê</h1>
+            <div class="post-room-modal-content">
+                <div class="post-room-header">
+                    <div>
+                        <h1>Đăng phòng cho thuê</h1>
+                    </div>
+
+
+                    <button type="button" class="close-post-room" id="closePostRoomBtn">
+                        &times;
+                    </button>
                 </div>
 
 
-                <button type="button" class="close-post-room" id="closePostRoomBtn">
-                    &times;
-                </button>
-            </div>
+                <!-- Thanh tiến trình -->
 
 
-            <!-- Thanh tiến trình -->
+                <div class="post-room-steps">
+                    <div class="post-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span>Thông tin phòng</span>
+                    </div>
 
 
-            <div class="post-room-steps">
-                <div class="post-step active" data-step="1">
-                    <div class="step-number">1</div>
-                    <span>Thông tin phòng</span>
+                    <div class="step-line"></div>
+
+
+                    <div class="post-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span>Hình ảnh</span>
+                    </div>
+
+
+                    <div class="step-line"></div>
+
+
+                    <div class="post-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span>Tiện ích</span>
+                    </div>
+
+
                 </div>
 
 
-                <div class="step-line"></div>
+                <!-- Nội dung các bước -->
 
 
-                <div class="post-step" data-step="2">
-                    <div class="step-number">2</div>
-                    <span>Hình ảnh</span>
-                </div>
-
-
-                <div class="step-line"></div>
-
-
-                <div class="post-step" data-step="3">
-                    <div class="step-number">3</div>
-                    <span>Tiện ích</span>
-                </div>
-
-
-            </div>
-
-
-            <!-- Nội dung các bước -->
-
-
-            <form id="postRoomForm">
-                <!-- Bước 1 -->
-                <div class="post-room-step-content active" id="poststep1">
-                    <div class="post-room-section-title">
-                        <h2>Thông tin phòng</h2>
-                    </div>
-
-
-                    <div class="post-form-group">
-                        <label for="roomTitle">Tiêu đề:</label>
-
-
-                        <input type="text" id="roomTitle" name="roomTitle"
-                            placholder="Ví dụ: Phòng studio đầy đủ nội thất" required>
-                    </div>
-
-
-                    <div class="post-form-group">
-                        <label for="roomDescription">Mô tả:</label>
-
-
-                        <textarea type="text" id="roomDescription" name="roomDescription" rows="5" required></textarea>
-                    </div>
-
-
-                    <div class="post-room-group">
-                        <label for="roomAddress">Địa chỉ:</label>
-
-
-                        <input type="text" id="roomAddress" name="roomAddress" required>
-                    </div>
-
-
-                    <div class="post-room-group">
-                        <label for="roomArea">Diện tích:</label>
-
-
-                        <div class="input-with-unit">
-                            <input type="number" id="roomArea" name="roomArea" min="0" step="0.1" required>
-
-
-                            <span>m2</span>
-                        </div>
-                    </div>
-
-
-                    <div class="post-form-group">
-                        <label for="roomPrice">
-                            Giá thuê:
-                        </label>
-
-
-                        <div class="input-with-unit">
-                            <input type="number" id="roomPrice" name="roomPrice" min="0" required>
-
-
-                            <span>VNĐ/tháng</span>
+                <form id="postRoomForm">
+                    <!-- Bước 1 -->
+                    <div class="post-room-step-content active" id="poststep1">
+                        <div class="post-room-section-title">
+                            <h2>Thông tin phòng</h2>
                         </div>
 
 
                         <div class="post-form-group">
-                            <label for="electricityPrice">Giá điện</label>
+                            <label for="roomTitle">Tiêu đề:</label>
+
+
+                            <input type="text" id="roomTitle" name="roomTitle"
+                                placholder="Ví dụ: Phòng studio đầy đủ nội thất" required>
+                        </div>
+
+
+                        <div class="post-form-group">
+                            <label for="roomDescription">Mô tả:</label>
+
+
+                            <textarea type="text" id="roomDescription" name="roomDescription" rows="5"
+                                required></textarea>
+                        </div>
+
+
+                        <div class="post-room-group">
+                            <label for="roomAddress">Địa chỉ:</label>
+
+
+                            <input type="text" id="roomAddress" name="roomAddress" required>
+                        </div>
+
+
+                        <div class="post-room-group">
+                            <label for="roomArea">Diện tích:</label>
 
 
                             <div class="input-with-unit">
-                                <input type="number" id="electricityPrice" min="0" placeholder="Ví dụ: 3500">
-                                <span>VNĐ/kWh</span>
+                                <input type="number" id="roomArea" name="roomArea" min="0" step="0.1" required>
+
+
+                                <span>m2</span>
                             </div>
                         </div>
 
 
-                        <!-- Giá nước -->
                         <div class="post-form-group">
-                            <label>Cách tính tiền nước</label>
+                            <label for="roomPrice">
+                                Giá thuê:
+                            </label>
 
 
-                            <div class="water-type-options">
-                                <label class="water-type-option">
-                                    <input type="radio" name="waterType" value="per_unit" checked>
-                                    <span>Theo số</span>
-                                </label>
+                            <div class="input-with-unit">
+                                <input type="number" id="roomPrice" name="roomPrice" min="0" required>
 
 
-                                <label class="water-type-option">
-                                    <input type="radio" name="waterType" value="fixed">
-                                    <span>Cố định</span>
-                                </label>
+                                <span>VNĐ/tháng</span>
                             </div>
 
 
-                            <div class="water-price-group" id="waterPerUnitGroup">
-                                <label for="waterPrice">Giá nước</label>
+                            <div class="post-form-group">
+                                <label for="electricityPrice">Giá điện</label>
 
 
                                 <div class="input-with-unit">
-                                    <input type="number" id="waterPrice" min="0" placeholder="Ví dụ: 30000">
-                                    <span>VNĐ/m³</span>
+                                    <input type="number" id="electricityPrice" min="0" placeholder="Ví dụ: 3500">
+                                    <span>VNĐ/kWh</span>
                                 </div>
                             </div>
 
 
-                            <div class="water-price-group" id="waterFixedGroup" style="display: none;">
-                                <label for="waterFixedPrice">Tiền nước</label>
+                            <!-- Giá nước -->
+                            <div class="post-form-group">
+                                <label>Cách tính tiền nước</label>
+
+
+                                <div class="water-type-options">
+                                    <label class="water-type-option">
+                                        <input type="radio" name="waterType" value="per_unit" checked>
+                                        <span>Theo số</span>
+                                    </label>
+
+
+                                    <label class="water-type-option">
+                                        <input type="radio" name="waterType" value="fixed">
+                                        <span>Cố định</span>
+                                    </label>
+                                </div>
+
+
+                                <div class="water-price-group" id="waterPerUnitGroup">
+                                    <label for="waterPrice">Giá nước</label>
+
+
+                                    <div class="input-with-unit">
+                                        <input type="number" id="waterPrice" min="0" placeholder="Ví dụ: 30000">
+                                        <span>VNĐ/m³</span>
+                                    </div>
+                                </div>
+
+
+                                <div class="water-price-group" id="waterFixedGroup" style="display: none;">
+                                    <label for="waterFixedPrice">Tiền nước</label>
+
+
+                                    <div class="input-with-unit">
+                                        <input type="number" id="waterFixedPrice" min="0" placeholder="Ví dụ: 100000">
+                                        <span>VNĐ/tháng</span>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="post-form-group">
+                                <label for="internetFee">Phí Internet</label>
 
 
                                 <div class="input-with-unit">
-                                    <input type="number" id="waterFixedPrice" min="0" placeholder="Ví dụ: 100000">
+                                    <input type="number" id="internetFee" min="0" value="0" placeholder="Ví dụ: 100000">
+                                    <span>VNĐ/tháng</span>
+                                </div>
+                            </div>
+
+
+                            <div class="post-form-group">
+                                <label for="serviceFee">Phí dịch vụ</label>
+
+
+                                <div class="input-with-unit">
+                                    <input type="number" id="serviceFee" min="0" value="0" placeholder="Ví dụ: 150000">
                                     <span>VNĐ/tháng</span>
                                 </div>
                             </div>
                         </div>
 
 
-                        <div class="post-form-group">
-                            <label for="internetFee">Phí Internet</label>
+                        <!-- Thông tin liên hệ -->
+                        <div class="contact-info-box">
+                            <div class="contact-info-header">
+                                <h3>
+                                    Thông tin liên hệ
+                                </h3>
+                            </div>
 
 
-                            <div class="input-with-unit">
-                                <input type="number" id="internetFee" min="0" value="0" placeholder="Ví dụ: 100000">
-                                <span>VNĐ/tháng</span>
+                            <div class="contact-info-item">
+                                <span>
+                                    Người cho thuê:
+                                </span>
+
+
+                                <strong id="postRoomLandlordName">
+                                    Nguyễn Văn A
+                                </strong>
+                            </div>
+
+
+                            <div class="contact-info-item">
+                                <span>
+                                    Số điện thoại:
+                                </span>
+
+
+                                <strong id="postRoomLandlordPhone">
+                                    09xx xxx xxx
+                                </strong>
+                            </div>
+
+
+                            <div class="contact-info-item">
+                                <span>
+                                    Email:
+                                </span>
+
+
+                                <strong id="postRoomLandlordEmail">
+                                    nguyenvana@gmail.com
+                                </strong>
                             </div>
                         </div>
 
 
-                        <div class="post-form-group">
-                            <label for="serviceFee">Phí dịch vụ</label>
+                        <div class="post-room-actions">
+                            <button type="button" class="primary-button" id="nextStep1">Tiếp tục</button>
+                        </div>
+                    </div>
 
 
-                            <div class="input-with-unit">
-                                <input type="number" id="serviceFee" min="0" value="0" placeholder="Ví dụ: 150000">
-                                <span>VNĐ/tháng</span>
+                    <!-- Bước 2 -->
+                    <div class="post-room-step-content" id="postStep2">
+
+
+                        <div class="post-room-section-title">
+                            <h2>Hình ảnh</h2>
+                        </div>
+
+
+                        <!-- Ảnh thường -->
+                        <div class="upload-group">
+
+
+                            <label class="upload-title">
+                                Hình ảnh phòng
+                            </label>
+
+
+                            <div class="upload-box" id="normalImageUploadBox">
+
+
+                                <input type="file" id="roomImages" name="roomImages" accept="image/*" multiple hidden>
+
+
+                                <label for="roomImages" class="upload-label">
+                                    <span class="upload-icon">＋</span>
+
+
+                                    <strong>
+                                        Thêm hình ảnh
+                                    </strong>
+
+
+                                    <small>
+                                        Có thể chọn nhiều ảnh
+                                    </small>
+                                </label>
+
+
                             </div>
-                        </div>
-                    </div>
 
 
-                    <!-- Thông tin liên hệ -->
-                    <div class="contact-info-box">
-                        <div class="contact-info-header">
-                            <h3>
-                                Thông tin liên hệ
-                            </h3>
+                            <div class="image-preview-list" id="normalImagePreview"></div>
                         </div>
 
 
-                        <div class="contact-info-item">
-                            <span>
-                                Người cho thuê:
-                            </span>
 
 
-                            <strong id="postRoomLandlordName">
-                                Nguyễn Văn A
-                            </strong>
-                        </div>
+                        <!-- Ảnh 360 -->
+                        <div class="upload-group">
 
 
-                        <div class="contact-info-item">
-                            <span>
-                                Số điện thoại:
-                            </span>
-
-
-                            <strong id="postRoomLandlordPhone">
-                                09xx xxx xxx
-                            </strong>
-                        </div>
-
-
-                        <div class="contact-info-item">
-                            <span>
-                                Email:
-                            </span>
-
-
-                            <strong id="postRoomLandlordEmail">
-                                nguyenvana@gmail.com
-                            </strong>
-                        </div>
-                    </div>
-
-
-                    <div class="post-room-actions">
-                        <button type="button" class="primary-button" id="nextStep1">Tiếp tục</button>
-                    </div>
-                </div>
-
-
-                <!-- Bước 2 -->
-                <div class="post-room-step-content" id="postStep2">
-
-
-                    <div class="post-room-section-title">
-                        <h2>Hình ảnh</h2>
-                    </div>
-
-
-                    <!-- Ảnh thường -->
-                    <div class="upload-group">
-
-
-                        <label class="upload-title">
-                            Hình ảnh phòng
-                        </label>
-
-
-                        <div class="upload-box" id="normalImageUploadBox">
-
-
-                            <input type="file" id="roomImages" name="roomImages" accept="image/*" multiple hidden>
-
-
-                            <label for="roomImages" class="upload-label">
-                                <span class="upload-icon">＋</span>
-
-
-                                <strong>
-                                    Thêm hình ảnh
-                                </strong>
-
-
-                                <small>
-                                    Có thể chọn nhiều ảnh
-                                </small>
+                            <label class="upload-title">
+                                Ảnh 360°
                             </label>
 
 
+                            <div class="upload-box upload-360-box" id="image360UploadBox">
+
+
+                                <input type="file" id="room360Image" name="room360Image" accept="image/*" hidden>
+
+
+                                <label for="room360Image" class="upload-label">
+                                    <span class="upload-icon">＋</span>
+
+
+                                    <strong>
+                                        Thêm ảnh 360°
+                                    </strong>
+
+
+                                    <small>
+                                        Chỉ chọn 1 ảnh
+                                    </small>
+                                </label>
+                            </div>
+
+
+                            <div class="image-preview-list" id="image360Preview"></div>
                         </div>
 
 
-                        <div class="image-preview-list" id="normalImagePreview"></div>
+                        <div class="post-room-actions">
+
+
+                            <button type="button" class="secondary-button" id="prevStep2">
+                                ← Quay lại
+                            </button>
+
+
+                            <button type="button" class="primary-button" id="nextStep2">
+                                Tiếp tục →
+                            </button>
+                        </div>
                     </div>
 
 
+                    <!-- Bước 3 -->
+                    <div class="post-room-step-content" id="postStep3">
 
 
-                    <!-- Ảnh 360 -->
-                    <div class="upload-group">
+                        <div class="post-room-section-title">
+                            <h2>Tiện ích</h2>
+                        </div>
 
 
-                        <label class="upload-title">
-                            Ảnh 360°
-                        </label>
-
-
-                        <div class="upload-box upload-360-box" id="image360UploadBox">
-
-
-                            <input type="file" id="room360Image" name="room360Image" accept="image/*" hidden>
-
-
-                            <label for="room360Image" class="upload-label">
-                                <span class="upload-icon">＋</span>
-
-
-                                <strong>
-                                    Thêm ảnh 360°
-                                </strong>
-
-
-                                <small>
-                                    Chỉ chọn 1 ảnh
-                                </small>
+                        <!-- Tiện ích -->
+                        <div class="post-form-group">
+                            <label for="roomAmenities">
+                                Tiện ích phòng
                             </label>
+
+
+                            <textarea id="roomAmenities" name="roomAmenities" rows="5"
+                                placeholder="Ví dụ: Wifi, điều hòa, máy nóng lạnh, máy giặt, chỗ để xe..."
+                                required></textarea>
                         </div>
 
 
-                        <div class="image-preview-list" id="image360Preview"></div>
+                        <div class="post-room-actions">
+                            <button type="button" class="secondary-button" id="prevStep3">
+                                ← Quay lại
+                            </button>
+
+
+                            <button type="submit" class="primary-button" id="submitPostRoom">
+                                Đăng phòng
+                            </button>
+                        </div>
                     </div>
 
-
-                    <div class="post-room-actions">
-
-
-                        <button type="button" class="secondary-button" id="prevStep2">
-                            ← Quay lại
-                        </button>
-
-
-                        <button type="button" class="primary-button" id="nextStep2">
-                            Tiếp tục →
-                        </button>
-                    </div>
-                </div>
-
-
-                <!-- Bước 3 -->
-                <div class="post-room-step-content" id="postStep3">
-
-
-                    <div class="post-room-section-title">
-                        <h2>Tiện ích</h2>
-                    </div>
-
-
-                    <!-- Tiện ích -->
-                    <div class="post-form-group">
-                        <label for="roomAmenities">
-                            Tiện ích phòng
-                        </label>
-
-
-                        <textarea id="roomAmenities" name="roomAmenities" rows="5"
-                            placeholder="Ví dụ: Wifi, điều hòa, máy nóng lạnh, máy giặt, chỗ để xe..."
-                            required></textarea>
-                    </div>
-
-
-                    <div class="post-room-actions">
-                        <button type="button" class="secondary-button" id="prevStep3">
-                            ← Quay lại
-                        </button>
-
-
-                        <button type="submit" class="primary-button" id="submitPostRoom">
-                            Đăng phòng
-                        </button>
-                    </div>
-                </div>
-
-
-            </form>
+                </form>
+            </div>
         </section>
         <!-- footer -->
         <footer class="site-footer">
@@ -1179,7 +1122,7 @@
     </main>
 
 
-    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/account.js"></script>
 
 
 </body>

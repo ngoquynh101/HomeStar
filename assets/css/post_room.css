@@ -1,0 +1,173 @@
+/* ĐĂNG PHÒNG (CHỦ TRỌ) */
+/* Lớp nền mờ bao phủ toàn màn hình */
+.post-room-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Nền đen mờ */
+    z-index: 9999;
+    /* Đảm bảo đè lên mọi thứ */
+
+    /* Căn giữa khung form */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Mặc định ẩn đi (sẽ được JS bật lên) */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Khi form được bật */
+.post-room-section.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Khung trắng chứa nội dung form */
+.post-room-section>div.post-room-modal-content {
+    background-color: var(--surface);
+    width: 100%;
+    max-width: 800px;
+    /* Độ rộng tối đa của form */
+    max-height: 90vh;
+    /* Không cao quá 90% màn hình */
+    overflow-y: auto;
+    /* Cho phép cuộn nếu form quá dài */
+    overflow-x: hidden;
+    border-radius: 12px;
+    position: relative;
+}
+
+.post-room-section.active>div.post-room-modal-content {
+    transform: translateY(0);
+}
+
+.post-room-section.active>div.post-room-modal-content {
+    transform: translateY(0);
+}
+
+/* Làm thanh cuộn mỏng và đẹp (không đè lên góc bo) */
+.post-room-modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.post-room-modal-content::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+.post-room-modal-content::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 12px 0;
+}
+
+
+/* Nút Đóng (X) ở góc phải */
+.close-post-room {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    transition: color 0.2s ease;
+}
+
+.close-post-room:hover {
+    color: var(--error);
+    /* Đổi màu đỏ khi hover */
+}
+
+/* Header của form */
+.post-room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-room-header h1 {
+    font-size: 20px;
+    color: var(--primary-dark);
+    margin: 0;
+}
+
+/* Thanh tiến trình */
+.post-room-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 500px;
+    padding: 10px;
+}
+
+.post-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+}
+
+.post-step.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.step-number {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.post-step.active .step-number {
+    background-color: var(--primary-color);
+    color: var(--surface);
+}
+
+.post-step.active span {
+    font-size: 14px;
+}
+
+.step-line {
+    flex: 1;
+    height: 2px;
+    background-color: var(--border);
+    margin: 0 16px;
+}
+
+/* Nội dung các bước */
+.post-room-step-content {
+    display: none;
+    padding: 16px;
+}
+
+.post-room-step-content.active {
+    display: block;
+}
+
+.post-room-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.post-room-section-title {
+    font-size: 16px;
+
+    align-items: center;
+}
