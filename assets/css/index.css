@@ -59,6 +59,9 @@
     /* gia tri do rong cua cot trong grid( chia cot trong grid theo trong so) */
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
+    padding: 12px;
+    border-radius: 6px;
+    
 }
 
 

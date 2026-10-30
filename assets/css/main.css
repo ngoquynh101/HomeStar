@@ -251,13 +251,23 @@ h1,h2,h3,h4,h5,h6{
 
 .noi-dung-container h1 {
     color: var(--primary-dark);
+<<<<<<< HEAD
     font-size: 28px;
     margin-bottom: 24px;
+=======
+    font-size: 32px;
+    margin-bottom: 24px;
+    text-align: center;
+>>>>>>> b699983db487de2098a0231e8632b8641e49bdb7
 }
 
 .muc-noi-dung h2 {
     color: var(--primary-dark);
+<<<<<<< HEAD
     font-size: 20px;
+=======
+    font-size: 24px;
+>>>>>>> b699983db487de2098a0231e8632b8641e49bdb7
     margin-bottom: 12px;
     text-align: justify;
 }
@@ -292,10 +302,21 @@ h1,h2,h3,h4,h5,h6{
 }
 
 .muc-noi-dung ol li::marker {
+<<<<<<< HEAD
     color: var(--primary-color);
     font-weight: bold;
 }
 
+=======
+    color: var(--primary-dark);
+    font-weight: bold;
+    font-size: 24px;
+}
+.muc-noi-dung ul> li::marker {
+    color: var(--text-primary);
+    font-size:16px;
+}
+>>>>>>> b699983db487de2098a0231e8632b8641e49bdb7
 .muc-noi-dung ol li h2 {
     margin-bottom: 10px;
 }
