@@ -281,6 +281,28 @@ h1,h2,h3,h4,h5,h6{
     line-height: 1.8;
     text-align: justify;
 }
+.muc-noi-dung ol {
+    padding-left: 28px;
+    margin: 16px 0;
+}
+
+.muc-noi-dung ol li {
+    padding-left: 8px;
+    margin-bottom: 20px;
+}
+
+.muc-noi-dung ol li::marker {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.muc-noi-dung ol li h2 {
+    margin-bottom: 10px;
+}
+
+.muc-noi-dung ol li p {
+    margin-bottom: 0;
+}
 .bang-thanh-vien {
     width: 100%;
     border-collapse: collapse;
