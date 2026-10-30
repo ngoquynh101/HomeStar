@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Tài khoản</title>
+
+
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+
+<body>
+    <header>
+        <!-- logo -->
+        <div>
+            <a href="index.html"><img src="assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar" />
+            </a>
+        </div>
+        <!-- Menu -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="pages/products.html">Tìm phòng</a></li>
+                <li><a href="pages/blogs.html">Tin tức</a></li>
+                <li><a href="pages/calculator.html">Tính chi phí</a></li>
+                <li><a href="pages/login.html" class="btn btn-outline">Đăng nhập</a></li>
+                <li><a href="pages/register.html" class="btn">Đăng ký</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="account-page">
+
+
+
+
+        <!-- NGƯỜI TÌM PHÒNG -->
+
+
+        <section id="tenantDashboard" class="account-dashboard">
+
+
+            <!-- SIDEBAR -->
+            <aside class="account-sidebar">
+                <div class="sidebar-logo">
+                    <img src="../assets/images/logo.jpg" alt="HomeStar">
+                </div>
+
+
+                <div class="sidebar-user">
+                    <div class="user-avatar">
+                        <img src="../assets/images/avatar/avatar-user.jpg" alt="Ảnh đại diện Nguyễn Thảo">
+                    </div>
+
+
+                    <div>
+                        <strong>Nguyễn Thảo</strong>
+                        <span>Người tìm phòng</span>
+                    </div>
+                </div>
+
+
+                <nav class="account-menu">
+                    <a href="#tenant-overview" class="active">
+                        Tổng quan
+                    </a>
+                    <a href="#tenant-favorites">
+                        Phòng yêu thích
+                    </a>
+                    <a href="#tenant-appointments">
+                        Lịch hẹn
+                    </a>
+                    <a href="#tenant-contacts">
+                        Liên hệ
+                    </a>
+                    <a href="#tenant-profile">
+                        Thông tin cá nhân
+                    </a>
+                </nav>
+            </aside>
+
+
+            <!-- CONTENT -->
+
+
+            <section class="account-content">
+
+
+
+
+                <!-- 1.Tổng quan -->
+                <section id="tenant-overview" class="account-section">
+                    <div class="dashboard-header">
+                        <div>
+                            <h1>Xin chào, Nguyễn Thảo</h1>
+                            <p>
+                                Cùng HomeStar tìm kiếm căn phòng phù hợp với bạn.
+                            </p>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- Thống kê -->
+                    <div class="dashboard-statistics">
+                        <div class="stat-card">
+                            <span class="stat-icon">♡</span>
+                            <p>Phòng yêu thích</p>
+                            <strong>3</strong>
+                        </div>
+
+
+                        <div class="stat-card">
+                            <span class="stat-icon">📅</span>
+                            <p>Lịch hẹn</p>
+                            <strong>3</strong>
+                        </div>
+
+
+                        <div class="stat-card">
+                            <span class="stat-icon">💬</span>
+                            <p>Liên hệ</p>
+                            <strong>2</strong>
+                        </div>
+                    </div>
+
+
+                    <!-- Phòng yêu thích gần đây -->
+                    <div class="dashboard-block">
+                        <div class="section-header">
+                            <div>
+                                <h2>Phòng yêu thích</h2>
+                            </div>
+                            <a href="#tenant-favorites">
+                                Xem tất cả
+                            </a>
+                        </div>
+
+
+                        <div class="room-list">
+                            <article class="room-card">
+                                <div class="room-image">
+                                    <img src="../assets/images/rooms/phong1.jpg" alt="Phòng trọ full nội thất">
+                                </div>
+
+
+                                <div class="room-info">
+                                    <h3>
+                                        Phòng trọ full nội thất
+                                    </h3>
+                                    <p>
+                                        Cầu Giấy, Hà Nội
+                                    </p>
+                                    <strong>
+                                        3.200.000đ/tháng
+                                    </strong>
+                                </div>
+                            </article>
+
+
+
+
+                            <article class="room-card">
+                                <div class="room-image">
+                                    <img src="../assets/images/rooms/phong2.jpg" alt="Phòng gần Học viện Ngân hàng">
+                                </div>
+
+
+                                <div class="room-info">
+                                    <h3>
+                                        Phòng gần HV Ngân hàng
+                                    </h3>
+                                    <p>
+                                        Đống Đa, Hà Nội
+                                    </p>
+                                    <strong>
+                                        2.800.000đ/tháng
+                                    </strong>
+                                </div>
+                            </article>
+
+
+                            <article class="room-card">
+                                <div class="room-image">
+                                    <img src="../assets/images/rooms/phong3.jpg" alt="Phòng trọ mới xây">
+                                </div>
+
+
+                                <div class="room-info">
+                                    <h3>
+                                        Phòng trọ mới xây
+                                    </h3>
+                                    <p>
+                                        Thanh Xuân, Hà Nội
+                                    </p>
+                                    <strong>
+                                        3.500.000đ/tháng
+                                    </strong>
+                                </div>
+                            </article>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Lịch hẹn gần đây -->
+
+
+                    <div class="dashboard-block">
+                        <div class="section-header">
+                            <div>
+                                <h2>Lịch hẹn sắp tới</h2>
+                            </div>
+                            <a href="#tenant-appointments">
+                                Xem tất cả
+                            </a>
+                        </div>
+
+
+
+
+                        <div class="appointment-list">
+                            <div class="appointment-card">
+                                <div>
+                                    <strong>
+                                        Thứ 6, 12/09/2026 - 09:00
+                                    </strong>
+                                    <p>
+                                        Xem phòng tại Đống Đa
+                                    </p>
+                                </div>
+
+
+                                <button>
+                                    Chi tiết
+                                </button>
+                            </div>
+
+
+                            <div class="appointment-card">
+                                <div>
+                                    <strong>
+                                        Thứ 3, 15/09/2026 - 14:00
+                                    </strong>
+                                    <p>
+                                        Xem phòng tại Cầu Giấy
+                                    </p>
+                                </div>
+
+
+                                <button>
+                                    Chi tiết
+                                </button>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </section>
+
+
+
+
+
+
+                <!-- 2.Phòng yêu thích -->
+
+
+                <section id="tenant-favorites" class="account-section">
+                    <div class="page-title">
+                        <h1>Phòng yêu thích</h1>
+                    </div>
+
+
+                    <div class="room-list">
+                        <article class="room-card">
+                            <div class="room-image">
+                                <img src="../assets/images/rooms/phong1.jpg" alt="Phòng trọ full nội thất">
+                            </div>
+
+
+                            <div class="room-info">
+                                <h3>
+                                    Phòng trọ full nội thất
+                                </h3>
+                                <p>
+                                    Cầu Giấy, Hà Nội
+                                </p>
+                                <strong>
+                                    3.200.000đ/tháng
+                                </strong>
+
+
+                                <button>
+                                    Bỏ yêu thích
+                                </button>
+                            </div>
+                        </article>
+
+
+                        <article class="room-card">
+                            <div class="room-image">
+                                <img src="../assets/images/rooms/phong2.jpg" alt="Phòng gần Học viện Ngân hàng">
+                            </div>
+
+
+                            <div class="room-info">
+                                <h3>
+                                    Phòng gần HV Ngân hàng
+                                </h3>
+                                <p>
+                                    Đống Đa, Hà Nội
+                                </p>
+                                <strong>
+                                    2.800.000đ/tháng
+                                </strong>
+
+
+                                <button>
+                                    Bỏ yêu thích
+                                </button>
+                            </div>
+                        </article>
+
+
+                        <article class="room-card">
+                            <div class="room-image">
+                                <img src="../assets/images/rooms/phong3.jpg" alt="Phòng trọ mới xây">
+                            </div>
+
+
+                            <div class="room-info">
+                                <h3>
+                                    Phòng trọ mới xây
+                                </h3>
+                                <p>
+                                    Thanh Xuân, Hà Nội
+                                </p>
+                                <strong>
+                                    3.500.000đ/tháng
+                                </strong>
+
+
+                                <button>
+                                    Bỏ yêu thích
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+
+
+
+
+
+                <!-- 3.Lịch hẹn -->
+
+
+                <section id="tenant-appointments" class="account-section">
+                    <div class="page-title">
+                        <h1>Lịch hẹn</h1>
+                    </div>
+
+
+                    <div class="appointment-list">
+                        <div class="appointment-card">
+                            <div>
+                                <strong>
+                                    Thứ 6, 12/09/2026 - 09:00
+                                </strong>
+                                <p>
+                                    Phòng trọ full nội thất
+                                </p>
+                                <span>
+                                    Cầu Giấy, Hà Nội
+                                </span>
+                            </div>
+
+
+                            <div class="appointment-actions">
+                                <span class="status upcoming">
+                                    Sắp diễn ra
+                                </span>
+
+
+                                <button>
+                                    Chi tiết
+                                </button>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+
+                        <div class="appointment-card">
+                            <div>
+                                <strong>
+                                    Thứ 3, 15/09/2026 - 14:00
+                                </strong>
+                                <p>
+                                    Phòng gần HV Ngân hàng
+                                </p>
+                                <span>
+                                    Đống Đa, Hà Nội
+                                </span>
+                            </div>
+
+
+                            <div class="appointment-actions">
+                                <span class="status upcoming">
+                                    Sắp diễn ra
+                                </span>
+
+
+                                <button>
+                                    Chi tiết
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <div class="appointment-card">
+                            <div>
+                                <strong>
+                                    Thứ 7, 05/09/2026 - 10:00
+                                </strong>
+                                <p>
+                                    Phòng trọ mới xây
+                                </p>
+                                <span>
+                                    Thanh Xuân, Hà Nội
+                                </span>
+                            </div>
+
+
+                            <div class="appointment-actions">
+                                <span class="status completed">
+                                    Đã hoàn thành
+                                </span>
+
+
+                                <button>
+                                    Xem lại
+                                </button>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- 4.Liên hệ -->
+
+
+                <section id="tenant-contacts" class="account-section">
+                    <div class="page-title">
+                        <h1>Liên hệ</h1>
+                    </div>
+
+
+                    <div class="contact-list">
+                        <div class="contact-card">
+                            <div class="contact-avatar">
+                                <img src="../assets/images/avatar/avatar-B.webp" alt="Ảnh đại diện Nguyễn Văn B">
+                            </div>
+
+
+                            <div class="contact-info">
+                                <h3>
+                                    Nguyễn Văn B
+                                </h3>
+                                <p>
+                                    Chủ trọ - Phòng trọ tại Cầu Giấy
+                                </p>
+                                <span>
+                                    09xx xxx xxx
+                                </span>
+                            </div>
+
+
+                            <button>
+                                Xem liên hệ
+                            </button>
+                        </div>
+
+
+                        <div class="contact-card">
+                            <div class="contact-avatar">
+                                <img src="../assets/images/avatar/avatar-C.webp" alt="Ảnh đại diện Lê Thị C">
+                            </div>
+
+
+                            <div class="contact-info">
+                                <h3>
+                                    Lê Thị C
+                                </h3>
+                                <p>
+                                    Chủ trọ - Phòng tại Đống Đa
+                                </p>
+                            </div>
+
+
+                            <button>
+                                Xem liên hệ
+                            </button>
+
+
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 5.Thông tin cá nhân -->
+                <section id="tenant-profile" class="account-section">
+                    <div class="page-title">
+                        <h1>Thông tin cá nhân</h1>
+                    </div>
+
+
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <img src="../assets/images/avatar/avatar-user.jpg" alt="Ảnh đại diện Nguyễn Thảo">
+                        </div>
+
+
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label>
+                                    Họ và tên:
+                                </label>
+                                <input type="text" value="Nguyễn Thảo">
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>
+                                    Email:
+                                </label>
+                                <input type="email" value="nguyenthao@gmail.com">
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>
+                                    Số điện thoại:
+                                </label>
+                                <input type="tel" value="09xx xxx xxx">
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>
+                                    Địa chỉ:
+                                </label>
+                                <input type="text" value="Hà Nội">
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>
+                                    Ngày sinh
+                                </label>
+                                <input type="date" value="2004-05-20">
+                            </div>
+
+
+                            <button class="primary-button">
+                                Lưu thay đổi
+                            </button>
+
+
+                            <button type="button" class="logout-button" id="logoutBtn">
+                                Đăng xuất
+                            </button>
+
+
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </section>
+
+    </main>
+    <!-- footer -->
+    <footer class="site-footer">
+        <div class="footer-thong-tin">
+            <a href="index.html" class="site-footer-logo">
+                <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo HomeStar">
+            </a>
+            <h3>CÔNG TY TNHH HOMESTAR</h3>
+            <p>
+                Địa chỉ: 123 Đường ABC, Quận XYZ, Hà Nội
+            </p>
+            <p>
+                Điện thoại: 0123 456 789
+            </p>
+            <p>
+                Nhóm: Coconut
+            </p>
+        </div>
+        <div class="footer-cot">
+            <h3>Khám phá</h3>
+            <ul>
+                <li><a href="../pages/about.html">Giới thiệu</a></li>
+                <li><a href="../pages/rules.html">Quy chế hoạt động</a></li>
+                <li><a href="../pages/terms.html">Quy định sử dụng</a></li>
+                <li><a href="../pages/privacy.html">Chính sách bảo mật</a></li>
+            </ul>
+        </div>
+        <div class="footer-cot">
+            <h3>Dành cho khách hàng</h3>
+            <ul>
+                <li><a href="../pages/questions.html">Câu hỏi thường gặp</a></li>
+                <li><a href="../pages/posting-rules.html">Quy định đăng tin</a></li>
+                <li><a href="../pages/complaint-resolution.html">Giải quyết khiếu nại</a></li>
+                <li><a href="../pages/contact.html">Liên hệ</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
+        </div>
+    </footer>
+
+
+    <script src="../assets/js/script.js"></script>
+
+
+</body>
+
+
+</html>

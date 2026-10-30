@@ -7,6 +7,24 @@
     padding: 24px 0 48px;
     box-sizing: border-box;
 }
+/* ĐƯỜNG DẪN */
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: var(--infor);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-color);
+}
 
 /* TIÊU ĐỀ */
 .room-title {

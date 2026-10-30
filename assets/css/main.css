@@ -15,6 +15,7 @@ display: block;
     --primary-dark: #0D2B45;
     --primary-light: #FFF2E5;
     --secondary-light: #E7F0FF;
+    --secondary-dark: #dcedfa;
     --text-primary: #111827;
     --text-secondary: #212227;
     --background: #F8FAFC;
@@ -39,7 +40,7 @@ h1,h2,h3,h4,h5,h6{
 }
 .container{
     width: 100%;
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 0 16px;
 }
@@ -48,21 +49,31 @@ h1,h2,h3,h4,h5,h6{
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;/* Giúp các card cao bằng nhau trong cùng một hàng */
 }
 .card img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 200px;
+    object-fit: cover;
 }
 .card-body{
     padding: 16px; 
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Tự giãn nở để đẩy phần đáy card xuống đều nhau */
 }
 .card-title {
-    margin-bottom: 8px;
-    font-size: 18px;
+    height: 2.8em;          /* Đúng bằng chiều cao của 2 dòng (1.4 * 2) */
+    overflow: hidden;
+    
 }
 .card-text {
     color: var(--text-secondary);
+    height: 2.8em;          /* Đúng bằng chiều cao của 2 dòng (1.4 * 2) */
+    overflow: hidden;
 }
 .card-link {
     display: block;
@@ -97,27 +108,17 @@ h1,h2,h3,h4,h5,h6{
 
 /* HEADER */
 
+
 /*Khung header*/
 .site-header{
     display:flex; /*Đặt các phần tử con theo hàng ngang*/
     justify-content: space-between; /*Căn đều các phần tử con theo chiều ngang, đẩy logo về bên trái, menu về bên phải*/
     align-items: center; /*Căn giữa logo và menu theo chiều dọc*/
     gap:30px;
-    padding:16px 40px;
+    padding: 4px 16px;
     background-color: var(--primary-dark);
     }
 /*Khung logo */
-<<<<<<< HEAD
-.site-header-logo{
-    display: flex;
-    align-items: center;
-    padding: 5px 8px;
-    background-color: var(--surface);
-    border-radius: 6px;
-}
-/*Ảnh logo*/
-.site-header-logo img{
-=======
 .site-header-logo, .site-footer-logo {
     display: flex;
     align-items: center;
@@ -126,7 +127,6 @@ h1,h2,h3,h4,h5,h6{
 }
 /*Ảnh logo*/
 .site-header-logo img, .site-footer-logo img{
->>>>>>> 73165f2afb49f87ff8ce2c12d3b93ae3e4c37b88
     display:block; /*Loại bỏ khoảng trống thừa thường xuất hiện dưới ảnh*/
     width:auto;
     max-width: 180px;
@@ -164,20 +164,26 @@ h1,h2,h3,h4,h5,h6{
     border-radius: 8px;
     transition:all 0.3s ease; /*Hiệu ứng chuyển màu mượt mà khi hover*/ 
 }
-/* Hiệu ứng hover cho link menu */
-.site-nav ul li a:hover {
-<<<<<<< HEAD
-    background-color: var(--primary-light);
-=======
->>>>>>> 73165f2afb49f87ff8ce2c12d3b93ae3e4c37b88
-    color: var(--primary-color);
-}
 /* Khi link được chọn */
 .site-nav ul li a.active {
     background-color: var(--primary-light);
     color: var(--primary-color);
-<<<<<<< HEAD
-=======
+}
+/* ĐƯỜNG DẪN */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: var(--infor);
+    text-decoration: none;
 }
 /* FOOTER */
 .site-footer {
@@ -227,5 +233,64 @@ h1,h2,h3,h4,h5,h6{
     padding-top: 20px;
     border-top: 1px solid var(--primary-light);
     font-size: 14px;
->>>>>>> 73165f2afb49f87ff8ce2c12d3b93ae3e4c37b88
 }
+/* CSS CÁC TRANG DƯỚI FOOTER */
+.trang-noi-dung {
+    background-color: var(--background);
+    padding: 32px 16px;
+}
+
+.noi-dung-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.noi-dung-container h1 {
+    color: var(--primary-dark);
+    font-size: 28px;
+    margin-bottom: 24px;
+}
+
+.muc-noi-dung h2 {
+    color: var(--primary-dark);
+    font-size: 20px;
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+.muc-noi-dung p {
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    text-align: justify;
+}
+.muc-noi-dung ul {
+    margin: 12px 0 20px;
+    padding-left: 28px;
+    color: var(--text-primary);
+}
+
+.muc-noi-dung li {
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+}
+.bang-thanh-vien {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface);
+}
+
+.bang-thanh-vien th,
+.bang-thanh-vien td {
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    text-align: center;
+}
+
