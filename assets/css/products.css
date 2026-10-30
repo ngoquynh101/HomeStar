@@ -56,14 +56,15 @@
 }
 /* Bộ lọc phòng trọ */
 .bo-loc-phong-tro, .sap-xep {
-    margin-bottom: 24px;
-    padding: 20px;
+    margin-bottom: 0;
+    padding: 10px 16px;
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
 }
 .cot-ben-trai h2, .cot-ben-phai h2 {
     margin-bottom: 20px;
+    margin-top: 20px;
     font-size: 20px;
     color: var(--primary-dark);
 }
@@ -79,7 +80,7 @@
     display: flex;
     align-items: center;
     margin-right: 24px;
-    margin-bottom: 8px;
+    margin-bottom: 18px;
     gap: 8px;
     cursor: pointer;
 }.sap-xep label {
@@ -87,27 +88,22 @@
     align-items: center;
     gap: 6px;
     margin-right: 24px;
-    margin-bottom: 8px;
+    margin-bottom: 0;
 }
 .bo-loc label:hover, .sap-xep label:hover {
     color: var(--primary-color);
 }
-.danh-sach-phong {
-    width: 100%;
-    padding: 0;
-    margin: 0;
+/* Mỗi cột Bootstrap kéo dài bằng card cao nhất trong hàng */
+.danh-sach-phong > div {
     display: flex;
-    flex-direction: column;
-    gap: 20px;
 }
-.the-phong {
+/* Card phòng */
+.danh-sach-phong .the-phong {
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: auto;
+    height: 100%;
     margin: 0;
-    padding: 0;
-    overflow: hidden;
 }
 /* Link bao quanh thẻ phòng */
 .danh-sach-phong > a {
@@ -151,15 +147,17 @@
 .the-phong .card-title,
 .the-phong .card-text {
     height: auto;
-    overflow: visible;
+    overflow: hidden;
     text-align: left;
     margin-bottom: 12px;
 }
-.phan-trang{
+.phan-trang {
+    width: 100%;
     display: flex;
-    justify-content: center; /* căn giữa các nút */
-    gap: 8px; /* khoảng cách giữa các nút */
-    margin-top: 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
 }
 .nut-phan-trang {
     padding: 8px 16px;
@@ -183,4 +181,12 @@
     border-color: var(--primary-color);
     color: var(--surface);
     font-weight: bold;
+}
+.phan-trang {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
 }
