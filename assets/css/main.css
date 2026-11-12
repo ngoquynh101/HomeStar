@@ -24,7 +24,8 @@ display: block;
     --error: #DC2626;
     --success: #16A34A;
     --warning: #F59E0B;
-    --infor: #2563EB;
+    --info: #2563EB;
+    --btn: #007BFF;
 }
 /* font chu */
 body{
@@ -84,23 +85,22 @@ h1,h2,h3,h4,h5,h6{
 .btn {
     display: inline-block;
     padding: 10px 20px;
-    border: 1px solid transparent;
+    border: 2px solid transparent;
     border-radius: 6px;
-    background-color: var(--primary-color);
+    background-color: var(--btn);
     color: var(--surface);
     font: inherit;
     text-align: center;
     cursor: pointer;
 }
-
 .btn:hover {
-    background-color: var(--warning);
+    background-color: var(--info);
 }
 
 .btn-outline {
     background-color: transparent;
-    color: var(--text-primary);
-    border-color: var(--primary-color);
+    color: var(--btn);
+    border-color: var(--btn);
 }
 .btn-outline:hover {
     background-color: var(--border);
@@ -116,7 +116,7 @@ h1,h2,h3,h4,h5,h6{
     align-items: center; /*Căn giữa logo và menu theo chiều dọc*/
     gap:30px;
     padding: 4px 16px;
-    background-color: var(--primary-dark);
+    background-color: var(--surface);
     }
 /*Khung logo */
 .site-header-logo, .site-footer-logo {
@@ -157,7 +157,7 @@ h1,h2,h3,h4,h5,h6{
 .site-nav ul li a {
     display:block; /*Đặt link thành khối để dễ dàng căn chỉnh và thêm padding*/
     padding: 10px 12px;
-    color: var(--surface);
+    color: var(--primary-dark);
     text-decoration: none; /*Loại bỏ gạch chân mặc định*/
     font-size: 16px;
     font-weight: 500;
@@ -182,7 +182,7 @@ h1,h2,h3,h4,h5,h6{
 }
 
 .breadcrumb a {
-    color: var(--infor);
+    color: var(--info);
     text-decoration: none;
 }
 /* FOOTER */
