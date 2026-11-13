@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
     <link rel="stylesheet" href="../assets/css/main.css">
     <link rel="stylesheet" href="../assets/css/products.css">
+    <!-- THƯ VIỆN LEAFLET -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
     <!-- HEADER -->
@@ -103,6 +105,25 @@
                         <label><input type="radio" name="sap-xep-dien-tich" value="tang-dan"> Tăng dần</label>
                         <label><input type="radio" name="sap-xep-dien-tich" value="giam-dan"> Giảm dần</label>
                     </div>
+                </div>
+                                <!-- TÌM PHÒNG THEO VỊ TRÍ HIỆN TẠI -->
+                <div class="tim-phong-vi-tri">
+                    <div class="tim-phong-vi-tri-header">
+                        <div>
+                            <h3>Tìm phòng quanh bạn</h3>
+                            <p>Khám phá các phòng trọ gần vị trí hiện tại của bạn.</p>
+                        </div>
+
+                        <button type="button" id="btn-vi-tri" class="btn">
+                            📍 Vị trí hiện tại
+                        </button>
+                    </div>
+
+                    <p id="thong-bao-vi-tri" aria-live="polite">
+                        Nhấn nút để xác định vị trí của bạn.
+                    </p>
+
+                    <div id="map"></div>
                 </div>
                 <h2>Danh sách phòng</h2>
                 <div class="row danh-sach-phong">
@@ -231,5 +252,7 @@
           <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
+    <!-- THƯ VIỆN LEAFLET -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </body>
 </html>

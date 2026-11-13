@@ -111,6 +111,10 @@
     color: inherit;
     text-decoration: none;
 }
+.danh-sach-phong h3 {
+    font-size:18.72px;
+    font-weight: bold;
+}
 
 /* Không đổi màu, không gạch chân khi di chuột */
 .danh-sach-phong > a:hover,
@@ -186,4 +190,65 @@
     align-items: center;
     gap: 8px;
     margin-top: 24px;
+}
+
+/* TÌM PHÒNG THEO VỊ TRÍ */
+.tim-phong-vi-tri {
+    margin: 20px 0;
+    padding: 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.tim-phong-vi-tri-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.tim-phong-vi-tri-header h3 {
+    margin-bottom: 6px;
+    color: var(--primary-dark);
+    font-size: 18px;
+}
+
+.tim-phong-vi-tri-header p {
+    margin-bottom: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+#btn-vi-tri {
+    flex-shrink: 0;
+}
+
+#thong-bao-vi-tri {
+    margin: 12px 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+#map {
+    width: 100%;
+    height: 350px;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+    .tim-phong-vi-tri-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #btn-vi-tri {
+        width: 100%;
+    }
+
+    #map {
+        height: 280px;
+    }
 }
