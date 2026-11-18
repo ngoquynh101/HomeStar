@@ -7,8 +7,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
     <link rel="stylesheet" href="../assets/css/main.css">
     <link rel="stylesheet" href="../assets/css/products.css">
-    <!-- THƯ VIỆN LEAFLET -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
     <!-- HEADER -->
@@ -24,8 +22,8 @@
                 <li><a href="products.html" class="active">Tìm phòng</a></li>
                 <li><a href="blogs.html">Tin tức</a></li>
                 <li><a href="calculator.html">Tính chi phí</a></li>
-                <li><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
-                <li><a href="register.html" class="btn">Đăng ký</a></li>
+                <li><a href="login.html" class="btn btn-outline" style="color: var(--primary-color);">Đăng nhập</a></li>
+                <li><a href="register.html" class="btn" style="color: var(--surface)">Đăng ký</a></li>
             </ul>
         </nav>
     </header>
@@ -106,22 +104,24 @@
                         <label><input type="radio" name="sap-xep-dien-tich" value="giam-dan"> Giảm dần</label>
                     </div>
                 </div>
-                                <!-- TÌM PHÒNG THEO VỊ TRÍ HIỆN TẠI -->
+                <!-- TÌM PHÒNG THEO VỊ TRÍ HIỆN TẠI -->
                 <div class="tim-phong-vi-tri">
                     <div class="tim-phong-vi-tri-header">
                         <div>
                             <h3>Tìm phòng quanh bạn</h3>
-                            <p>Khám phá các phòng trọ gần vị trí hiện tại của bạn.</p>
+                            <label for="ban-kinh">Bán kính tìm kiếm:</label>
+                            <select id="ban-kinh" class="form-control">
+                                <option value="1">1 km</option>
+                                <option value="3">3 km</option>
+                                <option value="5" selected>5 km</option>
+                                <option value="10">10 km</option>
+                            </select>
                         </div>
 
                         <button type="button" id="btn-vi-tri" class="btn">
-                            📍 Vị trí hiện tại
+                            Vị trí hiện tại
                         </button>
                     </div>
-
-                    <p id="thong-bao-vi-tri" aria-live="polite">
-                        Nhấn nút để xác định vị trí của bạn.
-                    </p>
 
                     <div id="map"></div>
                 </div>
@@ -130,7 +130,7 @@
                         <!-- Phòng 1 -->
                         <div class="col-12 col-md-6 col-lg-4 mb-4">
                         <a href="product_detail.html" class="card-link">
-                        <article class="card the-phong">
+                        <article class="card the-phong" data-room-card data-lat="" data-lng="">
                             <div class="khung-anh-phong">
                                 <img src="../assets/images/rooms/room1/room1_1.jpg" alt="Phòng 1">
                             </div>
@@ -145,7 +145,7 @@
                     <!-- Phòng 2 -->
                         <div class="col-12 col-md-6 col-lg-4 mb-4">
                         <a href="product_detail.html" class="card-link">
-                        <article class="card the-phong">
+                        <article class="card the-phong" data-room-card data-lat="" data-lng="">
                             <div class="khung-anh-phong">
                                 <img src="../assets/images/rooms/room2/room2_1.jpg" alt="Phòng 2">
                             </div>
@@ -160,7 +160,7 @@
                     <!-- Phòng 3 -->
                         <div class="col-12 col-md-6 col-lg-4 mb-4">
                         <a href="product_detail.html" class="card-link">
-                        <article class="card the-phong">
+                        <article class="card the-phong" data-room-card data-lat="" data-lng="">
                             <div class="khung-anh-phong">
                                 <img src="../assets/images/rooms/room3/room3_1.jpg" alt="Phòng 3">
                             </div>
@@ -175,7 +175,7 @@
                     <!-- Phòng 4 -->
                         <div class="col-12 col-md-6 col-lg-4 mb-4">
                         <a href="product_detail.html" class="card-link">
-                        <article class="card the-phong">
+                        <article class="card the-phong" data-room-card data-lat="" data-lng="">
                             <div class="khung-anh-phong">
                                 <img src="../assets/images/rooms/room4/room4_1.jpg" alt="Phòng 4">
                             </div>
@@ -190,7 +190,7 @@
                     <!-- Phòng 5 -->
                         <div class="col-12 col-md-6 col-lg-4 mb-4">
                         <a href="product_detail.html" class="card-link">
-                        <article class="card the-phong">
+                        <article class="card the-phong" data-room-card data-lat="" data-lng="">
                             <div class="khung-anh-phong">
                                 <img src="../assets/images/rooms/room5/room5_1.jpg" alt="Phòng 5">
                             </div>
@@ -252,7 +252,9 @@
           <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
-    <!-- THƯ VIỆN LEAFLET -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- JAVASCRIPT TRANG TIMF PHÒNG -->
+    <script src="assets/js/products.js"></script>
+    <!-- GOOGLE MAPS API -->
+     
 </body>
 </html>

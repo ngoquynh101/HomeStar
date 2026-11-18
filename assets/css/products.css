@@ -90,6 +90,53 @@
 .bo-loc label:hover, .sap-xep label:hover {
     color: var(--primary-color);
 }
+
+/* BỘ CHỌN BÁN KÍNH TÌM PHÒNG */
+
+/* Khung chứa tiêu đề, mô tả và ô chọn bán kính */
+.tim-phong-vi-tri-header > div:first-child {
+    flex: 1;           /* Cho phép khung chiếm phần không gian còn lại */
+    min-width: 0;      /* Ngăn nội dung làm tràn khung */
+}
+
+/* Tiêu đề của ô chọn bán kính */
+.tim-phong-vi-tri-header label {
+    display: block;    /* Đưa label thành một dòng riêng */
+    margin-top: 14px;  /* Tạo khoảng cách phía trên */
+    margin-bottom: 6px;/* Tạo khoảng cách với ô chọn */
+    color: var(--text-primary); /* Màu chữ chính */
+    font-size: 14px;   /* Cỡ chữ */
+    font-weight: 600;  /* Độ đậm của chữ */
+}
+
+/* Ô lựa chọn bán kính tìm kiếm */
+#ban-kinh {
+    width: 100%;       /* Chiếm toàn bộ chiều rộng cho phép */
+    max-width: 250px;  /* Giới hạn chiều rộng tối đa 250px */
+    padding: 9px 12px; /* Khoảng cách giữa chữ và viền */
+    border: 1px solid var(--border); /* Tạo viền */
+    border-radius: 6px; /* Bo tròn góc */
+    background-color: var(--surface); /* Màu nền */
+    color: var(--text-primary); /* Màu chữ */
+    font-family: inherit; /* Kế thừa font chữ từ phần tử cha */
+    font-size: 14px;   /* Cỡ chữ */
+    cursor: pointer;   /* Hiển thị bàn tay khi di chuột */
+}
+
+/* Hiệu ứng khi nhấn vào ô chọn */
+#ban-kinh:focus {
+    border-color: var(--primary-color); /* Đổi màu viền */
+    outline: none;     /* Bỏ viền mặc định của trình duyệt */
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12);
+    /* Tạo bóng mờ xung quanh ô khi được chọn */
+}
+
+/* Hiệu ứng khi di chuột vào ô chọn */
+#ban-kinh:hover {
+    border-color: var(--primary-color); /* Đổi màu viền khi di chuột */
+}
+/* Căn dòng thông báo nằm cạnh nút vị trí */
+
 /* Mỗi cột Bootstrap kéo dài bằng card cao nhất trong hàng */
 .danh-sach-phong > div {
     display: flex;
