@@ -509,3 +509,185 @@
     border-radius: 6px;
     cursor: pointer;
 }
+
+
+/* =========================================
+   RESPONSIVE CHO TRANG ACCOUNT (TABLET & MOBILE)
+   ========================================= */
+
+/* --- 1. TABLET (Màn hình dưới 1024px) --- */
+@media (max-width: 1024px) {
+    .account-dashboard {
+        /* Thu hẹp sidebar lại một chút */
+        grid-template-columns: 200px minmax(0, 1fr);
+        column-gap: 16px;
+    }
+
+    .dashboard-statistics {
+        /* Chia thống kê thành 2 cột thay vì 3 */
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .profile-form {
+        width: 100%;
+        grid-template-columns: 1fr;
+        /* Form thông tin chia 1 cột */
+    }
+}
+
+/* --- 2. MOBILE (Màn hình dưới 768px) --- */
+@media (max-width: 768px) {
+
+    /* 1. Bố cục chính: Chuyển từ 2 cột (Sidebar + Content) thành 1 cột dọc */
+    .account-dashboard {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* 2. Sidebar: Chuyển thành thanh menu ngang nằm trên cùng */
+    .account-sidebar {
+        position: static;
+        /* Bỏ sticky để cuộn theo trang */
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .sidebar-user {
+        margin-bottom: 0;
+        justify-content: center;
+    }
+
+    .account-menu {
+        flex-direction: row;
+        /* Menu nằm ngang */
+        overflow-x: auto;
+        /* Cho phép vuốt ngang nếu menu quá dài */
+        padding-bottom: 8px;
+        /* Tạo khoảng trống cho thanh cuộn */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Ẩn thanh cuộn của menu đi cho đẹp */
+    .account-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .account-menu a {
+        white-space: nowrap;
+        /* Không cho chữ trong menu xuống dòng */
+    }
+
+    /* 3. Các khối nội dung */
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .dashboard-header .primary-button {
+        width: 100%;
+        /* Nút đăng phòng kéo dài hết màn hình */
+        text-align: center;
+    }
+
+    .dashboard-statistics {
+        grid-template-columns: 1fr;
+        /* Thống kê thành 1 cột dọc */
+    }
+
+    .stat-card {
+        width: 100%;
+        /* Thẻ thống kê giãn full chiều rộng */
+    }
+
+    /* 4. Danh sách phòng */
+    .room-list {
+        grid-template-columns: 1fr;
+        /* Phòng hiển thị 1 cột */
+    }
+
+    /* 5. Quản lý phòng */
+    .management-room {
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+    }
+
+    .management-room-image img {
+        width: 100%;
+        height: 180px;
+        /* Ảnh to ra trên mobile */
+    }
+
+    .management-actions {
+        width: 100%;
+        margin-top: 12px;
+        justify-content: flex-end;
+    }
+
+    /* 6. Lịch hẹn & Liên hệ */
+    .appointment-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .appointment-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .contact-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    /* 7. Form đăng phòng (Popup) */
+    .post-room-section>div.post-room-modal-content {
+        max-width: 95%;
+        /* Form rộng gần hết màn hình */
+        max-height: 95vh;
+    }
+
+    /* Form nhập liệu chuyển thành 1 cột dọc */
+    .post-room-step-content.active {
+        grid-template-columns: 1fr;
+    }
+
+    .post-room-steps {
+        padding: 16px 8px;
+    }
+
+    .post-step span {
+        font-size: 12px;
+        /* Chữ thanh tiến trình nhỏ lại */
+    }
+}
+
+/* --- 3. MOBILE NHỎ (Màn hình dưới 480px) --- */
+@media (max-width: 480px) {
+    .account-page {
+        padding: 12px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 22px;
+    }
+
+    .post-room-actions {
+        flex-direction: column;
+    }
+
+    .post-room-actions button {
+        width: 100%;
+    }
+}
