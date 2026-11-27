@@ -35,6 +35,8 @@ body{
     line-height: 1.5;
     min-height: 100vh;
     background-color: var(--background); 
+    padding-top: 70px; /* Chừa khoảng trống cho header */
+
 }
 h1,h2,h3,h4,h5,h6{
     line-height: 1.3;
@@ -105,19 +107,28 @@ h1,h2,h3,h4,h5,h6{
 .btn-outline:hover {
     background-color: var(--border);
 }
-
+   
 /* HEADER */
 
 
-/*Khung header*/
-.site-header{
-    display:flex; /*Đặt các phần tử con theo hàng ngang*/
-    justify-content: space-between; /*Căn đều các phần tử con theo chiều ngang, đẩy logo về bên trái, menu về bên phải*/
-    align-items: center; /*Căn giữa logo và menu theo chiều dọc*/
-    gap:30px;
-    padding: 4px 16px;
-    background-color: var(--surface);
-    }
+/* KHUNG HEADER */
+.site-header {
+    display: flex;                  
+    justify-content: space-between; /* Đẩy logo sang trái, menu sang phải */
+    align-items: center;            /* Căn giữa các phần tử con theo chiều dọc */
+    gap: 30px;                      
+    padding: 4px 16px;              
+    background-color: var(--surface); 
+    position: fixed;                /* Cố định header trên màn hình khi cuộn trang */
+    top: 0;                         
+    left: 0;                       
+    right: 0;                       
+    width: 100%;                    
+    max-width: none;                
+    margin: 0;                      
+    box-sizing: border-box;         
+    z-index: 1000;                  /* Đưa header lên lớp trên để không bị nội dung khác che */
+}
 /*Khung logo */
 .site-header-logo, .site-footer-logo {
     display: flex;
@@ -165,8 +176,16 @@ h1,h2,h3,h4,h5,h6{
 }
 /* Khi link được chọn */
 .site-nav ul li a.active {
-    background-color: var(--primary-light);
-    color: var(--primary-color);
+    text-decoration: underline;
+}
+/* Nút trong menu: giữ kiểu nút, không bị rule link ghi đè */
+.site-nav ul li a.btn {
+    padding: 10px 20px;
+    color: var(--surface);
+    border-radius: 6px;
+}
+.site-nav ul li a.btn-outline {
+    color: var(--btn);
 }
 /* ĐƯỜNG DẪN */
 .breadcrumb {
@@ -322,13 +341,26 @@ h1,h2,h3,h4,h5,h6{
 /* Tablet */
 @media (max-width: 1032px) {
  /* PHẦN HEADER */
-
+.site-header {
+    gap: 16px;
+    padding: 4px 12px;
+}
+.site-header-logo img {
+    height: 44px;
+}
+.site-nav ul {
+    gap: 8px;
+}
+.site-nav ul li a {
+    padding: 8px 7px;
+    font-size: 15px;
+    white-space: nowrap;
+}
 
  /* PHẦN FOOTER */
 .site-footer{
         padding:32px 24px;
-    }
-    
+}   
 /* responsive cho cac trang noi dung  */    
 .trang-noi-dung {
     padding: 28px 16px;
@@ -343,9 +375,54 @@ h1,h2,h3,h4,h5,h6{
 .muc-noi-dung h2 {
     font-size: 22px;
 }
+/* bảng thành viên */ 
+.bang-thanh-vien th,
+.bang-thanh-vien td {
+    padding: 10px 12px;
+    font-size: 14px;
+}}
+/* Nút icon menu: ẩn trên desktop */
+.nav-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 24px;
+    color: var(--primary-dark);
+    cursor: pointer;
 }
+
 /* Mobile */
 @media (max-width: 576px) {
+/* PHAN HEADER */
+/* an navbar tren mobile */
+.site-header {
+        position: sticky;
+        flex-wrap: wrap; /* cho menu xuống dòng riêng */
+}
+body {
+        padding-top: 0;        
+}
+.nav-toggle {
+        display: block; /* hiện icon */
+}
+.site-nav {
+        display: none;/* ẩn menu */
+        width: 100%;
+}
+.site-nav.open {
+        display: block; /* hiện menu khi bấm */
+}
+.site-nav ul {
+        flex-direction: column; 
+        align-items: stretch;
+        gap: 0;
+}
+.site-nav ul li a {
+        padding: 12px 0;
+}
+.site-nav ul li a.btn {
+        margin-bottom: 8px;
+}
 /* phần footer */
 .site-footer{
     padding: 24px 16px;
@@ -415,5 +492,16 @@ h1,h2,h3,h4,h5,h6{
 }
 .muc-noi-dung ol li p {
     margin-bottom: 0;
+}
+/* Responsive bảng thành viên */
+.bang-thanh-vien {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.bang-thanh-vien th,
+.bang-thanh-vien td {
+    white-space: nowrap;
 }
 }
