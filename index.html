@@ -3,11 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/index.css" />
     <title>Homestar</title>
   </head>
   <body>
+    <script>
+      document.querySelector(".nav-toggle").addEventListener("click", () => {
+        document.querySelector(".site-nav").classList.toggle("open");
+      });
+    </script>
     <header class="site-header">
       <!-- logo -->
       <div class="site-header-logo">
@@ -18,6 +27,7 @@
           />
         </a>
       </div>
+      <button class="nav-toggle"><i class="fa-solid fa-bars"></i></button>
       <!-- Menu -->
       <nav class="site-nav">
         <ul>
@@ -34,8 +44,17 @@
       <!-- banner+tieu de -->
       <section class="hero-section">
         <div class="hero-content">
-          <h1>Tìm phòng trọ tốt tại Homestar</h1>
-          <p>Tìm phòng, đăng phòng cho thuê nhanh chóng và dễ dàng</p>
+          <span class="title">-YOUR PERFECT SPACE</span>
+          <h1>
+            <span class="strong-text">Find The Best Room </span>
+            <span class="text"> Move In Today</span>
+          </h1>
+          <p>
+            <span
+              >Tìm phòng, đăng phòng cho thuê nhanh chóng và dễ dàng tại</span
+            >
+            <span class="strong-text">Homestar</span>
+          </p>
         </div>
         <!-- Tìm kiếm  -->
         <div class="search-section">
@@ -49,10 +68,58 @@
           </form>
         </div>
       </section>
+      <!-- Các tính năng nổi bật (Features Section) -->
+      <section class="features-section">
+        <div class="container features-container">
+          <!-- Item 1 -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-sharp fa-solid fa-location-dot"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Vị trí đắc địa</h4>
+              <p>Những căn phòng được chọn lọc ở những khu vực tốt nhất.</p>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-regular fa-handshake"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Đáng tin cậy & Xác minh</h4>
+              <p>Mọi tin đăng đều được kiểm duyệt để bạn yên tâm.</p>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-solid fa-user-pen"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Hỗ trợ bởi chuyên gia</h4>
+              <p>Nhận lời khuyên chuyên nghiệp trong suốt quá trình thuê.</p>
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-duotone fa-solid fa-chart-line"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Lợi ích tối ưu</h4>
+              <p>Chi phí hợp lý cùng không gian sống an toàn, hoàn hảo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
       <!-- Phòng mới đăng -->
       <section class="room-section">
         <div class="container">
-          <h2>Phòng mới đăng</h2>
+          <div class="section-header">
+            <h2>Phòng mới đăng</h2>
+            <a href="./pages/products.html" class="view-more">Xem thêm &gt;</a>
+          </div>
           <div class="card-list">
             <a href="pages/product_detail.html" class="card-link">
               <article class="card">
@@ -130,7 +197,10 @@
       <!-- phòng nổi bật -->
       <section class="room-section">
         <div class="container">
-          <h2>Phòng nổi bật</h2>
+          <div class="section-header">
+            <h2>Phòng nổi bật</h2>
+            <a href="./pages/products.html" class="view-more">Xem thêm &gt;</a>
+          </div>
           <div class="card-list">
             <a href="pages/product_detail.html" class="card-link">
               <article class="card">
@@ -209,45 +279,108 @@
           </div>
         </div>
       </section>
+      <section class="about-data-section">
+        <div class="container about-data-container">
+          <!-- Cột ảnh bên trái -->
+          <div class="about-image">
+            <img
+              src="../HomeStar/assets/images/common/anhtro.webp"
+              alt="anh tro"
+            />
+          </div>
+          <!-- Cột nội dung và số liệu bên phải -->
+          <div class="about-content">
+            <span class="nd">TẠI SAO CHỌN HOMESTAR</span>
+            <h2>Không chỉ là phòng trọ.<br />Chúng tôi xây dựng tổ ấm.</h2>
+            <p>
+              Dù bạn đang tìm kiếm một căn phòng giá rẻ hay chung cư mini cao
+              cấp, quy trình xác minh chặt chẽ của chúng tôi giúp bạn thuê nhà
+              an tâm, minh bạch và nhanh chóng.
+            </p>
+
+            <!-- Bảng số liệu -->
+            <div class="data-grid">
+              <div class="data-item">
+                <h3>10K+</h3>
+                <p>Người dùng</p>
+              </div>
+              <div class="data-item">
+                <h3>500+</h3>
+                <p>Phòng đã duyệt</p>
+              </div>
+              <div class="data-item">
+                <h3>25+</h3>
+                <p>Khu vực</p>
+              </div>
+              <div class="data-item">
+                <h3>98%</h3>
+                <p>Hài lòng</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- CTA -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-content">
+            <h2>Bạn muốn tìm phòng/đăng phòng cho thuê?</h2>
+            <p>
+              HomeStar giúp bạn tìm kiếm phòng trọ phù hợp nhanh chóng, dễ dàng
+              và tiện lợi.
+            </p>
+            <div class="cta-buttons">
+              <a href="pages/products.html" class="btn"> Tìm phòng ngay </a>
+              <a href="pages/login.html" class="btn btn-outline"
+                >Đăng tin cho thuê</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
-      <!-- footer -->
-      <footer class="site-footer">
-        <div class="footer-thong-tin">
-          <a href="index.html" class="site-footer-logo">
-            <img src="assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo HomeStar">
-          </a>
-          <h3>CÔNG TY TNHH HOMESTAR</h3>
-          <p>
-            Địa chỉ: 123 Đường ABC, Quận XYZ, Hà Nội
-          </p>
-          <p>
-            Điện thoại: 0123 456 789
-          </p>
-          <p>
-            Nhóm: Coconut
-          </p>
-        </div>
-        <div class="footer-cot">
-          <h3>Khám phá</h3>
-          <ul>
-            <li><a href="pages/about.html">Giới thiệu</a></li>
-            <li><a href="pages/rules.html">Quy chế hoạt động</a></li>
-            <li><a href="pages/terms.html">Quy định sử dụng</a></li>
-            <li><a href="pages/privacy.html">Chính sách bảo mật</a></li>
-          </ul>
-        </div>
-        <div class="footer-cot">
-          <h3>Dành cho khách hàng</h3>
-          <ul>
-            <li><a href="pages/questions.html">Câu hỏi thường gặp</a></li>
-            <li><a href="pages/posting.html">Quy định đăng tin</a></li>
-            <li><a href="pages/complaints.html">Giải quyết khiếu nại</a></li>
-            <li><a href="pages/contact.html">Liên hệ</a></li>
-          </ul>
-        </div>
-        <div class="footer-bottom">
-          <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
-        </div>
-      </footer>
+    <!-- footer -->
+    <footer class="site-footer">
+      <div class="footer-thong-tin">
+        <a href="index.html" class="site-footer-logo">
+          <img
+            src="assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
+            alt="Logo HomeStar"
+          />
+        </a>
+        <h3>CÔNG TY TNHH HOMESTAR</h3>
+        <p>Địa chỉ: 123 Đường ABC, Quận XYZ, Hà Nội</p>
+        <p>Điện thoại: 0123 456 789</p>
+        <p>Nhóm: Coconut</p>
+      </div>
+      <div class="footer-cot">
+        <h3>Khám phá</h3>
+        <ul>
+          <li><a href="pages/about.html">Giới thiệu</a></li>
+          <li><a href="pages/rules.html">Quy chế hoạt động</a></li>
+          <li><a href="pages/terms.html">Quy định sử dụng</a></li>
+          <li><a href="pages/privacy.html">Chính sách bảo mật</a></li>
+        </ul>
+      </div>
+      <div class="footer-cot">
+        <h3>Dành cho khách hàng</h3>
+        <ul>
+          <li><a href="pages/questions.html">Câu hỏi thường gặp</a></li>
+          <li><a href="pages/posting.html">Quy định đăng tin</a></li>
+          <li>
+            <a href="pages/complaints.html">Giải quyết khiếu nại</a>
+          </li>
+          <li><a href="pages/contact.html">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
+      </div>
+    </footer>
+    <script>
+      document.querySelector(".nav-toggle").addEventListener("click", () => {
+        document.querySelector(".site-nav").classList.toggle("open");
+      });
+    </script>
   </body>
 </html>
