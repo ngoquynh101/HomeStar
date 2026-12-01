@@ -11,7 +11,7 @@ display: block;
 
 /* Mau sac */
 :root{
-    --primary-color: #FF7A00;
+    --primary-color: #087efb;
     --primary-dark: #0D2B45;
     --primary-light: #FFF2E5;
     --secondary-light: #E7F0FF;
@@ -24,7 +24,8 @@ display: block;
     --error: #DC2626;
     --success: #16A34A;
     --warning: #F59E0B;
-    --infor: #2563EB;
+    --info: #2563EB;
+    --btn: #007BFF;
 }
 /* font chu */
 body{
@@ -84,23 +85,22 @@ h1,h2,h3,h4,h5,h6{
 .btn {
     display: inline-block;
     padding: 10px 20px;
-    border: 1px solid transparent;
+    border: 2px solid transparent;
     border-radius: 6px;
-    background-color: var(--primary-color);
+    background-color: var(--btn);
     color: var(--surface);
     font: inherit;
     text-align: center;
     cursor: pointer;
 }
-
 .btn:hover {
-    background-color: var(--warning);
+    background-color: var(--info);
 }
 
 .btn-outline {
     background-color: transparent;
-    color: var(--text-primary);
-    border-color: var(--primary-color);
+    color: var(--btn);
+    border-color: var(--btn);
 }
 .btn-outline:hover {
     background-color: var(--border);
@@ -116,7 +116,7 @@ h1,h2,h3,h4,h5,h6{
     align-items: center; /*Căn giữa logo và menu theo chiều dọc*/
     gap:30px;
     padding: 4px 16px;
-    background-color: var(--primary-dark);
+    background-color: var(--surface);
     }
 /*Khung logo */
 .site-header-logo, .site-footer-logo {
@@ -157,12 +157,11 @@ h1,h2,h3,h4,h5,h6{
 .site-nav ul li a {
     display:block; /*Đặt link thành khối để dễ dàng căn chỉnh và thêm padding*/
     padding: 10px 12px;
-    color: var(--surface);
+    color: var(--primary-dark);
     text-decoration: none; /*Loại bỏ gạch chân mặc định*/
     font-size: 16px;
     font-weight: 500;
     border-radius: 8px;
-    transition:all 0.3s ease; /*Hiệu ứng chuyển màu mượt mà khi hover*/ 
 }
 /* Khi link được chọn */
 .site-nav ul li a.active {
@@ -175,14 +174,14 @@ h1,h2,h3,h4,h5,h6{
     align-items: center;
     gap: 8px;
     margin: 20px 0;
-    padding: 0;
+    padding: 0 20px;
     background: transparent;
     border-radius: 0;
     font-size: 14px;
 }
 
 .breadcrumb a {
-    color: var(--infor);
+    color: var(--info);
     text-decoration: none;
 }
 /* FOOTER */
@@ -221,7 +220,6 @@ h1,h2,h3,h4,h5,h6{
 .footer-cot a {
     color: var(--surface);
     text-decoration: none; /*bỏ gạch chân*/
-    transition: color 0.3s ease;
 }
 .footer-cot a:hover {
     color: var(--primary-color);
@@ -251,13 +249,14 @@ h1,h2,h3,h4,h5,h6{
 
 .noi-dung-container h1 {
     color: var(--primary-dark);
-    font-size: 28px;
+    font-size: 32px;
     margin-bottom: 24px;
+    text-align: center;
 }
 
 .muc-noi-dung h2 {
     color: var(--primary-dark);
-    font-size: 20px;
+    font-size: 24px;
     margin-bottom: 12px;
     text-align: justify;
 }
@@ -281,6 +280,32 @@ h1,h2,h3,h4,h5,h6{
     line-height: 1.8;
     text-align: justify;
 }
+.muc-noi-dung ol {
+    padding-left: 28px;
+    margin: 16px 0;
+}
+
+.muc-noi-dung ol li {
+    padding-left: 8px;
+    margin-bottom: 20px;
+}
+
+.muc-noi-dung ol li::marker {
+    color: var(--primary-dark);
+    font-weight: bold;
+    font-size: 24px;
+}
+.muc-noi-dung ul> li::marker {
+    color: var(--text-primary);
+    font-size:16px;
+}
+.muc-noi-dung ol li h2 {
+    margin-bottom: 10px;
+}
+
+.muc-noi-dung ol li p {
+    margin-bottom: 0;
+}
 .bang-thanh-vien {
     width: 100%;
     border-collapse: collapse;
@@ -293,4 +318,102 @@ h1,h2,h3,h4,h5,h6{
     padding: 12px 16px;
     text-align: center;
 }
+/* RESPONSIVE */
+/* Tablet */
+@media (max-width: 1032px) {
+ /* PHẦN HEADER */
 
+
+ /* PHẦN FOOTER */
+.site-footer{
+        padding:32px 24px;
+    }
+    
+/* responsive cho cac trang noi dung  */    
+.trang-noi-dung {
+    padding: 28px 16px;
+}
+.noi-dung-container {
+    padding: 26px;
+}
+.noi-dung-container h1 {
+    font-size: 28px;
+}
+
+.muc-noi-dung h2 {
+    font-size: 22px;
+}
+}
+/* Mobile */
+@media (max-width: 576px) {
+/* phần footer */
+.site-footer{
+    padding: 24px 16px;
+    gap: 30px;
+}
+.footer-thong-tin, .footer-cot{
+    flex: 0 0 100%;
+    min-width: 0;
+}
+    /* Trang noi dung */
+.trang-noi-dung {
+    padding: 16px 10px;
+}
+
+    /* Khung chua noi dung */
+.noi-dung-container {
+    padding: 16px 14px;
+    border-radius: 8px;
+}
+
+.noi-dung-container h1 {
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+
+    /* Cac muc noi dung */
+.muc-noi-dung h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+.muc-noi-dung p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    text-align: left;
+}
+    /* Danh sach khong thu tu */
+.muc-noi-dung ul {
+    padding-left: 20px;
+    margin: 10px 0 16px;
+}
+.muc-noi-dung li {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    text-align: left;
+}
+    /* Danh sach co thu tu */
+.muc-noi-dung ol {
+    padding-left: 20px;
+    margin: 12px 0;
+}
+.muc-noi-dung ol li {
+    padding-left: 4px;
+    margin-bottom: 14px;
+}
+.muc-noi-dung ol li::marker {
+    font-size: 19px;
+}
+.muc-noi-dung ul > li::marker {
+    font-size: 14px;
+}
+.muc-noi-dung ol li h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+.muc-noi-dung ol li p {
+    margin-bottom: 0;
+}
+}
