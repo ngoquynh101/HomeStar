@@ -52,7 +52,7 @@
     min-width: 0; /* ngăn cột phải tràn ra ngoài khi màn hình nhỏ */
 }
 /* Bộ lọc phòng trọ */
-.bo-loc-phong-tro, .sap-xep {
+.bo-loc, .sap-xep {
     margin-bottom: 0;
     padding: 10px 16px;
     background-color: var(--surface);
@@ -285,10 +285,193 @@
 }
 
 /* RESPONSIVE */
-@media (max-width: 576px) {
-    .tim-phong-vi-tri-header {
-        align-items: flex-start;
+
+/* RESPONSIVE TABLET - 1032px */
+@media (max-width: 1032px) {
+
+    /* Khung nội dung chính */
+    .trang-tim-phong {
+        padding: 24px 16px;
+    }
+
+    /* Bố cục bộ lọc và danh sách phòng */
+    .bo-cuc-tim-phong {
         flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Bộ lọc chiếm toàn bộ chiều rộng */
+    .cot-ben-trai {
+        width: 100%;
+        flex-shrink: 1;
+    }
+
+    .cot-ben-phai {
+        width: 100%;
+    }
+
+    /* Bộ lọc chia thành 2 cột */
+    .bo-loc {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .bo-loc div {
+        margin-bottom: 0;
+    }
+
+    /* Nút lọc */
+    .bo-loc > .col-12 {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: center;
+    }
+
+    .nut-loc {
+        width: 30%;
+    }
+    /* Bộ lọc chia thành 2 cột, hạn chế khoảng trống */
+.bo-loc {
+    display: block;
+    column-count: 2;
+    column-gap: 20px;
+    padding: 16px;
+}
+
+/* Các nhóm bộ lọc */
+.bo-loc > div {
+    break-inside: avoid;
+    margin-bottom: 16px;
+}
+
+/* Nút lọc nằm giữa và chiếm toàn bộ chiều rộng */
+.bo-loc > .col-12 {
+    column-span: all;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.nut-loc {
+    width: 45%;
+}
+
+    /* Danh sách phòng: 2 cột */
+    .danh-sach-phong > div {
+        display: flex;
+    }
+
+    /* Ảnh phòng */
+    .khung-anh-phong {
+        height: 220px;
+    }
+
+    /* Bản đồ */
+    #map {
+        height: 320px;
+    }
+
+}
+/* RESPONSIVE MOBILE - 576px */
+@media (max-width: 576px) {
+
+    /* Khung nội dung */
+    .trang-tim-phong {
+        padding: 20px 12px;
+    }
+
+    /* Tiêu đề */
+    .trang-tim-phong h1 {
+        font-size: 23px;
+        margin-bottom: 16px;
+    }
+
+    .cot-ben-trai h2,
+    .cot-ben-phai h2 {
+        font-size: 19px;
+        margin-top: 16px;
+        margin-bottom: 12px;
+    }
+
+    /* Ô tìm kiếm */
+    .khu-vuc-tim-kiem {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+        margin-bottom: 20px;
+    }
+
+    .o-tim-kiem {
+        width: 100%;
+        padding: 11px;
+    }
+
+    .khu-vuc-tim-kiem .btn {
+        width: 100%;
+    }
+
+    /* Bộ lọc */
+    .bo-loc {
+        grid-template-columns: 1fr;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .bo-loc h3 {
+        font-size: 15px;
+    }
+
+    .bo-loc label {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    /* Sắp xếp */
+    .sap-xep {
+        padding: 12px;
+    }
+
+    .sap-xep.row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .sap-xep .col-md-6 {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+        margin-bottom: 14px;
+    }
+
+    .sap-xep h3 {
+        font-size: 15px;
+    }
+
+    .sap-xep label {
+        margin-right: 14px;
+        font-size: 14px;
+    }
+
+    /* Tìm phòng quanh bạn */
+    .tim-phong-vi-tri {
+        padding: 12px;
+        margin: 16px 0;
+    }
+
+    .tim-phong-vi-tri-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .tim-phong-vi-tri-header h3 {
+        font-size: 16px;
+    }
+
+    #ban-kinh {
+        max-width: 100%;
     }
 
     #btn-vi-tri {
@@ -296,6 +479,57 @@
     }
 
     #map {
-        height: 280px;
+        height: 260px;
     }
+
+    /* Danh sách phòng: 1 cột */
+    .danh-sach-phong > div {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* Ảnh phòng */
+    .khung-anh-phong {
+        height: 210px;
+    }
+
+    .the-phong .card-body {
+        padding: 14px;
+    }
+
+    .danh-sach-phong h3 {
+        font-size: 17px;
+    }
+
+    .the-phong .card-title,
+    .the-phong .card-text {
+        margin-bottom: 10px;
+    }
+
+    /* Phân trang */
+    .phan-trang {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .nut-phan-trang {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+    /* Nút lọc */
+    .bo-loc > .col-12 {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: center;
+    }
+
+    .nut-loc {
+        width: 60%;
+    }
+#map {
+    width: 100%;
+    height: 350px;
+    border-radius: 8px;
+    z-index: 1;
+}
 }

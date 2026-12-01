@@ -1,100 +1,97 @@
-// KHAI BÁO CÁC BIẾN DÙNG CHO GOOGLE MAPS
-let map; //lưu bản đồ Google Maps
-let userMarker; //lưu dấu đánh dấu vị trí của người dùng
-let searchCircle; //lưu vòng tròn bán kính tìm kiếm
-let roomMarker = []; //lưu các dấu đánh dấu vị trí của các phòng    
-let currentUserPosition = null; //lưu vị trí hiện tại của người dùng
-// let: dùng để khai báo biến có thể thay đổi giá trị
 
-// HÀM KHỞI TẠO BẢN ĐỒ GOOGLE MAPS
-function initMap() {
-    // Khởi tạo bản đồ Google Maps
-   map = new google.maps.Map(
-    document.getElementById("map"),
-   {
-    zoom: 12
-   }
-   );
-   // Lấy vị trí hiện tại của người dùng
-   const btnViTri = document.getElementById("btn-vi-tri");
-   // lấy ô chọn bán kính
-   const banKinh = document.getElementById("ban-kinh");
-   // khi nhấn nút thì lấy vị trí người dùng
-   btnViTri.addEventListener("click", getCurrentLocation);
-   // Khi thay đổi bán kính thì lọc phòng
-   banKinh.addEventListener("change", function() {
-    // chỉ lọc phòng khi đã có vị trí người dùng
-    if (currentUserPosition !== null) {
-        filterNearbyRooms();
-    }
-   });
+// HIỂN THỊ BẢN ĐỒ
+const mapElement = document.getElementById("map");
+
+if (mapElement) {
+    // Tạo bản đồ tại Hà Nội
+    const map = L.map("map").setView([21.0278, 105.8342], 13);
+
+    // Hiển thị bản đồ OpenStreetMap
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
 }
 
+// HIỂN THỊ DANH SÁCH PHÒNG
+// Bước 1: Tạo biến lưu danh sách phòng
+let danhSachPhong = []; //let: khai báo biến có thể thay đổi giá trị
 
-// LẤY VỊ TRÍ HIỆN TẠI CỦA NGƯỜI DÙNG
+// Bước 2: Viết hàm tải dữ liệu phòng từ file JSON
+async function taiDuLieuPhong() { // async: bất đồng bộ, cho phép sử dụng await bên trong hàm, await: chờ dữ liệu trả về
+    try {
+        // Gửi yêu cầu đọc file JSON
+        const response = await fetch("../assets/data/rooms.json"); // fetch: gửi yêu cầu đến file JSON, await: chờ dữ liệu trả về rồi mới thực hiện câu lệnh tiếp theo, response: đối tượng chứa dữ liệu trả về từ file JSON
 
-function getCurrentLocation() {
+        // Chuyển dữ liệu JSON thành JavaScript
+        const data = await response.json();
 
-    // Lấy phần tử hiển thị thông báo
-    const thongBao = document.getElementById("thong-bao-vi-tri");
+        // Lấy mảng rooms trong file JSON
+        danhSachPhong = data.rooms;
 
-    // Kiểm tra trình duyệt có hỗ trợ định vị không
-    if (!navigator.geolocation) {
-        thongBao.textContent = "Trình duyệt không hỗ trợ định vị.";
-        return;
+        // Kiểm tra dữ liệu đã tải được chưa
+        console.log(danhSachPhong);
+        // Gọi hàm hiển thị danh sách phòng
+        hienThiDanhSachPhong(danhSachPhong);
+
+    } catch (error) {
+        console.error("Lỗi khi tải dữ liệu phòng:", error);
     }
+}
 
-    // Hiển thị thông báo đang lấy vị trí
-    thongBao.textContent = "Đang xác định vị trí của bạn...";
+// Bước 3: Gọi hàm để bắt đầu tải dữ liệu
+taiDuLieuPhong();
 
-    // Yêu cầu trình duyệt lấy vị trí hiện tại
-    navigator.geolocation.getCurrentPosition(
+// Bước 4: Viết hàm hiển thị danh sách phòng
 
-        // Trường hợp lấy vị trí thành công
-        function(position) {
+function hienThiDanhSachPhong(danhSach) {
 
-            // Lưu tọa độ người dùng
-            currentUserPosition = {
-                lat: position.coords.latitude,
-                lng: position.coords.longitude
-            };
+    // Lấy phần tử HTML chứa danh sách phòng
+    const khuVucDanhSach = document.getElementById("danh-sach-phong");
 
-            // Xóa dấu vị trí cũ nếu đã tồn tại
-            if (userMarker) {
-                userMarker.setMap(null);
-            }
+    // Xóa nội dung cũ trước khi hiển thị
+    khuVucDanhSach.innerHTML = "";
 
-            // Đánh dấu vị trí người dùng trên bản đồ
-            userMarker = new google.maps.Marker({
-                position: currentUserPosition,
-                map: map,
-                title: "Vị trí của bạn"
-            });
+    // Duyệt qua từng phòng trong mảng
+    danhSach.forEach(function(phong) { //forEach: đại diện cho 1 phòng cụ thể
 
-            // Di chuyển bản đồ đến vị trí người dùng
-            map.setCenter(currentUserPosition);
+        // Tạo một thẻ div để chứa từng phòng
+        const theChuaPhong = document.createElement("div");
 
-            // Phóng to bản đồ
-            map.setZoom(15);
+        // Thêm các class Bootstrap
+        theChuaPhong.className = "col-12 col-md-6 col-lg-4 mb-4";
 
-            // Sau khi lấy vị trí thành công thì lọc phòng
-            filterNearbyRooms();
-        },
+        // Tạo nội dung HTML cho thẻ phòng
+        theChuaPhong.innerHTML = `
+            <a href="product_detail.html" class="card-link">
+                <article class="card the-phong"
+                    data-room-card
+                    data-lat="${phong.location.latitude}"
+                    data-lng="${phong.location.longitude}">
 
-        // Trường hợp lấy vị trí thất bại
-        function(error) {
+                    <div class="khung-anh-phong">
+                        <img src="${phong.media.images[0]}" alt="${phong.name}">  
+                    </div>
 
-            thongBao.textContent = "Không thể lấy vị trí hiện tại.";
+                    <div class="card-body">
+                        <h3 class="card-title">${phong.name}</h3>
 
-            console.log(error);
-        },
+                        <p class="card-text">
+                            Địa chỉ: ${phong.address.detail}, ${phong.address.zone}
+                        </p>
 
-        // Các tùy chọn khi lấy vị trí
-        {
-            enableHighAccuracy: true,
-            timeout: 15000,
-            maximumAge: 0
-        }
-    );
+                        <p class="card-text">
+                            Giá: <b>${phong.price.toLocaleString("vi-VN")} VNĐ/tháng</b>
+                            Diện tích: <b>${phong.area}m²</b>
+                        </p>
+                    </div>
+
+                </article>
+            </a>
+        `;
+
+        // Đưa thẻ phòng vừa tạo vào danh sách
+        khuVucDanhSach.appendChild(theChuaPhong);
+
+    });
 }
 
