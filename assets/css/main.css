@@ -35,6 +35,8 @@ body{
     line-height: 1.5;
     min-height: 100vh;
     background-color: var(--background); 
+    padding-top: 70px; /* Chừa khoảng trống cho header */
+
 }
 h1,h2,h3,h4,h5,h6{
     line-height: 1.3;
@@ -105,19 +107,28 @@ h1,h2,h3,h4,h5,h6{
 .btn-outline:hover {
     background-color: var(--border);
 }
-
+   
 /* HEADER */
 
 
-/*Khung header*/
-.site-header{
-    display:flex; /*Đặt các phần tử con theo hàng ngang*/
-    justify-content: space-between; /*Căn đều các phần tử con theo chiều ngang, đẩy logo về bên trái, menu về bên phải*/
-    align-items: center; /*Căn giữa logo và menu theo chiều dọc*/
-    gap:30px;
-    padding: 4px 16px;
-    background-color: var(--surface);
-    }
+/* KHUNG HEADER */
+.site-header {
+    display: flex;                  /* Sắp xếp các phần tử con theo hàng ngang */
+    justify-content: space-between; /* Đẩy logo sang trái, menu sang phải */
+    align-items: center;            /* Căn giữa các phần tử con theo chiều dọc */
+    gap: 30px;                      /* Tạo khoảng cách giữa các phần tử con */
+    padding: 4px 16px;              /* Tạo khoảng trống bên trong: trên-dưới 4px, trái-phải 16px */
+    background-color: var(--surface); 
+    position: fixed;                /* Cố định header trên màn hình khi cuộn trang */
+    top: 0;                         /* Đặt header sát mép trên màn hình */
+    left: 0;                        /* Đặt header sát mép trái màn hình */
+    right: 0;                       /* Kéo header sát mép phải màn hình */
+    width: 100%;                    /* Đặt chiều rộng header bằng 100% màn hình */
+    max-width: none;                /* Không giới hạn chiều rộng tối đa của header */
+    margin: 0;                      /* Loại bỏ khoảng cách bên ngoài header */
+    box-sizing: border-box;         /* Tính cả padding và border vào chiều rộng */
+    z-index: 1000;                  /* Đưa header lên lớp trên để không bị nội dung khác che */
+}
 /*Khung logo */
 .site-header-logo, .site-footer-logo {
     display: flex;
@@ -165,8 +176,7 @@ h1,h2,h3,h4,h5,h6{
 }
 /* Khi link được chọn */
 .site-nav ul li a.active {
-    background-color: var(--primary-light);
-    color: var(--primary-color);
+    text-decoration: underline;
 }
 /* ĐƯỜNG DẪN */
 .breadcrumb {
@@ -343,6 +353,12 @@ h1,h2,h3,h4,h5,h6{
 .muc-noi-dung h2 {
     font-size: 22px;
 }
+/* Responsive bảng thành viên */
+.bang-thanh-vien th,
+.bang-thanh-vien td {
+    padding: 10px 12px;
+    font-size: 14px;
+}
 }
 /* Mobile */
 @media (max-width: 576px) {
@@ -415,5 +431,16 @@ h1,h2,h3,h4,h5,h6{
 }
 .muc-noi-dung ol li p {
     margin-bottom: 0;
+}
+/* Responsive bảng thành viên */
+.bang-thanh-vien {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.bang-thanh-vien th,
+.bang-thanh-vien td {
+    white-space: nowrap;
 }
 }

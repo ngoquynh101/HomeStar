@@ -1,0 +1,511 @@
+.account-page {
+    width: 100%;
+    max-width: 1400px;
+    padding: 24px;
+    background-color: var(--background);
+}
+
+/* TRANG DASHBOARD */
+.account-dashboard {
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+}
+
+.account-sidebar {
+    border: 1.5px solid var(--border);
+    background-color: #c4deff;
+    border-radius: 12px;
+    padding: 20px 16px;
+    position: sticky;
+    top: 24px;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 24px;
+}
+
+.user-avatar img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+
+.sidebar-user strong {
+    display: block;
+    font-size: 16px;
+    color: var(--primary-dark);
+}
+
+.sidebar-user span {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.account-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+}
+
+.account-menu a {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.account-menu a.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+
+/* Ẩn tất cả các phần nội dung */
+.account-section {
+    display: none;
+}
+
+/* Chỉ hiển thị phần nội dung có class active */
+.account-section.active {
+    display: block;
+}
+
+/* Header trang */
+.dashboard-header {
+    display: flex;
+    /*đẩy 2 khối về 2 mép*/
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+    color: var(--primary-dark);
+}
+
+.dashboard-header p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Nút đăng phòng */
+.primary-button {
+    background-color: var(--primary-color);
+    color: var(--surface);
+    padding: 15px 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+    /*Ngăn nút bị rớt chữ nếu màn hình nhỏ*/
+}
+
+.primary-button:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Thống kê */
+.dashboard-statistics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 200px));
+    justify-content: start;
+    column-gap: 5px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background-color: #fbf2d7cd;
+    /* #cdd5dfcd #daecffcd */
+    padding: 20px;
+    border-radius: 12px;
+    width: 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-icon {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.stat-card p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Khối phòng đang trống + phòng yêu thích */
+.dashboard-block {
+    background-color: var(--surface);
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.section-header h2 {
+    font-size: 18px;
+    color: var(--primary-dark);
+}
+
+.section-header a {
+    font-size: 14px;
+    color: #1e6b4a;
+    text-decoration: none;
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+/* Danh sách phòng */
+.room-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.room-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.room-image {
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+}
+
+.room-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.room-info {
+    padding: 12px;
+}
+
+.room-info h3 {
+    font-size: 15px;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    /* Không cho phép xuống dòng */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.room-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    white-space: nowrap;
+    /* Không cho phép xuống dòng */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Hiện dấu "..." ở cuối */
+}
+
+/* Nút bỏ yêu thích (màu đỏ nhạt) trong Phòng yêu thích của tenant*/
+.room-info button {
+    width: 100%;
+    padding: 8px;
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.room-info button:hover {
+    background-color: #fecaca;
+}
+
+/* LỊCH HẸN */
+.appointment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.appointment-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.appointment-card strong {
+    display: block;
+    font-size: 14px;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+}
+
+.appointment-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.appointment-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.upcoming {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.status.completed {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.appointment-card button {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* LIÊN HỆ */
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.contact-avatar img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-info h3 {
+    font-size: 15px;
+    color: var(--primary-dark);
+    margin-bottom: 2px;
+}
+
+.contact-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.contact-info span {
+    font-size: 13px;
+    color: #1e6b4a;
+    font-weight: 500;
+}
+
+.contact-card button {
+    padding: 8px 16px;
+    background: #1e6b4a;
+    color: var(--surface);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* THÔNG TIN CÁ NHÂN */
+.profile-card {
+    display: flex;
+    gap: 32px;
+    background: var(--surface);
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.profile-avatar img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-form {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.profile-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-form .form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary-dark);
+}
+
+.profile-form .form-group input,
+.profile-form .form-group textarea {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.profile-form .primary-button,
+.profile-form .logout-button {
+    grid-column: 1 / -1;
+    /* Chiếm toàn bộ chiều rộng */
+}
+
+.logout-button {
+    padding: 10px;
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* QUẢN LÝ PHÒNG (DÀNH CHO CHỦ TRỌ) */
+.room-filter {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.room-filter button {
+    padding: 8px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.room-filter button.active {
+    background: #1e6b4a;
+    color: var(--surface);
+    border-color: #1e6b4a;
+}
+
+.management-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.management-room {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--surface);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.management-room-image img {
+    width: 100px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.management-room-info {
+    flex: 1;
+}
+
+.management-room-info h3 {
+    font-size: 16px;
+    color: var(--primary-dark);
+}
+
+.management-room-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.management-room-info strong {
+    color: #1e6b4a;
+    font-size: 15px;
+    margin-top: 4px;
+    display: block;
+}
+
+.status.available {
+    color: #16a34a;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 4px;
+    display: block;
+}
+
+.status.rented {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 4px;
+    display: block;
+}
+
+.management-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.management-actions button {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 6px;
+    cursor: pointer;
+}
