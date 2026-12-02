@@ -17,23 +17,38 @@
 
 
 <body>
-
     <header class="site-header">
         <!-- logo -->
         <div class="site-header-logo">
-            <a href="index.html"><img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
-                    alt="Logo Homestar" />
+            <a href="../index.html">
+                <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar" />
             </a>
         </div>
+        <button class="nav-toggle"><i class="fa-solid fa-bars"></i></button>
         <!-- Menu -->
         <nav class="site-nav">
             <ul>
-                <li><a href="../index.html">Trang chủ</a></li>
-                <li><a href="products.html">Tìm phòng</a></li>
-                <li><a href="blogs.html">Tin tức</a></li>
-                <li><a href="calculator.html">Tính chi phí</a></li>
-                <li><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
-                <li><a href="register.html" class="btn">Đăng ký</a></li>
+                <li><a href="../index.html" class="active">Trang chủ</a></li>
+                <li><a href="pages/products.html">Tìm phòng</a></li>
+                <li><a href="pages/blogs.html">Tin tức</a></li>
+                <li>
+                    <a href="pages/calculator.html">Tính chi phí</a>
+                </li>
+                <!-- chua dang nhap -->
+                <li class="guest">
+                    <a href="pages/login.html" class="btn btn-outline">Đăng nhập</a>
+                </li>
+                <li class="guest">
+                    <a href="pages/register.html" class="btn">Đăng ký</a>
+                </li>
+
+                <!-- đã đăng nhập -->
+                <li class="user">
+                    <a href="pages/account.html" class="account-link">
+                        <i class="fa-regular fa-circle-user"></i>
+                        <span>Tài khoản</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -238,11 +253,6 @@
                                         Nguyễn Văn D - Xem phòng 301
                                     </p>
                                 </div>
-
-
-                                <button>
-                                    Chi tiết
-                                </button>
                             </div>
 
 
@@ -255,11 +265,6 @@
                                         Trần Thị E - Xem phòng 202
                                     </p>
                                 </div>
-
-
-                                <button>
-                                    Chi tiết
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -281,27 +286,16 @@
 
                     <!-- Bộ lọc -->
 
-
                     <div class="room-filter">
-                        <button class="active">
-                            Tất cả
-                        </button>
+                        <button id="btn-all" class="active" onclick="filterRooms('all', this)">Tất cả</button>
 
+                        <button id="btn-available" onclick="filterRooms('available', this)">Đang trống</button>
 
-                        <button>
-                            Đang trống
-                        </button>
-
-
-                        <button>
-                            Đã cho thuê
-                        </button>
+                        <button id="btn-rented" onclick="filterRooms('rented', this)">Đã cho thuê</button>
                     </div>
 
 
                     <!-- Danh sách phòng -->
-
-
                     <div class="management-list">
                         <div class="management-room">
                             <div class="management-room-image">
@@ -320,19 +314,12 @@
 
 
                             <div class="management-actions">
-                                <button>
-                                    Xem
-                                </button>
 
+                                <button onclick="openRoomDetail(1)">Xem</button>
 
-                                <button>
-                                    Sửa
-                                </button>
+                                <button onclick="openEditRoom(1)">Sửa</button>
 
-
-                                <button>
-                                    Xóa
-                                </button>
+                                <button onclick="confirmDelete(1)">Xóa</button>
                             </div>
                         </div>
 
@@ -356,19 +343,12 @@
 
 
                             <div class="management-actions">
-                                <button>
-                                    Xem
-                                </button>
 
+                                <button onclick="openRoomDetail(2)">Xem</button>
 
-                                <button>
-                                    Sửa
-                                </button>
+                                <button onclick="openEditRoom(2)">Sửa</button>
 
-
-                                <button>
-                                    Xóa
-                                </button>
+                                <button onclick="confirmDelete(2)">Xóa</button>
                             </div>
                         </div>
 
@@ -390,19 +370,12 @@
 
 
                             <div class="management-actions">
-                                <button>
-                                    Xem
-                                </button>
 
+                                <button onclick="openRoomDetail(3)">Xem</button>
 
-                                <button>
-                                    Sửa
-                                </button>
+                                <button onclick="openEditRoom(3)">Sửa</button>
 
-
-                                <button>
-                                    Xóa
-                                </button>
+                                <button onclick="confirmDelete(3)">Xóa</button>
                             </div>
                         </div>
 
@@ -424,19 +397,12 @@
 
 
                             <div class="management-actions">
-                                <button>
-                                    Xem
-                                </button>
 
+                                <button onclick="openRoomDetail(4)">Xem</button>
 
-                                <button>
-                                    Sửa
-                                </button>
+                                <button onclick="openEditRoom(4)">Sửa</button>
 
-
-                                <button>
-                                    Xóa
-                                </button>
+                                <button onclick="confirmDelete(4)">Xóa</button>
                             </div>
                         </div>
 
@@ -458,19 +424,12 @@
 
 
                             <div class="management-actions">
-                                <button>
-                                    Xem
-                                </button>
 
+                                <button onclick="openRoomDetail(5)">Xem</button>
 
-                                <button>
-                                    Sửa
-                                </button>
+                                <button onclick="openEditRoom(5)">Sửa</button>
 
-
-                                <button>
-                                    Xóa
-                                </button>
+                                <button onclick="confirmDelete(5)">Xóa</button>
                             </div>
                         </div>
                     </div>
@@ -504,13 +463,14 @@
 
 
                             <div class="appointment-actions">
-                                <span class="status upcoming">
-                                    Sắp diễn ra
-                                </span>
+                                <span class="status upcoming">Sắp diễn ra</span>
 
+                                <button class="btn-action btn-edit" onclick="editAppointment(1)">
+                                    Sửa
+                                </button>
 
-                                <button>
-                                    Chi tiết
+                                <button class="btn-action btn-delete" onclick="confirmDeleteAppointment(1)">
+                                    Xóa
                                 </button>
                             </div>
                         </div>
@@ -531,13 +491,14 @@
 
 
                             <div class="appointment-actions">
-                                <span class="status upcoming">
-                                    Sắp diễn ra
-                                </span>
+                                <span class="status upcoming">Sắp diễn ra</span>
 
+                                <button class="btn-action btn-edit" onclick="editAppointment(1)">
+                                    Sửa
+                                </button>
 
-                                <button>
-                                    Chi tiết
+                                <button class="btn-action btn-delete" onclick="confirmDeleteAppointment(1)">
+                                    Xóa
                                 </button>
                             </div>
                         </div>
@@ -656,7 +617,7 @@
                                 <label>
                                     Họ và tên:
                                 </label>
-                                <input type="text" value="Nguyễn Văn A">
+                                <input type="text" id="profName" value="Nguyễn Văn A">
                             </div>
 
 
@@ -664,7 +625,7 @@
                                 <label>
                                     Email:
                                 </label>
-                                <input type="email" value="nguyenvana@gmail.com">
+                                <input type="email" id="profEmail" value="nguyenvana@gmail.com">
                             </div>
 
 
@@ -672,7 +633,7 @@
                                 <label>
                                     Số điện thoại:
                                 </label>
-                                <input type="tel" value="09xx xxx xxx">
+                                <input type="tel" id="profPhone" value="09xx xxx xxx">
                             </div>
 
 
@@ -680,7 +641,7 @@
                                 <label>
                                     Địa chỉ:
                                 </label>
-                                <input type="text" value="Hà Nội">
+                                <input type="text" id="profAddress" value="Hà Nội">
                             </div>
 
 
@@ -688,11 +649,11 @@
                                 <label>
                                     Giới thiệu:
                                 </label>
-                                <textarea rows="4">Tôi đang cho thuê các phòng trọ tại Hà Nội.</textarea>
+                                <textarea rows="4" id="profBio">Tôi đang cho thuê các phòng trọ tại Hà Nội.</textarea>
                             </div>
 
 
-                            <button class="primary-button">
+                            <button class="primary-button" id="saveProfileBtn">
                                 Lưu thay đổi
                             </button>
 
@@ -840,19 +801,19 @@
                             </div>
 
                             <div class="water-price-group" id="waterPerUnitGroup">
-                                <label for="waterPrice">Giá nước</label>
+                                <label class="required-label" for="waterPrice">Giá nước</label>
                                 <div class="input-with-unit">
                                     <input type="number" id="waterPrice" name="waterPrice" min="0"
-                                        placeholder="Ví dụ: 30000">
+                                        placeholder="Ví dụ: 30000" required>
                                     <span>VNĐ/m³</span>
                                 </div>
                             </div>
 
                             <div class="water-price-group" id="waterFixedGroup" style="display: none;">
-                                <label for="waterFixedPrice">Tiền nước</label>
+                                <label class="required-label" for="waterFixedPrice">Tiền nước</label>
                                 <div class="input-with-unit">
                                     <input type="number" id="waterFixedPrice" name="waterFixedPrice" min="0"
-                                        placeholder="Ví dụ: 100000">
+                                        placeholder="Ví dụ: 100000" required>
                                     <span>VNĐ/tháng</span>
                                 </div>
                             </div>
@@ -880,7 +841,8 @@
                             </label>
 
                             <div class="upload-box" id="normalImageUploadBox">
-                                <input type="file" id="roomImages" name="roomImages" accept="image/*" multiple hidden>
+                                <input type="file" id="roomImages" name="roomImages" accept="image/*" multiple hidden
+                                    required>
 
                                 <label for="roomImages" class="upload-label">
                                     <span class="upload-icon">＋</span>

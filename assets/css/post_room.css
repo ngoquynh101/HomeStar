@@ -80,7 +80,7 @@
 }
 
 .close-post-room:hover {
-    color: #ef4444;
+    color: var(--primary-color);
 }
 
 /* 3. Thanh tiến trình (Steps) */
@@ -106,8 +106,7 @@
 }
 
 .post-step.active {
-    color: #f97316;
-    /* Màu cam chủ đạo */
+    color: var(--primary-color);
 }
 
 .step-number {
@@ -125,7 +124,7 @@
 }
 
 .post-step.active .step-number {
-    background-color: #f97316;
+    background-color: var(--primary-color);
     color: #fff;
 }
 
@@ -184,7 +183,7 @@
 
 .required-label::after {
     content: " *";
-    color: #ef4444;
+    color: var(--error);
 }
 
 /* Input & Textarea cơ bản */
@@ -325,22 +324,6 @@
     margin-left: auto;
 }
 
-.primary-button {
-    background-color: #f97316;
-    color: #fff;
-    border: none;
-    padding: 10px 24px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 14px;
-    transition: background-color 0.2s;
-}
-
-.primary-button:hover {
-    background-color: #ea580c;
-}
-
 .secondary-button {
     background-color: #fff;
     color: #334155;
@@ -393,7 +376,7 @@
 }
 
 .upload-box:hover {
-    border-color: #f97316;
+    border-color: var(--primary-color);
     background-color: #fff7ed;
 }
 
@@ -407,7 +390,7 @@
 
 .upload-icon {
     font-size: 28px;
-    color: #f97316;
+    color: var(--primary-color);
     line-height: 1;
 }
 

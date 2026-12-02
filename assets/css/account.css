@@ -67,7 +67,7 @@
 }
 
 .account-menu a.active {
-    background-color: var(--primary-light);
+    background-color: white;
     color: var(--primary-color);
 }
 
@@ -88,6 +88,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 24px;
+    padding: 0 24px;
 }
 
 .dashboard-header h1 {
@@ -123,10 +124,11 @@
     justify-content: start;
     column-gap: 5px;
     margin-bottom: 24px;
+    padding: 0 24px;
 }
 
 .stat-card {
-    background-color: #fbf2d7cd;
+    background-color: #c8eeff;
     /* #cdd5dfcd #daecffcd */
     padding: 20px;
     border-radius: 12px;
@@ -638,6 +640,7 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
+        display: flex;
     }
 
     .appointment-actions {
