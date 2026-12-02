@@ -42,7 +42,7 @@
     <nav class="breadcrumb">
       <a href="../index.html">Trang chủ</a>
       <span>/</span>
-      <span>Quy định sử dụng</span>
+      <span>Liên hệ</span>
     </nav>
     <main class="contact-page">
       <h1>Liên hệ với Homestar</h1>
@@ -83,13 +83,14 @@
         </ul>
         <div class="contact-form">
           <h2>Gửi thông tin liên hệ</h2>
-          <form action="">
+          <form action="" method="post">
             <label for="name">Họ và tên</label>
             <input type="text" name="name" id="name" required />
             <label for="email">Email</label>
             <input type="email" name="email" id="email" required />
             <label for="sdt">Số điện thoại</label>
             <input type="tel" name="sdt" id="sdt" />
+            <small class="error-msg"></small>
             <label for="message">Nội dung</label>
             <textarea name="message" id="message" rows="5" required></textarea>
             <button type="submit" class="btn">Gửi liên hệ</button>
@@ -135,5 +136,6 @@
         <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
       </div>
     </footer>
+    <script src="../assets/js/contact.js"></script>
   </body>
 </html>
