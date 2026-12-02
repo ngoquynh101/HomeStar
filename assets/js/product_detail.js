@@ -1,6 +1,5 @@
-
-// Ví dụ file HTML đang ở thư mục /pages/, file json ở /data/rooms.json thì dùng '../data/rooms.json'
-const JSON_PATH = '../data/rooms.json';
+// Kiểm tra lại đường dẫn này đúng với thư mục chứa rooms.json của bạn
+const JSON_PATH = '../assets/data/rooms.json';
 
 // Từ điển dịch mã tiện ích sang tiếng Việt hiển thị
 const AMENITY_LABELS = {
@@ -23,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return response.json();
         })
         .then(data => {
-            // File JSON của bạn có dạng { "rooms": [ ... ] }
             const roomsList = data.rooms || [];
 
             // Tìm phòng theo ID (Nếu không có ?id= trên URL, tạm lấy phòng đầu tiên để dễ test)
@@ -54,7 +52,6 @@ function formatCurrency(amount) {
 // Hàm đổ toàn bộ thông tin chữ, tiện ích, bản đồ, liên hệ
 function renderRoomDetails(room) {
     // Đổi tiêu đề tab trình duyệt
-    // Đổi tiêu đề tab trình duyệt
     document.title = `${room.name} - Homestar`;
 
     // Đổi chữ "Chi tiết phòng" trên thanh điều hướng thành tên phòng
@@ -80,27 +77,54 @@ function renderRoomDetails(room) {
     // Mô tả
     document.getElementById('room-description').innerHTML = `<p>${room.description}</p>`;
 
-    // Đặc điểm & Chi phí dịch vụ (Gộp cả chi phí điện/nước/mạng và danh sách tiện ích)
+    // Đặc điểm & Chi phí dịch vụ
     const featuresList = document.getElementById('room-features');
     const u = room.utilities;
+    const roomAmenities = room.amenities || [];
     
-    let featuresHTML = `
-        <li><strong>Tiền điện:</strong> ${formatCurrency(u.electricity.price)} đ/${u.electricity.unit}</li>
-        <li><strong>Tiền nước:</strong> ${formatCurrency(u.water.price)} đ/${u.water.unit}</li>
-        <li><strong>Internet:</strong> ${formatCurrency(u.internet)} đ/tháng</li>
-        <li><strong>Phí dịch vụ:</strong> ${u.serviceFee === 0 ? "Miễn phí" : formatCurrency(u.serviceFee) + " đ/tháng"}</li>
-    `;
+    // 1. Nhóm chi phí dịch vụ (Kiểm tra nếu có giá trị thì tích xanh, không có/undefined thì xám)
+    const utilitiesData = [
+        {
+            label: "Tiền điện:",
+            value: u?.electricity ? `${formatCurrency(u.electricity.price)} đ/${u.electricity.unit}` : "Chưa cập nhật",
+            hasInfo: Boolean(u?.electricity?.price)
+        },
+        {
+            label: "Tiền nước:",
+            value: u?.water ? `${formatCurrency(u.water.price)} đ/${u.water.unit}` : "Chưa cập nhật",
+            hasInfo: Boolean(u?.water?.price)
+        },
+        {
+            label: "Internet:",
+            value: u?.internet !== undefined ? (u.internet === 0 ? "Miễn phí" : `${formatCurrency(u.internet)} đ/tháng`) : "Chưa cập nhật",
+            hasInfo: u?.internet !== undefined
+        },
+        {
+            label: "Phí dịch vụ:",
+            value: u?.serviceFee !== undefined ? (u.serviceFee === 0 ? "Miễn phí" : `${formatCurrency(u.serviceFee)} đ/tháng`) : "Chưa cập nhật",
+            hasInfo: u?.serviceFee !== undefined
+        }
+    ];
 
-    // Thêm các tiện ích từ mảng amenities
-    if (room.amenities && room.amenities.length > 0) {
-        room.amenities.forEach(code => {
-            const label = AMENITY_LABELS[code] || code;
-            featuresHTML += `<li>${label}</li>`;
-        });
-    }
+    let featuresHTML = utilitiesData.map(item => `
+        <li class="${item.hasInfo ? 'has-feature' : 'no-feature'}">
+            <span><strong>${item.label}</strong> ${item.value}</span>
+        </li>
+    `).join('');
+
+    // 2. Nhóm tiện ích (Duyệt tất cả mục trong từ điển AMENITY_LABELS)
+    Object.entries(AMENITY_LABELS).forEach(([code, label]) => {
+        const isAvailable = roomAmenities.includes(code);
+        featuresHTML += `
+            <li class="${isAvailable ? 'has-feature' : 'no-feature'}">
+                <span>${label}</span>
+            </li>
+        `;
+    });
+
     featuresList.innerHTML = featuresHTML;
 
-    // Vị trí & Bản đồ Google Maps (dùng tọa độ latitude, longitude trong JSON)
+    // Vị trí & Bản đồ Google Maps
     const fullAddress = `${room.address.detail}, ${room.address.zone}, Hà Nội`;
     document.getElementById('map-address-text').innerText = `Địa chỉ: ${fullAddress}`;
 
@@ -116,7 +140,6 @@ function renderRoomDetails(room) {
         const ownerName = room.owner.name;
         document.getElementById('owner-name').innerText = ownerName;
         
-        // Lấy 2 chữ cái đầu của tên làm Avatar (VD: "Nguyễn Văn A" -> "NA")
         const words = ownerName.trim().split(" ");
         const initials = words.length > 1 
             ? words[0][0] + words[words.length - 1][0] 
@@ -140,7 +163,6 @@ function setupGallery(images) {
     const prevBtn = document.querySelector('.gallery-prev');
     const nextBtn = document.querySelector('.gallery-next');
 
-    // Tạo danh sách nút ảnh nhỏ (thumbnails)
     thumbsContainer.innerHTML = images.map((imgSrc, index) => `
         <button class="thumbnail ${index === 0 ? 'active' : ''}" type="button" data-index="${index}">
             <img src="${imgSrc}" alt="Ảnh phòng trọ ${index + 1}">
@@ -149,7 +171,6 @@ function setupGallery(images) {
 
     const thumbButtons = thumbsContainer.querySelectorAll('.thumbnail');
 
-    // Hàm cập nhật ảnh đang hiển thị
     function updateGallery(index) {
         currentIndex = index;
         mainImg.src = images[currentIndex];
@@ -160,23 +181,46 @@ function setupGallery(images) {
         });
     }
 
-    // Khởi tạo ảnh đầu tiên
     updateGallery(0);
 
-    // Sự kiện click vào từng ảnh nhỏ
     thumbButtons.forEach((btn, index) => {
         btn.addEventListener('click', () => updateGallery(index));
     });
 
-    // Sự kiện nút Lùi (<)
     prevBtn.addEventListener('click', () => {
         const newIndex = (currentIndex - 1 + images.length) % images.length;
         updateGallery(newIndex);
     });
 
-    // Sự kiện nút Tiến (>)
     nextBtn.addEventListener('click', () => {
         const newIndex = (currentIndex + 1) % images.length;
         updateGallery(newIndex);
     });
+function setupSaveButton(roomId) {
+    const saveBtn = document.getElementById('savePostBtn');
+    if (!saveBtn) return;
+
+    let savedRooms = JSON.parse(localStorage.getItem('homestar_saved_rooms')) || [];
+
+    function updateButtonUI(isSaved) {
+        saveBtn.classList.toggle('saved', isSaved);
+        saveBtn.title = isSaved ? 'Bỏ lưu tin' : 'Lưu tin';
+    }
+
+    updateButtonUI(savedRooms.includes(roomId));
+
+    saveBtn.addEventListener('click', () => {
+        savedRooms = JSON.parse(localStorage.getItem('homestar_saved_rooms')) || [];
+        
+        if (savedRooms.includes(roomId)) {
+            savedRooms = savedRooms.filter(id => id !== roomId);
+            updateButtonUI(false);
+        } else {
+            savedRooms.push(roomId);
+            updateButtonUI(true);
+        }
+
+        localStorage.setItem('homestar_saved_rooms', JSON.stringify(savedRooms));
+    });
+}
 }

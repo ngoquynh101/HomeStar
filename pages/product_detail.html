@@ -64,13 +64,20 @@
 
                 <!-- THÔNG TIN CƠ BẢN -->
 <section class="room-card room-summary">
-    <!-- Thêm id="room-title" -->
-    <div class="room-name" id="room-title">
-        Cho thuê phòng ngõ 185 Phạm Văn Đồng (gần Xuân Đỉnh)
+    <div class="room-header-top">
+        <div class="room-name" id="room-title">
+            Đang tải tiêu đề phòng...
+        </div>
+
+        <button type="button" class="save-post-btn" id="savePostBtn" aria-label="Lưu tin" title="Lưu tin">
+            <svg class="heart-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        </button>
     </div>
-    <!-- Thêm id="room-price" -->
+
     <div class="room-price" id="room-price">
-        Giá: 4.000.000 đ/tháng
+        Giá: 0 đ/tháng
     </div>
 
     <div class="room-quick-info">
@@ -90,7 +97,7 @@
     <dl class="room-info">
          <dt>Xã/Phường:</dt>
          <!-- Thêm id="room-district" -->
-         <dd><a href="#" id="room-district">Nam Từ Liêm</a></dd>
+         <dd><a id="room-district">Nam Từ Liêm</a></dd>
          <dt>Địa chỉ:</dt>
          <!-- Thêm id="room-address" -->
          <dd id="room-address">185 Đường Phạm Văn Đồng, Phường Xuân Đỉnh, Hà Nội</dd>
@@ -162,47 +169,28 @@
             </div>
 
             <!-- SIDEBAR LIÊN HỆ -->
-            <aside class="room-sidebar">
-                <div class="owner-info">
-                  <div class="owner-avatar" id="owner-avatar">HS</div>
-                <div>
-                  <strong id="owner-name">Chủ phòng trọ</strong>
-                   <p>Người đăng tin</p>
-                </div>
-                </div>
+           <aside class="room-sidebar">
 
-               <p class="contact-note">
-                   Liên hệ để hỏi thêm thông tin và đặt lịch xem phòng.
-               </p>
-
-                <a class="contact-button" id="owner-phone-btn" href="tel:0000000000">
-                    Gọi điện
-                </a>
                 <section class="room-card contact-card">
                     <h2>Thông tin liên hệ</h2>
 
                     <div class="owner-info">
-                        <div class="owner-avatar">HS</div>
+                        <div class="owner-avatar" id="owner-avatar">HS</div>
 
                         <div>
-                            <strong>Chủ phòng trọ</strong>
+                            <strong id="owner-name">Chủ phòng trọ</strong>
                             <p>Người đăng tin</p>
                         </div>
                     </div>
-
-                    <p class="contact-note">
-                        Liên hệ để hỏi thêm thông tin
-                        và đặt lịch xem phòng.
-                    </p>
-
                     <a class="contact-button"
+                       id="owner-phone-btn"
                        href="tel:0000000000">
-                        Đặt lịch xem phòng
+                        Gọi điện
                     </a>
 
                     <a class="message-button"
                        href="account.html">
-                        Nhắn tin
+                        Đặt lịch xem phòng
                     </a>
 
                     <p class="safety-note">
