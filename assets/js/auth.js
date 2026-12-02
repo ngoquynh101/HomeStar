@@ -80,11 +80,7 @@ if (loginForm) {
             messageEl.style.color = "green";
 
             setTimeout(() => {
-                if (user.role === "landlord") {
-                    window.location.href = "account_landlord.html";
-                } else {
-                    window.location.href = "account_tenant.html";
-                }
+                window.location.href = "../index.html";
             }, 1000);
 
         } else {
@@ -158,37 +154,3 @@ if (registerForm) {
     });
 }
 
-// ĐĂNG NHẬP VÀO THÌ HIỂN THỊ TÊN TÀI KHOẢN TRÊN HEADER
-document.addEventListener("DOMContentLoaded", function () {
-    const currentUser = JSON.parse(
-        localStorage.getItem("homestar_current_user")
-    );
-
-    const guestItems = document.querySelectorAll(".guest");
-    const userItems = document.querySelectorAll(".user");
-    const accountName = document.getElementById("headerAccountName");
-
-    if (currentUser) {
-        // Đã đăng nhập
-        guestItems.forEach(item => {
-            item.style.display = "none";
-        });
-
-        userItems.forEach(item => {
-            item.style.display = "";
-        });
-
-        if (accountName) {
-            accountName.textContent = currentUser.name;
-        }
-    } else {
-        // Chưa đăng nhập
-        guestItems.forEach(item => {
-            item.style.display = "";
-        });
-
-        userItems.forEach(item => {
-            item.style.display = "none";
-        });
-    }
-});
