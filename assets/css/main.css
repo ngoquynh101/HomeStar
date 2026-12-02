@@ -203,6 +203,30 @@ h1,h2,h3,h4,h5,h6{
     color: var(--info);
     text-decoration: none;
 }
+
+/* PHAN TAI KHOAN */
+/* Mặc định ẩn mục tài khoản */
+.user {
+    display: none;
+}
+/* Đã đăng nhập: hiện tài khoản, ẩn Đăng nhập/Đăng ký */
+.logged-in .user {
+    display: block;
+}
+.logged-in .guest {
+    display: none;
+}
+
+/* Icon và chữ nằm ngang */
+.site-nav ul li a.account-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.account-link i {
+    font-size: 22px;
+    color: var(--btn);
+}
 /* FOOTER */
 .site-footer {
     display: flex;
@@ -505,3 +529,6 @@ body {
     white-space: nowrap;
 }
 }
+
+
+
