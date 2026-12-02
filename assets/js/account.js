@@ -332,7 +332,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // 3: XỬ LÝ ĐĂNG XUẤT (DÙNG CHUNG)
-    // Lấy cả 2 nút đăng xuất (nếu có)
     const logoutBtns = [
         document.getElementById('logoutBtn'),
         document.getElementById('logoutTenantBtn')
@@ -342,12 +341,42 @@ document.addEventListener("DOMContentLoaded", function () {
         if (btn) {
             btn.addEventListener('click', function (e) {
                 e.preventDefault();
+
                 if (confirm("Bạn có chắc chắn muốn đăng xuất không?")) {
-                    // Chuyển hướng về trang chủ
+                    localStorage.removeItem("homestar_current_user");
                     window.location.href = '../index.html';
                 }
             });
         }
     });
-
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+    const currentUser = JSON.parse(
+        localStorage.getItem("homestar_current_user")
+    );
+
+    if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const accountName = document.getElementById("accountName");
+    const accountRole = document.getElementById("accountRole");
+
+    if (accountName) {
+        accountName.textContent = currentUser.name;
+    }
+
+    if (accountRole) {
+        accountRole.textContent =
+            currentUser.role === "tenant"
+                ? "Người tìm phòng"
+                : "Chủ trọ";
+    }
+});
+
+function logout() {
+    localStorage.removeItem("homestar_current_user");
+    window.location.href = "login.html";
+}
