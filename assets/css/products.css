@@ -340,15 +340,18 @@
         margin-bottom: 0;
     }
 
-    /* Nút lọc */
+    /* Nút lọc và đặt lại */
     .bo-loc > .col-12 {
         grid-column: 1 / -1;
         display: flex;
         justify-content: center;
+        gap: 12px;
     }
 
-    .nut-loc {
-        width: 30%;
+    .nut-loc,
+    .nut-dat-lai {
+        width: 45%;
+        margin: 0;
     }
     /* Bộ lọc chia thành 2 cột, hạn chế khoảng trống */
 .bo-loc {
@@ -534,15 +537,18 @@
         padding: 7px 10px;
         font-size: 13px;
     }
-    /* Nút lọc */
+    /* Nút lọc và đặt lại */
     .bo-loc > .col-12 {
         grid-column: 1 / -1;
         display: flex;
         justify-content: center;
+        gap: 10px;
     }
 
-    .nut-loc {
-        width: 60%;
+    .nut-loc,
+    .nut-dat-lai {
+        width: 50%;
+        margin: 0;
     }
 #map {
     width: 100%;
