@@ -416,3 +416,15 @@
 #postStep3 .post-form-group {
     grid-column: 1 / -1;
 }
+
+/* Ép nút Tiếp tục luôn nằm trên cùng và có thể click */
+#nextStep1,
+#prevStep2,
+#nextStep2,
+#prevStep3,
+#submitPostRoom {
+    position: relative;
+    z-index: 9999;
+    pointer-events: auto !important;
+    cursor: pointer;
+}

@@ -37,6 +37,9 @@ body {
     line-height: 1.5;
     min-height: 100vh;
     background-color: var(--background);
+    padding-top: 70px;
+    /* Chừa khoảng trống cho header */
+
 }
 
 h1,
@@ -131,17 +134,27 @@ h6 {
 /* HEADER */
 
 
-/*Khung header*/
+/* KHUNG HEADER */
 .site-header {
     display: flex;
-    /*Đặt các phần tử con theo hàng ngang*/
     justify-content: space-between;
-    /*Căn đều các phần tử con theo chiều ngang, đẩy logo về bên trái, menu về bên phải*/
+    /* Đẩy logo sang trái, menu sang phải */
     align-items: center;
-    /*Căn giữa logo và menu theo chiều dọc*/
+    /* Căn giữa các phần tử con theo chiều dọc */
     gap: 30px;
     padding: 4px 16px;
     background-color: var(--surface);
+    position: fixed;
+    /* Cố định header trên màn hình khi cuộn trang */
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+    z-index: 1000;
+    /* Đưa header lên lớp trên để không bị nội dung khác che */
 }
 
 /*Khung logo */
@@ -236,76 +249,31 @@ h6 {
     text-decoration: none;
 }
 
-/* FOOTER */
-.site-footer {
-    display: flex;
-    flex-wrap: wrap;
-    /* cho phép phần tử xuống hàng khi cần */
-    justify-content: space-between;
-    /* căn đều thẻ khám phá và khách hàng theo chiều ngang */
-    align-items: flex-start;
-    /* căn phần đầu các cột thẳng hàng với nhau */
-    gap: 40px;
-    /* khoảng cách giữa 2 thẻ */
-    padding: 32px 40px;
-    background-color: var(--primary-dark);
-    color: var(--surface);
+/* PHAN TAI KHOAN */
+/* Mặc định ẩn mục tài khoản */
+.user {
+    display: none;
 }
 
-/* Thong tin cong ty */
-.footer-thong-tin {
-    flex: 1;
-    min-width: 250px;
+/* Đã đăng nhập: hiện tài khoản, ẩn Đăng nhập/Đăng ký */
+.logged-in .user {
+    display: block;
 }
 
-.footer-thong-tin h3,
-.footer-cot h3 {
-    margin-bottom: 16px;
-    font-size: 18px;
-    color: var(--surface);
+.logged-in .guest {
+    display: none;
 }
 
-.footer-cot {
-    flex: 1;
-    min-width: 180px;
-}
-
-.footer-cot ul {
-    list-style: none;
-    /* bỏ dấu chấm trước các mục danh sách */
-    margin: 0;
-    padding: 0;
-}
-
-.footer-cot li {
-    margin-bottom: 8px;
-}
-
-.footer-cot a {
-    color: var(--surface);
-    text-decoration: none;
-    /*bỏ gạch chân*/
-}
-
-.footer-cot a:hover {
-    color: var(--primary-color);
-}
-
-/* ĐƯỜNG DẪN */
-.breadcrumb {
+/* Icon và chữ nằm ngang */
+.site-nav ul li a.account-link {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 20px 0;
-    padding: 0 20px;
-    background: transparent;
-    border-radius: 0;
-    font-size: 14px;
 }
 
-.breadcrumb a {
-    color: var(--info);
-    text-decoration: none;
+.account-link i {
+    font-size: 22px;
+    color: var(--btn);
 }
 
 /* FOOTER */
@@ -468,8 +436,26 @@ h6 {
 /* RESPONSIVE */
 /* Tablet */
 @media (max-width: 1032px) {
-    /* PHẦN HEADER */
 
+    /* PHẦN HEADER */
+    .site-header {
+        gap: 16px;
+        padding: 4px 12px;
+    }
+
+    .site-header-logo img {
+        height: 44px;
+    }
+
+    .site-nav ul {
+        gap: 8px;
+    }
+
+    .site-nav ul li a {
+        padding: 8px 7px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
 
     /* PHẦN FOOTER */
     .site-footer {
@@ -492,10 +478,69 @@ h6 {
     .muc-noi-dung h2 {
         font-size: 22px;
     }
+
+    /* bảng thành viên */
+    .bang-thanh-vien th,
+    .bang-thanh-vien td {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}
+
+/* Nút icon menu: ẩn trên desktop */
+.nav-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 24px;
+    color: var(--primary-dark);
+    cursor: pointer;
 }
 
 /* Mobile */
 @media (max-width: 576px) {
+
+    /* PHAN HEADER */
+    /* an navbar tren mobile */
+    .site-header {
+        position: sticky;
+        flex-wrap: wrap;
+        /* cho menu xuống dòng riêng */
+    }
+
+    body {
+        padding-top: 0;
+    }
+
+    .nav-toggle {
+        display: block;
+        /* hiện icon */
+    }
+
+    .site-nav {
+        display: none;
+        /* ẩn menu */
+        width: 100%;
+    }
+
+    .site-nav.open {
+        display: block;
+        /* hiện menu khi bấm */
+    }
+
+    .site-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .site-nav ul li a {
+        padding: 12px 0;
+    }
+
+    .site-nav ul li a.btn {
+        margin-bottom: 8px;
+    }
 
     /* phần footer */
     .site-footer {
@@ -578,5 +623,17 @@ h6 {
 
     .muc-noi-dung ol li p {
         margin-bottom: 0;
+    }
+
+    /* Responsive bảng thành viên */
+    .bang-thanh-vien {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .bang-thanh-vien th,
+    .bang-thanh-vien td {
+        white-space: nowrap;
     }
 }

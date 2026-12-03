@@ -45,9 +45,9 @@
 
                 <!-- đã đăng nhập -->
                 <li class="user">
-                    <a href="account.html" class="account-link">
+                    <a href="account_landlord.html" class="account-link">
                         <i class="fa-regular fa-circle-user"></i>
-                        <span id="headerAccountName">Tài khoản</span>
+                        <span>Tài khoản</span>
                     </a>
                 </li>
             </ul>
@@ -184,46 +184,8 @@
                         </div>
 
 
-                        <div class="room-list">
-                            <article class="room-card">
-                                <div class="room-image">
-                                    <img src="../assets/images/rooms/room1/room1_1.jpg" alt="ảnh phòng">
-                                </div>
+                        <div class="room-list" id="overviewRoomList">
 
-
-                                <div class="room-info">
-                                    <h3>Phòng studio đầy đủ nội thất</h3>
-                                    <p>Địa chỉ: Số 10, ngõ 123, Đường Cầu Giấy, Hà Nội</p>
-                                    <p>Giá: <b>3 200 000đ/tháng</b> Diện tích: <b>30m²</b></p>
-                                </div>
-                            </article>
-
-
-                            <article class="room-card">
-                                <div class="room-image">
-                                    <img src="../assets/images/rooms/room2/room2_1.jpg" alt="ảnh phòng">
-                                </div>
-
-                                <div class="room-info">
-                                    <h3>Phòng trọ tiện nghi gần trung tâm</h3>
-                                    <p>Địa chỉ: Số 5, ngõ 456, Đường Láng, Hà Nội</p>
-                                    <p>Giá: <b>3 500 000đ/tháng</b> Diện tích: <b>25m²</b></p>
-                                </div>
-                            </article>
-
-
-                            <article class="room-card">
-                                <div class="room-image">
-                                    <img src="../assets/images/rooms/room3/room3_1.jpg" alt="ảnh phòng">
-                                </div>
-
-
-                                <div class="room-info">
-                                    <h3>Phòng trọ giá rẻ cho sinh viên</h3>
-                                    <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
-                                    <p>Giá: <b>1 800 000đ/tháng</b> Diện tích: <b>18m²</b></p>
-                                </div>
-                            </article>
                         </div>
                     </div>
 
@@ -297,140 +259,13 @@
 
 
                     <!-- Danh sách phòng -->
-                    <div class="management-list">
+                    <div class="management-list" id="managementRoomList">
                         <div class="management-room">
-                            <div class="management-room-image">
-                                <img src="../assets/images/rooms/room1/room1_1.jpg" alt="ảnh phòng 1_1">
-                            </div>
-
-
-                            <div class="management-room-info">
-                                <h3>Phòng studio đầy đủ nội thất</h3>
-                                <p>Địa chỉ: Số 10, ngõ 123, Đường Cầu Giấy, Hà Nội</p>
-                                <p>Giá: <b>3 200 000đ/tháng</b> Diện tích: <b>30m²</b></p>
-                                <span class="status available">
-                                    Đang trống
-                                </span>
-                            </div>
-
-
                             <div class="management-actions">
 
-                                <button onclick="openRoomDetail(1)">Xem</button>
+                                <button onclick="openEditRoom('${room.id}')">Sửa</button>
 
-                                <button onclick="openEditRoom(1)">Sửa</button>
-
-                                <button onclick="confirmDelete(1)">Xóa</button>
-                            </div>
-                        </div>
-
-
-                        <div class="management-room">
-                            <div class="management-room-image">
-                                <img src="../assets/images/rooms/room2/room2_3.jpg" alt="ảnh phòng 2_3">
-                            </div>
-
-
-                            <div class="management-room-info">
-                                <div class="room-info">
-                                    <h3>Phòng trọ tiện nghi gần trung tâm</h3>
-                                    <p>Địa chỉ: Số 5, ngõ 456, Đường Láng, Hà Nội</p>
-                                    <p>Giá: <b>3 500 000đ/tháng</b> Diện tích: <b>25m²</b></p>
-                                </div>
-                                <span class="status rented">
-                                    Đã cho thuê
-                                </span>
-                            </div>
-
-
-                            <div class="management-actions">
-
-                                <button onclick="openRoomDetail(2)">Xem</button>
-
-                                <button onclick="openEditRoom(2)">Sửa</button>
-
-                                <button onclick="confirmDelete(2)">Xóa</button>
-                            </div>
-                        </div>
-
-
-                        <div class="management-room">
-                            <div class="management-room-image">
-                                <img src="../assets/images/rooms/room3/room3_2.jpg" alt="ảnh phòng 3_2">
-                            </div>
-
-
-                            <div class="management-room-info">
-                                <h3>Phòng trọ giá rẻ cho sinh viên</h3>
-                                <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
-                                <p>Giá: <b>1 800 000đ/tháng</b> Diện tích: <b>18m²</b></p>
-                                <span class="status available">
-                                    Đang trống
-                                </span>
-                            </div>
-
-
-                            <div class="management-actions">
-
-                                <button onclick="openRoomDetail(3)">Xem</button>
-
-                                <button onclick="openEditRoom(3)">Sửa</button>
-
-                                <button onclick="confirmDelete(3)">Xóa</button>
-                            </div>
-                        </div>
-
-
-                        <div class="management-room">
-                            <div class="management-room-image">
-                                <img src="../assets/images/rooms/room4/room4_2.jpg" alt="ảnh phòng 4_2">
-                            </div>
-
-
-                            <div class="management-room-info">
-                                <h3>Phòng trọ mới khai trương</h3>
-                                <p>Địa chỉ: Đống Đa, Hà Nội</p>
-                                <p>Giá: <b>5 000 000đ/tháng</b> Diện tích: <b>30m²</b></p>
-                                <span class="status available">
-                                    Đang trống
-                                </span>
-                            </div>
-
-
-                            <div class="management-actions">
-
-                                <button onclick="openRoomDetail(4)">Xem</button>
-
-                                <button onclick="openEditRoom(4)">Sửa</button>
-
-                                <button onclick="confirmDelete(4)">Xóa</button>
-                            </div>
-                        </div>
-
-
-                        <div class="management-room">
-                            <div class="management-room-image">
-                                <img src="../assets/images/rooms/room5/room5_2.jpg" alt="ảnh phòng 5_2">
-                            </div>
-
-
-                            <div class="management-room-info">
-                                <h3>Phòng trọ gần trường HVNH</h3>
-                                <p>Địa chỉ: Đặng Văn Ngữ, Đống Đa, Hà Nội</p>
-                                <p>Giá: <b>2 300 000đ/tháng</b> Diện tích: <b>24m²</b></p>
-                                <span class="status available">
-                                    Đang trống
-                                </span>
-                            </div>
-
-
-                            <div class="management-actions">
-
-                                <button onclick="openRoomDetail(5)">Xem</button>
-
-                                <button onclick="openEditRoom(5)">Sửa</button>
-
-                                <button onclick="confirmDelete(5)">Xóa</button>
+                                <button onclick="confirmDelete('${room.id}')">Xóa</button>
                             </div>
                         </div>
                     </div>
@@ -855,10 +690,10 @@
                             <div class="image-preview-list" id="normalImagePreview"></div>
                         </div>
 
-                        <!-- Ảnh 360 -->
+                        <!-- Video -->
                         <div class="upload-group">
                             <label class="upload-title">
-                                Ảnh 360°
+                                Video
                             </label>
 
                             <div class="upload-box upload-360-box" id="image360UploadBox">
@@ -866,8 +701,8 @@
 
                                 <label for="room360Image" class="upload-label">
                                     <span class="upload-icon">＋</span>
-                                    <strong>Thêm ảnh 360°</strong>
-                                    <small>Chỉ chọn 1 ảnh</small>
+                                    <strong>Thêm video</strong>
+                                    <small>Chỉ chọn 1 video</small>
                                 </label>
                             </div>
 
@@ -912,6 +747,7 @@
                                 Đăng phòng
                             </button>
                         </div>
+                    </div>
                 </form>
             </div>
         </section>
@@ -953,11 +789,9 @@
         </div>
     </footer>
 
-
-
-    <script src="../assets/js/account.js"></script>
+    <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/main.js"></script>
-
+    <script src="../assets/js/account.js"></script>
 
 </body>
 

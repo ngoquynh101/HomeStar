@@ -80,7 +80,15 @@ if (loginForm) {
             messageEl.style.color = "green";
 
             setTimeout(() => {
-                window.location.href = "../index.html";
+                // Kiểm tra vai trò để chuyển hướng đúng trang
+                if (user.role === 'landlord') {
+                    window.location.href = "account_landlord.html";
+                } else if (user.role === 'tenant') {
+                    window.location.href = "account_tenant.html";
+                } else {
+                    // Trường hợp dự phòng nếu không xác định được role
+                    window.location.href = "../index.html";
+                }
             }, 1000);
 
         } else {
@@ -150,7 +158,7 @@ if (registerForm) {
 
         setTimeout(() => {
             window.location.href = "login.html";
-        }, 1500);
+        }, 1000);
     });
 }
 

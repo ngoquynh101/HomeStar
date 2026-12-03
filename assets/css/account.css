@@ -1,8 +1,10 @@
 .account-page {
     width: 100%;
-    max-width: 1400px;
+    max-width: 1500px;
+    margin: 0 auto;
     padding: 24px;
     background-color: var(--background);
+
 }
 
 /* TRANG DASHBOARD */
@@ -189,6 +191,47 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
+}
+
+.room-card-link,
+.management-room-link {
+    text-decoration: none;
+    /* Bỏ gạch chân */
+    color: inherit;
+    /* Giữ nguyên màu chữ */
+    display: flex;
+    /* Để căn chỉnh giống cũ */
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    /* Đẩy nút Sửa/Xóa sang phải */
+    cursor: pointer;
+}
+
+/* Hiệu ứng khi di chuột vào phòng */
+.room-card-link:hover .room-card,
+.management-room-link:hover {
+    background-color: #f8fafc;
+    transition: background-color 0.2s ease;
+}
+
+/* CSS cho thẻ a bao ngoài phòng yêu thích */
+.room-card-link {
+    text-decoration: none;
+    /* Bỏ gạch chân mặc định của link */
+    color: inherit;
+    /* Giữ nguyên màu chữ */
+    display: block;
+    /* Hiển thị dạng khối */
+    height: 100%;
+    /* Đảm bảo thẻ a cao bằng thẻ article */
+}
+
+/* Hiệu ứng khi di chuột vào thì đổi màu nền nhẹ */
+.room-card-link:hover .room-card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+    border-color: #cbd5e1;
 }
 
 .room-image {
