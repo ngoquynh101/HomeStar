@@ -178,19 +178,31 @@ if (prevStep3 && step3 && step2) {
 // 4. XỬ LÝ LƯU THÔNG TIN CÁ NHÂN & ĐĂNG XUẤT
 document.addEventListener("DOMContentLoaded", function () {
     // Lưu thông tin chủ trọ
+    const currentUser = JSON.parse(
+        localStorage.getItem("homestar_current_user") || "null"
+    );
+
+    if (!currentUser) return;
+
+    // Tạo khóa riêng theo ID tài khoản
+    const landlordKey = `landlordProfile_${currentUser.id}`;
+    const tenantKey = `tenantProfile_${currentUser.id}`;
+
+    // Lưu thông tin chủ trọ
     const saveLandlordBtn = document.getElementById('saveProfileBtn');
+
     if (saveLandlordBtn) {
-        const savedData = JSON.parse(localStorage.getItem('landlordProfile'));
-        if (savedData) {
-            document.getElementById('profName').value = savedData.name || '';
-            document.getElementById('profEmail').value = savedData.email || '';
-            document.getElementById('profPhone').value = savedData.phone || '';
-            document.getElementById('profAddress').value = savedData.address || '';
-            document.getElementById('profBio').value = savedData.bio || '';
-        }
+        const savedData = JSON.parse(localStorage.getItem(landlordKey) || "null");
+
+        document.getElementById('profName').value = savedData?.name || currentUser.name;
+        document.getElementById('profEmail').value = savedData?.email || currentUser.email;
+        document.getElementById('profPhone').value = savedData?.phone || '';
+        document.getElementById('profAddress').value = savedData?.address || '';
+        document.getElementById('profBio').value = savedData?.bio || '';
 
         saveLandlordBtn.addEventListener('click', function (e) {
             e.preventDefault();
+
             const newProfile = {
                 name: document.getElementById('profName').value,
                 email: document.getElementById('profEmail').value,
@@ -198,25 +210,46 @@ document.addEventListener("DOMContentLoaded", function () {
                 address: document.getElementById('profAddress').value,
                 bio: document.getElementById('profBio').value
             };
-            localStorage.setItem('landlordProfile', JSON.stringify(newProfile));
+
+            localStorage.setItem(landlordKey, JSON.stringify(newProfile));
             alert("Đã lưu thay đổi thông tin Chủ trọ!");
         });
     }
 
     // Lưu thông tin người thuê
     const saveTenantBtn = document.getElementById('saveTenantBtn');
+
     if (saveTenantBtn) {
-        const savedTenant = JSON.parse(localStorage.getItem('tenantProfile'));
-        if (savedTenant) {
-            document.getElementById('tenantName').value = savedTenant.name || '';
-            document.getElementById('tenantEmail').value = savedTenant.email || '';
-            document.getElementById('tenantPhone').value = savedTenant.phone || '';
-            document.getElementById('tenantAddress').value = savedTenant.address || '';
-            document.getElementById('tenantDob').value = savedTenant.dob || '';
-        }
+        const currentUser = JSON.parse(
+            localStorage.getItem("homestar_current_user") || "null"
+        );
+
+        if (!currentUser) return;
+
+        const tenantKey = `tenantProfile_${currentUser.id}`;
+
+        const savedTenant = JSON.parse(
+            localStorage.getItem(tenantKey) || "null"
+        );
+
+        document.getElementById('tenantName').value =
+            savedTenant?.name || currentUser.name;
+
+        document.getElementById('tenantEmail').value =
+            savedTenant?.email || currentUser.email;
+
+        document.getElementById('tenantPhone').value =
+            savedTenant?.phone || '';
+
+        document.getElementById('tenantAddress').value =
+            savedTenant?.address || '';
+
+        document.getElementById('tenantDob').value =
+            savedTenant?.dob || '';
 
         saveTenantBtn.addEventListener('click', function (e) {
             e.preventDefault();
+
             const newTenant = {
                 name: document.getElementById('tenantName').value,
                 email: document.getElementById('tenantEmail').value,
@@ -224,7 +257,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 address: document.getElementById('tenantAddress').value,
                 dob: document.getElementById('tenantDob').value
             };
-            localStorage.setItem('tenantProfile', JSON.stringify(newTenant));
+
+            localStorage.setItem(
+                tenantKey,
+                JSON.stringify(newTenant)
+            );
+
             alert("Đã lưu thay đổi thông tin Người thuê!");
         });
     }
@@ -246,19 +284,37 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // 5. HIỂN THỊ THÔNG TIN USER LÊN SIDEBAR
 document.addEventListener("DOMContentLoaded", function () {
-    const currentUser = JSON.parse(localStorage.getItem("homestar_current_user"));
+    const currentUser = JSON.parse(
+        localStorage.getItem("homestar_current_user") || "null"
+    );
 
     if (!currentUser) {
         window.location.href = "login.html";
         return;
     }
 
+    // Hiển thị tên tài khoản
     const accountName = document.getElementById("accountName");
     const accountRole = document.getElementById("accountRole");
+    const tenantGreeting = document.getElementById("tenantGreeting");
 
-    if (accountName) accountName.textContent = currentUser.name;
+    if (accountName) {
+        accountName.textContent = currentUser.name;
+    }
+
     if (accountRole) {
-        accountRole.textContent = currentUser.role === "tenant" ? "Người tìm phòng" : "Chủ trọ";
+        accountRole.textContent = "Người tìm phòng";
+    }
+
+    if (tenantGreeting) {
+        tenantGreeting.textContent = currentUser.name;
+    }
+
+    // Hiển thị ảnh đại diện
+    const avatar = document.getElementById("tenantSidebarAvatar");
+
+    if (avatar && currentUser.avatar) {
+        avatar.src = currentUser.avatar;
     }
 });
 
