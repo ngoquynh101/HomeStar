@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Tài khoản</title>
+
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/account.css">
+    <link rel="stylesheet" href="../assets/css/post_room.css">
+</head>
+
+
+<body>
+
+    <header class="site-header">
+        <!-- logo -->
+        <div class="site-header-logo">
+            <a href="index.html"><img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
+                    alt="Logo Homestar" />
+            </a>
+        </div>
+        <!-- Menu -->
+        <nav class="site-nav">
+            <ul>
+                <li><a href="../index.html">Trang chủ</a></li>
+                <li><a href="products.html">Tìm phòng</a></li>
+                <li><a href="blogs.html">Tin tức</a></li>
+                <li><a href="calculator.html">Tính chi phí</a></li>
+                <li><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
+                <li><a href="register.html" class="btn">Đăng ký</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="account-page">
+
+
+        <!-- CHỦ TRỌ -->
+
+
+        <section id="landlordDashboard" class="account-dashboard">
+
+
+            <!-- SIDEBAR -->
+
+
+            <aside class="account-sidebar">
+
+                <div class="sidebar-user">
+                    <div class="user-avatar">
+                        <img src="../assets/images/avatar/avatar-chutro.webp" alt="Ảnh đại diện Nguyễn Văn A">
+                    </div>
+                    <div>
+                        <strong>
+                            Nguyễn Văn A
+                        </strong>
+                        <span>
+                            Chủ trọ
+                        </span>
+                    </div>
+                </div>
+
+
+                <nav class="account-menu">
+                    <a href="#landlord-overview" class="active">
+                        Tổng quan
+                    </a>
+                    <a href="#landlord-rooms">
+                        Quản lý phòng
+                    </a>
+                    <a href="#landlord-appointments">
+                        Lịch hẹn
+                    </a>
+                    <a href="#landlord-contacts">
+                        Liên hệ
+                    </a>
+                    <a href="#landlord-profile">
+                        Thông tin cá nhân
+                    </a>
+                </nav>
+
+            </aside>
+
+            <!-- CONTENT -->
+
+            <section class="account-content">
+
+                <!-- 1.Tổng quan -->
+
+                <section id="landlord-overview" class="account-section">
+                    <div class="dashboard-header">
+                        <div>
+                            <h1>
+                                Xin chào, Nguyễn Văn A
+                            </h1>
+                            <p>
+                                Quản lý các phòng trọ của bạn trên HomeStar.
+                            </p>
+                        </div>
+
+                        <!-- Nút đăng phòng -->
+
+                        <button type="button" class="primary-button" id="openPostRoomBtn">
+                            + Đăng phòng
+                        </button>
+                    </div>
+
+                    <!-- Thống kê -->
+
+                    <div class="dashboard-statistics">
+                        <div class="stat-card">
+                            <span class="stat-icon">
+                                🏠
+                            </span>
+                            <p>
+                                Tổng phòng
+                            </p>
+                            <strong>
+                                5
+                            </strong>
+                        </div>
+
+                        <div class="stat-card">
+                            <span class="stat-icon">
+                                🔑
+                            </span>
+                            <p>
+                                Đang trống
+                            </p>
+                            <strong>
+                                4
+                            </strong>
+                        </div>
+
+
+                        <div class="stat-card">
+                            <span class="stat-icon">
+                                📅
+                            </span>
+                            <p>
+                                Lịch hẹn
+                            </p>
+                            <strong>
+                                2
+                            </strong>
+                        </div>
+                    </div>
+
+
+                    <!-- Phòng đang trống -->
+
+                    <div class="dashboard-block">
+                        <div class="section-header">
+                            <div>
+                                <h2>
+                                    Phòng đang trống
+                                </h2>
+                            </div>
+                            <a href="#landlord-rooms">
+                                Xem tất cả >>
+                            </a>
+                        </div>
+
+
+                        <div class="room-list">
+                            <article class="room-card">
+                                <div class="room-image">
+                                    <img src="../assets/images/rooms/room1/room1_1.jpg" alt="ảnh phòng">
+                                </div>
+
+
+                                <div class="room-info">
+                                    <h3>Phòng studio đầy đủ nội thất</h3>
+                                    <p>Địa chỉ: Số 10, ngõ 123, Đường Cầu Giấy, Hà Nội</p>
+                                    <p>Giá: <b>3.200.000đ/tháng</b> Diện tích: <b>30m²</b></p>
+                                </div>
+                            </article>
+
+
+                            <article class="room-card">
+                                <div class="room-image">
+                                    <img src="../assets/images/rooms/room2/room2_1.jpg" alt="ảnh phòng">
+                                </div>
+
+                                <div class="room-info">
+                                    <h3>Phòng trọ tiện nghi gần trung tâm</h3>
+                                    <p>Địa chỉ: Số 5, ngõ 456, Đường Láng, Hà Nội</p>
+                                    <p>Giá: <b>3.500.000đ/tháng</b> Diện tích: <b>25m²</b></p>
+                                </div>
+                            </article>
+
+
+                            <article class="room-card">
+                                <div class="room-image">
+                                    <img src="../assets/images/rooms/room3/room3_1.jpg" alt="ảnh phòng">
+                                </div>
+
+
+                                <div class="room-info">
+                                    <h3>Phòng trọ giá rẻ cho sinh viên</h3>
+                                    <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
+                                    <p>Giá: <b>1.800.000đ/tháng</b> Diện tích: <b>18m²</b></p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+
+                    <!-- Lịch hẹn -->
+
+
+                    <div class="dashboard-block">
+                        <div class="section-header">
+                            <div>
+                                <h2>
+                                    Lịch hẹn sắp tới
+                                </h2>
+                            </div>
+                            <a href="#landlord-appointments">
+                                Xem tất cả >>
+                            </a>
+                        </div>
+
+
+                        <div class="appointment-list">
+                            <div class="appointment-card">
+                                <div>
+                                    <strong>
+                                        Thứ 6, 12/09/2026 - 09:00
+                                    </strong>
+                                    <p>
+                                        Nguyễn Văn D - Xem phòng 301
+                                    </p>
+                                </div>
+
+
+                                <button>
+                                    Chi tiết
+                                </button>
+                            </div>
+
+
+                            <div class="appointment-card">
+                                <div>
+                                    <strong>
+                                        Thứ 3, 15/09/2026 - 14:00
+                                    </strong>
+                                    <p>
+                                        Trần Thị E - Xem phòng 202
+                                    </p>
+                                </div>
+
+
+                                <button>
+                                    Chi tiết
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 2.Quản lý phòng -->
+
+
+                <section id="landlord-rooms" class="account-section">
+                    <div class="page-title">
+                        <div>
+                            <h1>
+                                Quản lý phòng
+                            </h1>
+                        </div>
+                    </div>
+
+
+                    <!-- Bộ lọc -->
+
+
+                    <div class="room-filter">
+                        <button class="active">
+                            Tất cả
+                        </button>
+
+
+                        <button>
+                            Đang trống
+                        </button>
+
+
+                        <button>
+                            Đã cho thuê
+                        </button>
+                    </div>
+
+
+                    <!-- Danh sách phòng -->
+
+
+                    <div class="management-list">
+                        <div class="management-room">
+                            <div class="management-room-image">
+                                <img src="../assets/images/rooms/room1/room1_1.jpg" alt="ảnh phòng 1_1">
+                            </div>
+
+
+                            <div class="management-room-info">
+                                <h3>Phòng studio đầy đủ nội thất</h3>
+                                <p>Địa chỉ: Số 10, ngõ 123, Đường Cầu Giấy, Hà Nội</p>
+                                <p>Giá: <b>3.200.000đ/tháng</b> Diện tích: <b>30m²</b></p>
+                                <span class="status available">
+                                    Đang trống
+                                </span>
+                            </div>
+
+
+                            <div class="management-actions">
+                                <button>
+                                    Xem
+                                </button>
+
+
+                                <button>
+                                    Sửa
+                                </button>
+
+
+                                <button>
+                                    Xóa
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <div class="management-room">
+                            <div class="management-room-image">
+                                <img src="../assets/images/rooms/room2/room2_3.jpg" alt="ảnh phòng 2_3">
+                            </div>
+
+
+                            <div class="management-room-info">
+                                <div class="room-info">
+                                    <h3>Phòng trọ tiện nghi gần trung tâm</h3>
+                                    <p>Địa chỉ: Số 5, ngõ 456, Đường Láng, Hà Nội</p>
+                                    <p>Giá: <b>3.500.000đ/tháng</b> Diện tích: <b>25m²</b></p>
+                                </div>
+                                <span class="status rented">
+                                    Đã cho thuê
+                                </span>
+                            </div>
+
+
+                            <div class="management-actions">
+                                <button>
+                                    Xem
+                                </button>
+
+
+                                <button>
+                                    Sửa
+                                </button>
+
+
+                                <button>
+                                    Xóa
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <div class="management-room">
+                            <div class="management-room-image">
+                                <img src="../assets/images/rooms/room3/room3_2.jpg" alt="ảnh phòng 3_2">
+                            </div>
+
+
+                            <div class="management-room-info">
+                                <h3>Phòng trọ giá rẻ cho sinh viên</h3>
+                                <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
+                                <p>Giá: <b>1.800.000đ/tháng</b> Diện tích: <b>18m²</b></p>
+                                <span class="status available">
+                                    Đang trống
+                                </span>
+                            </div>
+
+
+                            <div class="management-actions">
+                                <button>
+                                    Xem
+                                </button>
+
+
+                                <button>
+                                    Sửa
+                                </button>
+
+
+                                <button>
+                                    Xóa
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <div class="management-room">
+                            <div class="management-room-image">
+                                <img src="../assets/images/rooms/room4/room4_2.jpg" alt="ảnh phòng 4_2">
+                            </div>
+
+
+                            <div class="management-room-info">
+                                <h3>Phòng trọ mới khai trương</h3>
+                                <p>Địa chỉ: Đống Đa, Hà Nội</p>
+                                <p>Giá: <b>5 000 000đ/tháng</b> Diện tích: <b>30m²</b></p>
+                                <span class="status available">
+                                    Đang trống
+                                </span>
+                            </div>
+
+
+                            <div class="management-actions">
+                                <button>
+                                    Xem
+                                </button>
+
+
+                                <button>
+                                    Sửa
+                                </button>
+
+
+                                <button>
+                                    Xóa
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <div class="management-room">
+                            <div class="management-room-image">
+                                <img src="../assets/images/rooms/room5/room5_2.jpg" alt="ảnh phòng 5_2">
+                            </div>
+
+
+                            <div class="management-room-info">
+                                <h3>Phòng trọ gần trường HVNH</h3>
+                                <p>Địa chỉ: Đặng Văn Ngữ, Đống Đa, Hà Nội</p>
+                                <p>Giá: <b>2 300 000đ/tháng</b> Diện tích: <b>24m²</b></p>
+                                <span class="status available">
+                                    Đang trống
+                                </span>
+                            </div>
+
+
+                            <div class="management-actions">
+                                <button>
+                                    Xem
+                                </button>
+
+
+                                <button>
+                                    Sửa
+                                </button>
+
+
+                                <button>
+                                    Xóa
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 3.Lịch hẹn -->
+
+
+                <section id="landlord-appointments" class="account-section">
+                    <div class="page-title">
+                        <h1>
+                            Lịch hẹn
+                        </h1>
+                    </div>
+
+
+                    <div class="appointment-list">
+                        <div class="appointment-card">
+                            <div>
+                                <strong>
+                                    Thứ 6, 12/09/2026 - 09:00
+                                </strong>
+                                <p>
+                                    Nguyễn Văn D
+                                </p>
+                                <span>
+                                    Xem phòng 301 - Cầu Giấy
+                                </span>
+                            </div>
+
+
+                            <div class="appointment-actions">
+                                <span class="status upcoming">
+                                    Sắp diễn ra
+                                </span>
+
+
+                                <button>
+                                    Chi tiết
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <div class="appointment-card">
+                            <div>
+                                <strong>
+                                    Thứ 3, 15/09/2026 - 14:00
+                                </strong>
+                                <p>
+                                    Trần Thị E
+                                </p>
+                                <span>
+                                    Xem phòng 202 - Đống Đa
+                                </span>
+                            </div>
+
+
+                            <div class="appointment-actions">
+                                <span class="status upcoming">
+                                    Sắp diễn ra
+                                </span>
+
+
+                                <button>
+                                    Chi tiết
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 4.Liên hệ -->
+
+
+                <section id="landlord-contacts" class="account-section">
+                    <div class="page-title">
+                        <h1>
+                            Liên hệ
+                        </h1>
+                    </div>
+
+
+                    <div class="contact-list">
+                        <div class="contact-card">
+                            <div class="contact-avatar">
+                                <img src="../assets/images/avatar/avatar-D.webp" alt="Ảnh đại diện Nguyễn Văn D">
+                            </div>
+                            <div class="contact-info">
+                                <h3>
+                                    Nguyễn Văn D
+                                </h3>
+                                <p>
+                                    Quan tâm phòng 301 - Cầu Giấy
+                                </p>
+                                <span>
+                                    09xx xxx xxx
+                                </span>
+                            </div>
+
+
+                            <button>
+                                Xem liên hệ
+                            </button>
+
+
+                        </div>
+
+
+                        <div class="contact-card">
+                            <div class="contact-avatar">
+                                <img src="../assets/images/avatar/avatar-E.webp" alt="Ảnh đại diện Trần Thị E">
+                            </div>
+
+
+                            <div class="contact-info">
+                                <h3>
+                                    Trần Thị E
+                                </h3>
+                                <p>
+                                    Quan tâm phòng 202 - Đống Đa
+                                </p>
+                                <span>
+                                    08xx xxx xxx
+                                </span>
+                            </div>
+
+
+                            <button>
+                                Xem liên hệ
+                            </button>
+                        </div>
+
+
+                        <div class="contact-card">
+                            <div class="contact-avatar">
+                                <img src="../assets/images/avatar/avatar-F.webp" alt="Ảnh đại diện Lê Văn F">
+                            </div>
+
+
+                            <div class="contact-info">
+                                <h3>
+                                    Lê Văn F
+                                </h3>
+                                <p>
+                                    Quan tâm phòng 105 - Thanh Xuân
+                                </p>
+                                <span>
+                                    07xx xxx xxx
+                                </span>
+                            </div>
+
+
+                            <button>
+                                Xem liên hệ
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 5.Thông tin cá nhân -->
+
+
+                <section id="landlord-profile" class="account-section">
+                    <div class="page-title">
+                        <h1>
+                            Thông tin cá nhân
+                        </h1>
+                    </div>
+
+
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <img src="../assets/images/avatar/avatar-chutro.webp" alt="Ảnh đại diện Nguyễn Văn A">
+                        </div>
+
+
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label>
+                                    Họ và tên:
+                                </label>
+                                <input type="text" value="Nguyễn Văn A">
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>
+                                    Email:
+                                </label>
+                                <input type="email" value="nguyenvana@gmail.com">
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>
+                                    Số điện thoại:
+                                </label>
+                                <input type="tel" value="09xx xxx xxx">
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>
+                                    Địa chỉ:
+                                </label>
+                                <input type="text" value="Hà Nội">
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>
+                                    Giới thiệu:
+                                </label>
+                                <textarea rows="4">Tôi đang cho thuê các phòng trọ tại Hà Nội.</textarea>
+                            </div>
+
+
+                            <button class="primary-button">
+                                Lưu thay đổi
+                            </button>
+
+
+                            <button type="button" class="logout-button" id="logoutBtn">
+                                Đăng xuất
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </section>
+
+
+        <!-- FORM ĐĂNG PHÒNG -->
+        <section id="post-room-section" class="post-room-section">
+            <div class="post-room-modal-content">
+                <div class="post-room-header">
+                    <div>
+                        <h1>Đăng phòng cho thuê</h1>
+                    </div>
+
+
+                    <button type="button" class="close-post-room" id="closePostRoomBtn">
+                        &times;
+                    </button>
+                </div>
+
+
+                <!-- Thanh tiến trình -->
+
+
+                <div class="post-room-steps">
+                    <div class="post-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span>Thông tin phòng</span>
+                    </div>
+
+
+                    <div class="step-line"></div>
+
+
+                    <div class="post-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span>Hình ảnh</span>
+                    </div>
+
+
+                    <div class="step-line"></div>
+
+
+                    <div class="post-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span>Tiện ích</span>
+                    </div>
+
+
+                </div>
+
+
+                <!-- Nội dung các bước -->
+
+
+                <form id="postRoomForm">
+                    <!-- Bước 1 -->
+                    <div class="post-room-step-content active" id="poststep1">
+                        <div class="post-room-section-title">
+                            <h2>Thông tin phòng</h2>
+                        </div>
+
+
+                        <div class="post-form-group">
+                            <label for="roomTitle">Tiêu đề:</label>
+
+
+                            <input type="text" id="roomTitle" name="roomTitle"
+                                placholder="Ví dụ: Phòng studio đầy đủ nội thất" required>
+                        </div>
+
+
+                        <div class="post-form-group">
+                            <label for="roomDescription">Mô tả:</label>
+
+
+                            <textarea type="text" id="roomDescription" name="roomDescription" rows="5"
+                                required></textarea>
+                        </div>
+
+
+                        <div class="post-room-group">
+                            <label for="roomAddress">Địa chỉ:</label>
+
+
+                            <input type="text" id="roomAddress" name="roomAddress" required>
+                        </div>
+
+
+                        <div class="post-room-group">
+                            <label for="roomArea">Diện tích:</label>
+
+
+                            <div class="input-with-unit">
+                                <input type="number" id="roomArea" name="roomArea" min="0" step="0.1" required>
+
+
+                                <span>m2</span>
+                            </div>
+                        </div>
+
+
+                        <div class="post-form-group">
+                            <label for="roomPrice">
+                                Giá thuê:
+                            </label>
+
+
+                            <div class="input-with-unit">
+                                <input type="number" id="roomPrice" name="roomPrice" min="0" required>
+
+
+                                <span>VNĐ/tháng</span>
+                            </div>
+
+
+                            <div class="post-form-group">
+                                <label for="electricityPrice">Giá điện</label>
+
+
+                                <div class="input-with-unit">
+                                    <input type="number" id="electricityPrice" min="0" placeholder="Ví dụ: 3500">
+                                    <span>VNĐ/kWh</span>
+                                </div>
+                            </div>
+
+
+                            <!-- Giá nước -->
+                            <div class="post-form-group">
+                                <label>Cách tính tiền nước</label>
+
+
+                                <div class="water-type-options">
+                                    <label class="water-type-option">
+                                        <input type="radio" name="waterType" value="per_unit" checked>
+                                        <span>Theo số</span>
+                                    </label>
+
+
+                                    <label class="water-type-option">
+                                        <input type="radio" name="waterType" value="fixed">
+                                        <span>Cố định</span>
+                                    </label>
+                                </div>
+
+
+                                <div class="water-price-group" id="waterPerUnitGroup">
+                                    <label for="waterPrice">Giá nước</label>
+
+
+                                    <div class="input-with-unit">
+                                        <input type="number" id="waterPrice" min="0" placeholder="Ví dụ: 30000">
+                                        <span>VNĐ/m³</span>
+                                    </div>
+                                </div>
+
+
+                                <div class="water-price-group" id="waterFixedGroup" style="display: none;">
+                                    <label for="waterFixedPrice">Tiền nước</label>
+
+
+                                    <div class="input-with-unit">
+                                        <input type="number" id="waterFixedPrice" min="0" placeholder="Ví dụ: 100000">
+                                        <span>VNĐ/tháng</span>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="post-form-group">
+                                <label for="internetFee">Phí Internet</label>
+
+
+                                <div class="input-with-unit">
+                                    <input type="number" id="internetFee" min="0" value="0" placeholder="Ví dụ: 100000">
+                                    <span>VNĐ/tháng</span>
+                                </div>
+                            </div>
+
+
+                            <div class="post-form-group">
+                                <label for="serviceFee">Phí dịch vụ</label>
+
+
+                                <div class="input-with-unit">
+                                    <input type="number" id="serviceFee" min="0" value="0" placeholder="Ví dụ: 150000">
+                                    <span>VNĐ/tháng</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Thông tin liên hệ -->
+                        <div class="contact-info-box">
+                            <div class="contact-info-header">
+                                <h3>
+                                    Thông tin liên hệ
+                                </h3>
+                            </div>
+
+
+                            <div class="contact-info-item">
+                                <span>
+                                    Người cho thuê:
+                                </span>
+
+
+                                <strong id="postRoomLandlordName">
+                                    Nguyễn Văn A
+                                </strong>
+                            </div>
+
+
+                            <div class="contact-info-item">
+                                <span>
+                                    Số điện thoại:
+                                </span>
+
+
+                                <strong id="postRoomLandlordPhone">
+                                    09xx xxx xxx
+                                </strong>
+                            </div>
+
+
+                            <div class="contact-info-item">
+                                <span>
+                                    Email:
+                                </span>
+
+
+                                <strong id="postRoomLandlordEmail">
+                                    nguyenvana@gmail.com
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="post-room-actions">
+                            <button type="button" class="primary-button" id="nextStep1">Tiếp tục</button>
+                        </div>
+                    </div>
+
+
+                    <!-- Bước 2 -->
+                    <div class="post-room-step-content" id="postStep2">
+
+
+                        <div class="post-room-section-title">
+                            <h2>Hình ảnh</h2>
+                        </div>
+
+
+                        <!-- Ảnh thường -->
+                        <div class="upload-group">
+
+
+                            <label class="upload-title">
+                                Hình ảnh phòng
+                            </label>
+
+
+                            <div class="upload-box" id="normalImageUploadBox">
+
+
+                                <input type="file" id="roomImages" name="roomImages" accept="image/*" multiple hidden>
+
+
+                                <label for="roomImages" class="upload-label">
+                                    <span class="upload-icon">＋</span>
+
+
+                                    <strong>
+                                        Thêm hình ảnh
+                                    </strong>
+
+
+                                    <small>
+                                        Có thể chọn nhiều ảnh
+                                    </small>
+                                </label>
+
+
+                            </div>
+
+
+                            <div class="image-preview-list" id="normalImagePreview"></div>
+                        </div>
+
+
+
+
+                        <!-- Ảnh 360 -->
+                        <div class="upload-group">
+
+
+                            <label class="upload-title">
+                                Ảnh 360°
+                            </label>
+
+
+                            <div class="upload-box upload-360-box" id="image360UploadBox">
+
+
+                                <input type="file" id="room360Image" name="room360Image" accept="image/*" hidden>
+
+
+                                <label for="room360Image" class="upload-label">
+                                    <span class="upload-icon">＋</span>
+
+
+                                    <strong>
+                                        Thêm ảnh 360°
+                                    </strong>
+
+
+                                    <small>
+                                        Chỉ chọn 1 ảnh
+                                    </small>
+                                </label>
+                            </div>
+
+
+                            <div class="image-preview-list" id="image360Preview"></div>
+                        </div>
+
+
+                        <div class="post-room-actions">
+
+
+                            <button type="button" class="secondary-button" id="prevStep2">
+                                ← Quay lại
+                            </button>
+
+
+                            <button type="button" class="primary-button" id="nextStep2">
+                                Tiếp tục →
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <!-- Bước 3 -->
+                    <div class="post-room-step-content" id="postStep3">
+
+
+                        <div class="post-room-section-title">
+                            <h2>Tiện ích</h2>
+                        </div>
+
+
+                        <!-- Tiện ích -->
+                        <div class="post-form-group">
+                            <label for="roomAmenities">
+                                Tiện ích phòng
+                            </label>
+
+
+                            <textarea id="roomAmenities" name="roomAmenities" rows="5"
+                                placeholder="Ví dụ: Wifi, điều hòa, máy nóng lạnh, máy giặt, chỗ để xe..."
+                                required></textarea>
+                        </div>
+
+
+                        <div class="post-room-actions">
+                            <button type="button" class="secondary-button" id="prevStep3">
+                                ← Quay lại
+                            </button>
+
+
+                            <button type="submit" class="primary-button" id="submitPostRoom">
+                                Đăng phòng
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+        <!-- footer -->
+        <footer class="site-footer">
+            <div class="footer-thong-tin">
+                <a href="index.html" class="site-footer-logo">
+                    <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo HomeStar">
+                </a>
+                <h3>CÔNG TY TNHH HOMESTAR</h3>
+                <p>
+                    Địa chỉ: 123 Đường ABC, Quận XYZ, Hà Nội
+                </p>
+                <p>
+                    Điện thoại: 0123 456 789
+                </p>
+                <p>
+                    Nhóm: Coconut
+                </p>
+            </div>
+            <div class="footer-cot">
+                <h3>Khám phá</h3>
+                <ul>
+                    <li><a href="../pages/about.html">Giới thiệu</a></li>
+                    <li><a href="../pages/rules.html">Quy chế hoạt động</a></li>
+                    <li><a href="../pages/terms.html">Quy định sử dụng</a></li>
+                    <li><a href="../pages/privacy.html">Chính sách bảo mật</a></li>
+                </ul>
+            </div>
+            <div class="footer-cot">
+                <h3>Dành cho khách hàng</h3>
+                <ul>
+                    <li><a href="../pages/questions.html">Câu hỏi thường gặp</a></li>
+                    <li><a href="../pages/posting.html">Quy định đăng tin</a></li>
+                    <li><a href="../pages/complaints.html">Giải quyết khiếu nại</a></li>
+                    <li><a href="../pages/contact.html">Liên hệ</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
+            </div>
+        </footer>
+    </main>
+    <!-- footer -->
+    <footer class="site-footer">
+        <div class="footer-thong-tin">
+            <a href="../index.html" class="site-footer-logo">
+                <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo HomeStar" />
+            </a>
+            <h3>CÔNG TY TNHH HOMESTAR</h3>
+            <p>Địa chỉ: 123 Đường ABC, Quận XYZ, Hà Nội</p>
+            <p>Điện thoại: 0123 456 789</p>
+            <p>Nhóm: Coconut</p>
+        </div>
+        <div class="footer-cot">
+            <h3>Khám phá</h3>
+            <ul>
+                <li><a href="./about.html">Giới thiệu</a></li>
+                <li><a href="./rules.html">Quy chế hoạt động</a></li>
+                <li><a href="./terms.html">Quy định sử dụng</a></li>
+                <li><a href="./privacy.html">Chính sách bảo mật</a></li>
+            </ul>
+        </div>
+        <div class="footer-cot">
+            <h3>Dành cho khách hàng</h3>
+            <ul>
+                <li><a href="./questions.html">Câu hỏi thường gặp</a></li>
+                <li><a href="./posting.html">Quy định đăng tin</a></li>
+                <li>
+                    <a href="./complaints.html">Giải quyết khiếu nại</a>
+                </li>
+                <li><a href="./contact.html">Liên hệ</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
+        </div>
+    </footer>
+
+
+
+    <script src="../assets/js/account.js"></script>
+
+
+</body>
+
+
+</html>
