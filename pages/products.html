@@ -32,9 +32,9 @@
     <main class="trang-tim-phong"> 
         <h1>Tìm phòng</h1>
         <section class="khu-vuc-tim-kiem">
-            <input type="text" class="o-tim-kiem"
+            <input type="text" class="o-tim-kiem" id="o-tim-kiem"
             placeholder="Nhập địa điểm, phòng trọ,... mà bạn muốn tìm kiếm">
-            <button type="submit" class="btn">
+            <button type="submit" class="btn" id="btn-tim-kiem">
                 Tìm kiếm
             </button>
         </section>
@@ -87,6 +87,7 @@
                     </div>
                     <div class="col-12">
                     <button type="button" class="btn nut-loc">Lọc</button>
+                    <button type="button" class="btn nut-dat-lai">Đặt lại</button>
                     </div>
                 </div>
             </div>
@@ -97,15 +98,15 @@
                     <!-- Cột sắp xếp theo giá -->
                     <div class="col-md-6">
                         <h3>Theo giá</h3>
-                        <label><input type="radio" name="sap-xep-gia" value="tang-dan"> Tăng dần</label>
-                        <label><input type="radio" name="sap-xep-gia" value="giam-dan"> Giảm dần</label>
+                        <label><input type="radio" name="sap-xep" value="gia-tang-dan"> Tăng dần</label>
+                        <label><input type="radio" name="sap-xep" value="gia-giam-dan"> Giảm dần</label>
                     </div>
 
                     <!-- Cột sắp xếp theo diện tích -->
                     <div class="col-md-6">
                         <h3>Theo diện tích</h3>
-                        <label><input type="radio" name="sap-xep-dien-tich" value="tang-dan"> Tăng dần</label>
-                        <label><input type="radio" name="sap-xep-dien-tich" value="giam-dan"> Giảm dần</label>
+                        <label><input type="radio" name="sap-xep" value="dien-tich-tang-dan"> Tăng dần</label>
+                        <label><input type="radio" name="sap-xep" value="dien-tich-giam-dan"> Giảm dần</label>
                     </div>
                 </div>
                 <!-- TÌM PHÒNG THEO VỊ TRÍ HIỆN TẠI -->
@@ -113,13 +114,7 @@
                     <div class="tim-phong-vi-tri-header">
                         <div>
                             <h3>Tìm phòng quanh bạn</h3>
-                            <label for="ban-kinh">Bán kính tìm kiếm:</label>
-                            <select id="ban-kinh" class="form-control">
-                                <option value="1">1 km</option>
-                                <option value="3">3 km</option>
-                                <option value="5" selected>5 km</option>
-                                <option value="10">10 km</option>
-                            </select>
+                            <p>Kéo hoặc phóng to bản đồ để tìm phòng trong khu vực đang xem.</p>
                         </div>
 
                         <button type="button" id="btn-vi-tri" class="btn">
@@ -128,19 +123,14 @@
                     </div>
 
                     <div id="map">
-                        <!-- Vị trí hiển thị map -->
+                        <!-- Vị trí hiển thị bản đồ -->
                     </div>
                 </div>
                 <h2>Danh sách phòng</h2>
                 <div class="row danh-sach-phong" id="danh-sach-phong">
                         <!-- Vị trí các thẻ phòng  -->
                 </div>
-                    <div class="phan-trang">
-                        <button type ="button" class="nut-phan-trang">&laquo; Trước</button>
-                        <button type ="button" class="nut-phan-trang active">1</button>
-                        <button type ="button" class="nut-phan-trang">2</button>
-                        <button type ="button" class="nut-phan-trang">3</button>
-                        <button type ="button" class="nut-phan-trang">Sau &raquo;</button>
+                    <div class="phan-trang" id="phan-trang">
                     </div>
                 </div>
             </div>
