@@ -439,33 +439,3 @@
 
 
 
-/* .card-wrap {
-  position: relative;
-}
-
-.fav-btn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--text-primary);
-  font-size: 17px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s;
-}
-
-.fav-btn:hover {
-  transform: scale(1.12);
-}
-
-.fav-btn.active {
-  color: var(--error);
-} */
