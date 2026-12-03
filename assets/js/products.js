@@ -149,7 +149,7 @@ function hienThiDanhSachPhong(danhSach) {
 
         // Tạo nội dung HTML cho thẻ phòng
         theChuaPhong.innerHTML = `
-            <a href="product_detail.html" class="card-link">
+            <a href="product_detail.html?id=${phong.id}" class="card-link">
                 <article class="card the-phong"
                     data-room-card
                     data-lat="${phong.location.latitude}"

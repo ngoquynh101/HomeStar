@@ -27,7 +27,6 @@
         </ul>
       </nav>
     </header>
-   </body>
     <!-- NỘI DUNG -->
     <main class="room-page">
 
@@ -37,76 +36,24 @@
             <span>/</span>
             <a href="products.html">Tìm phòng</a>
             <span>/</span>
-            <span>Chi tiết phòng</span>
+            <span id="breadcrumb-title">Chi tiết phòng</span>
         </nav>
-
         <!-- KHU VỰC ẢNH -->
 <!-- THƯ VIỆN ẢNH PHÒNG TRỌ -->
 <section class="room-gallery" aria-label="Thư viện ảnh phòng trọ">
 
     <!-- Ảnh lớn và nút chuyển ảnh -->
     <div class="gallery-view">
-        <img
-            id="mainRoomImage"
-            src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1400&q=85"
-            alt="Ảnh phòng trọ 1"
-        >
-
-        <span class="gallery-counter" id="galleryCounter">1 / 6</span>
-
-        <button class="gallery-arrow gallery-prev"
-                type="button"
-                aria-label="Ảnh trước">
-            &#10094;
-        </button>
-
-        <button class="gallery-arrow gallery-next"
-                type="button"
-                aria-label="Ảnh tiếp theo">
-            &#10095;
-        </button>
+        <!-- Ảnh lớn và nút chuyển ảnh -->
+    <div class="gallery-view">
+        <img id="mainRoomImage" src="" alt="Ảnh phòng trọ">
+        <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+        <button class="gallery-arrow gallery-prev" type="button" aria-label="Ảnh trước">&#10094;</button>
+        <button class="gallery-arrow gallery-next" type="button" aria-label="Ảnh tiếp theo">&#10095;</button>
     </div>
-
-    <!-- Danh sách ảnh nhỏ -->
-    <div class="gallery-thumbnails" id="galleryThumbnails">
-
-        <button class="thumbnail active" type="button" aria-label="Xem ảnh 1">
-            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=300&q=75"
-                 data-full="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1400&q=85"
-                 alt="Phòng trọ 1">
-        </button>
-
-        <button class="thumbnail" type="button" aria-label="Xem ảnh 2">
-            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=300&q=75"
-                 data-full="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1400&q=85"
-                 alt="Phòng trọ 2">
-        </button>
-
-        <button class="thumbnail" type="button" aria-label="Xem ảnh 3">
-            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=300&q=75"
-                 data-full="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
-                 alt="Phòng trọ 3">
-        </button>
-
-        <button class="thumbnail" type="button" aria-label="Xem ảnh 4">
-            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=300&q=75"
-                 data-full="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85"
-                 alt="Phòng trọ 4">
-        </button>
-
-        <button class="thumbnail" type="button" aria-label="Xem ảnh 5">
-            <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=300&q=75"
-                 data-full="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1400&q=85"
-                 alt="Phòng trọ 5">
-        </button>
-
-        <button class="thumbnail" type="button" aria-label="Xem ảnh 6">
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=300&q=75"
-                 data-full="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
-                 alt="Phòng trọ 6">
-        </button>
-
     </div>
+    <!-- Đảm bảo thẻ này có mặt và đúng chính tả id="galleryThumbnails" -->
+    <div class="gallery-thumbnails" id="galleryThumbnails"></div>
 </section>
 
         <!-- NỘI DUNG VÀ SIDEBAR -->
@@ -116,149 +63,134 @@
             <div class="room-main">
 
                 <!-- THÔNG TIN CƠ BẢN -->
-                <section class="room-card room-summary">
-                    <div class="room-name">
-                        Cho thuê phòng ngõ 185 Phạm Văn Đồng (gần Xuân Đỉnh)
-                    </div>
-                    <div class="room-price">
-                        Giá: 4.000.000 đ/tháng
-                    </div>
+<section class="room-card room-summary">
+    <div class="room-header-top">
+        <div class="room-name" id="room-title">
+            Đang tải tiêu đề phòng...
+        </div>
 
-                    <div class="room-quick-info">
-                        <div class="quick-item">
-                            <span class="quick-label">Diện tích</span>
-                            <strong>30 m²</strong>
-                        </div>
+        <button type="button" class="save-post-btn" id="savePostBtn" aria-label="Lưu tin" title="Lưu tin">
+            <svg class="heart-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        </button>
+    </div>
 
-                        <div class="quick-item">
-                            <span class="quick-label">Loại phòng</span>
-                            <strong>Phòng trọ</strong>
-                        </div>
+    <div class="room-price" id="room-price">
+        Giá: 0 đ/tháng
+    </div>
 
-                        <div class="quick-item">
-                            <span class="quick-label">Tình trạng</span>
-                            <strong>Còn phòng</strong>
-                        </div>
-                    </div>
+    <div class="room-quick-info">
+        <div class="quick-item">
+            <span class="quick-label">Diện tích</span>
+            <!-- Thêm id="room-area" -->
+            <strong id="room-area">30 m²</strong>
+        </div>
 
-                    <dl class="room-info">
-                       <dt>Quận huyện:</dt>
-                       <dd><a href="#">Nam Từ Liêm</a></dd>
-                       <dt>Địa chỉ:</dt>
-                       <dd>185 Đường Phạm Văn Đồng, Phường Xuân Đỉnh, Hà Nội</dd>
-                       <dt>Mã tin:</dt>
-                       <dd>#714693</dd>
-                       <dt>Ngày đăng:</dt>
-                       <dd>Thứ 5, 23:18 15/10/2026</dd>
-                       <dt>Ngày hết hạn:</dt>
-                       <dd>Thứ 3, 23:18 20/10/2026</dd>
-                   </dl>
-                </section>
+        <div class="quick-item">
+            <span class="quick-label">Tình trạng</span>
+            <!-- Thêm id="room-status" -->
+            <strong id="room-status">Còn phòng</strong>
+        </div>
+    </div>
 
-                <!-- MÔ TẢ -->
-                <section class="room-card">
-                    <h2>Thông tin mô tả</h2>
+    <dl class="room-info">
+         <dt>Xã/Phường:</dt>
+         <!-- Thêm id="room-district" -->
+         <dd><a id="room-district">Nam Từ Liêm</a></dd>
+         <dt>Địa chỉ:</dt>
+         <!-- Thêm id="room-address" -->
+         <dd id="room-address">185 Đường Phạm Văn Đồng, Phường Xuân Đỉnh, Hà Nội</dd>
+         <dt>Mã tin:</dt>
+         <!-- Thêm id="room-code" -->
+         <dd id="room-code">#714693</dd>
+         <dt>Ngày đăng:</dt>
+         <!-- Thêm id="room-posted-date" -->
+         <dd id="room-posted-date">Thứ 5, 23:18 15/10/2026</dd>
+         <dt>Ngày hết hạn:</dt>
+         <!-- Thêm id="room-expiry-date" -->
+         <dd id="room-expiry-date">Thứ 3, 23:18 20/10/2026</dd>
+    </dl>
+</section>
 
-                    <div class="room-description">
-                        <p>
-                            Phòng trọ có không gian thoáng mát,
-                            thiết kế gọn gàng, phù hợp với sinh viên
-                            và người đi làm.
-                        </p>
-
-                        <p>
-                            Phòng có khu vực sinh hoạt riêng,
-                            cửa sổ thông thoáng và các tiện ích
-                            phục vụ nhu cầu sinh hoạt hằng ngày.
-                        </p>
-
-                        <p>
-                            Vị trí thuận tiện cho việc đi lại,
-                            gần các tiện ích thiết yếu như chợ,
-                            cửa hàng tiện lợi và khu dân cư.
-                        </p>
-                    </div>
-                </section>
+               <!-- MÔ TẢ -->
+<section class="room-card">
+    <h2>Thông tin mô tả</h2>
+    <!-- Thêm id="room-description" và thay thế nội dung tĩnh bên trong -->
+    <div class="room-description" id="room-description">
+        <p>Đang tải thông tin mô tả...</p>
+    </div>
+</section>
 
                 <!-- ĐẶC ĐIỂM -->
-                <section class="room-card">
-                    <h2>Đặc điểm phòng trọ</h2>
-                            <ul class="room-features">
-                              <li class="has-feature">Đầy đủ nội thất</li>
-                              <li class="no-feature">Có gác</li>
-                              <li class="has-feature">Có kệ bếp</li>
-                              <li class="has-feature">Có máy lạnh</li>
-                              <li class="has-feature">Có máy giặt</li>
-                              <li class="has-feature">Có tủ lạnh</li>
-                              <li class="has-feature">Có thang máy</li>
-                              <li class="has-feature">Không chung chủ</li>
-                              <li class="has-feature">Giờ giấc tự do</li>
-                               <li class="no-feature">Có bảo vệ 24/24</li>
-                              <li class="has-feature">Có hầm để xe</li>
-                            </ul>
-                        </section>
-                </section>
-
+               <!-- ĐẶC ĐIỂM -->
+<section class="room-card">
+    <h2>Đặc điểm phòng trọ</h2>
+    <!-- Thêm id="room-features" và làm trống bên trong để JS tự render -->
+    <ul class="room-features" id="room-features">
+        <!-- Dữ liệu sẽ được render tự động bằng JS -->
+    </ul>
+</section>
                 <!-- VỊ TRÍ -->
-                <section class="room-card">
-                    <h2>Vị trí và bản đồ</h2>
+                <!-- VỊ TRÍ -->
+<section class="room-card">
+    <h2>Vị trí và bản đồ</h2>
 
-                    <p class="map-description">
-                        Địa chỉ: 185 Đường Phạm Văn Đồng, Phường Xuân Đỉnh, Hà Nội 
-                    </p>
-             <div class="room-map">
-               <iframe
-                   src="https://maps.google.com/maps?q=185%20Pham%20Van%20Dong%2C%20Ha%20Noi&output=embed"
-                   width="100%"
-                   height="350"
-                   style="border: 0;"
-                   loading="lazy"
-                   allowfullscreen
-                   referrerpolicy="no-referrer-when-downgrade"
-                   title="Bản đồ vị trí phòng trọ">
-               </iframe>
-            </div>
+    <!-- Thêm id cho mô tả địa chỉ map -->
+    <p class="map-description" id="map-address-text">
+        Địa chỉ: 185 Đường Phạm Văn Đồng, Phường Xuân Đỉnh, Hà Nội 
+    </p>
+    
+    <div class="room-map" id="room-map-container">
+       <iframe
+            id="map-iframe"
+            src="https://maps.google.com/maps?q=185%20Pham%20Van%20Dong%2C%20Ha%20Noi&output=embed"
+            width="100%"
+            height="350"
+            style="border: 0;"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Bản đồ vị trí phòng trọ">
+       </iframe>
+    </div>
 
-                 <a
-                   class="map-link"
-                   href="https://www.google.com/maps/search/?api=1&query=185+Pham+Van+Dong%2C+Ha+Noi"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                 Xem đường đi trên Google Maps ↗
-                </a>
-
-                </section>
+    <!-- Thêm id="map-direction-link" -->
+    <a
+        class="map-link"
+        id="map-direction-link"
+        href="https://www.google.com/maps/search/?api=1&query=185+Pham+Van+Dong%2C+Ha+Noi"
+        target="_blank"
+        rel="noopener noreferrer">
+     Xem đường đi trên Google Maps ↗
+    </a>
+</section>
 
             </div>
 
             <!-- SIDEBAR LIÊN HỆ -->
-            <aside class="room-sidebar">
+           <aside class="room-sidebar">
 
                 <section class="room-card contact-card">
                     <h2>Thông tin liên hệ</h2>
 
                     <div class="owner-info">
-                        <div class="owner-avatar">HS</div>
+                        <div class="owner-avatar" id="owner-avatar">HS</div>
 
                         <div>
-                            <strong>Chủ phòng trọ</strong>
+                            <strong id="owner-name">Chủ phòng trọ</strong>
                             <p>Người đăng tin</p>
                         </div>
                     </div>
-
-                    <p class="contact-note">
-                        Liên hệ để hỏi thêm thông tin
-                        và đặt lịch xem phòng.
-                    </p>
-
                     <a class="contact-button"
+                       id="owner-phone-btn"
                        href="tel:0000000000">
-                        Đặt lịch xem phòng
+                        Gọi điện
                     </a>
 
                     <a class="message-button"
                        href="account.html">
-                        Nhắn tin
+                        Đặt lịch xem phòng
                     </a>
 
                     <p class="safety-note">
@@ -311,5 +243,7 @@
           <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
+<script src="../assets/js/product_detail.js"></script>
 </body>
 </html>
+

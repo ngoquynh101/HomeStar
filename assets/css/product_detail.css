@@ -17,7 +17,50 @@
     font-weight: 700;
     line-height: 1.4;
 }
+.room-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 8px;
+}
 
+.room-name {
+    margin-bottom: 0;
+    color: var(--primary-dark);
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* Nút tròn chứa icon trái tim giống mẫu */
+.save-post-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background-color: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 50%;
+    color: #2b3445; /* Màu viền trái tim tối giống ảnh mẫu */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.save-post-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    color: #ef4444;
+}
+
+/* Khi bấm lưu: trái tim tô đỏ */
+.save-post-btn.saved .heart-icon {
+    fill: #ef4444;
+    stroke: #ef4444;
+}
 /* THƯ VIỆN ẢNH */
 .room-gallery {
     width: 100%;
@@ -229,8 +272,8 @@
 
 .room-quick-info {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: 150px 1fr;
+    gap: 16px;
     padding-bottom: 20px;
     border-bottom: 1px solid var(--border);
 }
@@ -238,7 +281,8 @@
 .room-info {
     display: grid;
     grid-template-columns: 150px 1fr;
-    gap: 16px 16px;
+    row-gap: 12px;
+    column-gap: 16px;
     margin: 0;
     padding-top: 16px;
 }
@@ -276,7 +320,7 @@
 
 .quick-label {
     color: var(--text-secondary);
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .quick-item strong {
@@ -314,26 +358,28 @@
     color: var(--text-secondary);
     line-height: 1.8;
 }
-
 /* TIỆN ÍCH */
 .room-features {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px 20px;
+    /* Đổi từ 4 cột thành 3 cột để chữ dài không bị rớt dòng chật chội */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 24px;
     margin: 0;
     padding: 0 0 24px;
     list-style: none;
     border-bottom: 1px solid var(--border);
 }
+
 .room-features li {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    align-items: flex-start; /* Căn icon thẳng với dòng đầu tiên nếu chữ dài */
+    gap: 10px;
     min-width: 0;
     font-size: 15px;
+    line-height: 1.4;
 }
 
-/* Dấu tích */
+/* Dấu tích hình tròn có sẵn của bạn */
 .room-features li::before {
     content: "✓";
     display: inline-flex;
@@ -342,39 +388,29 @@
     flex: 0 0 20px;
     width: 20px;
     height: 20px;
+    margin-top: 1px;
     border-radius: 50%;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
 }
 
-/* Có tiện ích */
+/* Có tiện ích -> Tích tròn xanh lá */
+.room-features .has-feature {
+    color: var(--text-primary);
+}
 .room-features .has-feature::before {
     color: white;
     background: #4caf50;
 }
 
-/* Không có tiện ích */
+/* Không có tiện ích -> Tích tròn xám, chữ xám nhạt */
 .room-features .no-feature {
-    color: #d6d9de;
+    color: #9ca3af;
 }
-
 .room-features .no-feature::before {
     color: white;
-    background: #e9ebee;
+    background: #d1d5db;
 }
-
-
-.feature-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--text-primary);
-}
-
-.feature-item span:first-child {
-    font-size: 20px;
-}
-
 
 /* BẢN ĐỒ GOOGLE MAPS */
 .room-map {
