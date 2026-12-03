@@ -283,6 +283,24 @@
     border-radius: 8px;
     z-index: 1;
 }
+/* Biểu tượng ảnh phòng trên bản đồ */
+.leaflet-marker-icon .bieu-tuong-phong {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+}
+
+.leaflet-marker-icon .bieu-tuong-phong img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover;
+    display: block;
+}
 
 /* RESPONSIVE */
 
