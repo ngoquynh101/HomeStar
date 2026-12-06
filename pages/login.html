@@ -1,1 +1,114 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+  </head>
 
+  <body>
+    <header class="site-header">
+      <!-- logo -->
+      <div class="site-header-logo">
+        <a href="index.html"
+          ><img
+            src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
+            alt="Logo Homestar"
+          />
+        </a>
+      </div>
+      <!-- Menu -->
+      <nav class="site-nav">
+        <ul>
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li><a href="products.html">Tìm phòng</a></li>
+          <li><a href="blogs.html">Tin tức</a></li>
+          <li><a href="calculator.html">Tính chi phí</a></li>
+          <li>
+            <a href="login.html" class="btn btn-outline active">Đăng nhập</a>
+          </li>
+          <li><a href="register.html" class="btn">Đăng ký</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="auth-page">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h1>HomeStar</h1>
+          <h2>Đăng nhập</h2>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Nhập email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Nhập mật khẩu"
+              required
+            />
+          </div>
+          <div class="form-options">
+            <a href="#">Quên mật khẩu?</a>
+          </div>
+          <button type="submit" class="auth-button">Đăng nhập</button>
+          <p id="loginMessage"></p>
+        </form>
+        <div class="auth-footer">
+          <p>
+            Chưa có tài khoản?
+            <a href="register.html">Đăng ký</a>
+          </p>
+        </div>
+      </div>
+    </main>
+    <!-- footer -->
+    <footer class="site-footer">
+      <div class="footer-thong-tin">
+        <a href="index.html" class="site-footer-logo">
+          <img
+            src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
+            alt="Logo HomeStar"
+          />
+        </a>
+        <h3>CÔNG TY TNHH HOMESTAR</h3>
+        <p>Địa chỉ: 123 Đường ABC, Quận XYZ, Hà Nội</p>
+        <p>Điện thoại: 0123 456 789</p>
+        <p>Nhóm: Coconut</p>
+      </div>
+      <div class="footer-cot">
+        <h3>Khám phá</h3>
+        <ul>
+          <li><a href="../pages/about.html">Giới thiệu</a></li>
+          <li><a href="../pages/rules.html">Quy chế hoạt động</a></li>
+          <li><a href="../pages/terms.html">Quy định sử dụng</a></li>
+          <li><a href="../pages/privacy.html">Chính sách bảo mật</a></li>
+        </ul>
+      </div>
+      <div class="footer-cot">
+        <h3>Dành cho khách hàng</h3>
+        <ul>
+          <li><a href="../pages/questions.html">Câu hỏi thường gặp</a></li>
+          <li><a href="../pages/posting-rules.html">Quy định đăng tin</a></li>
+          <li>
+            <a href="../pages/complaint-resolution.html"
+              >Giải quyết khiếu nại</a
+            >
+          </li>
+          <li><a href="../pages/contact.html">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
+      </div>
+    </footer>
+
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

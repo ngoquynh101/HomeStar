@@ -1,0 +1,205 @@
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    width: 100%;
+}
+
+/*Khung form*/
+.auth-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 18px;
+    background-color: var(--surface);
+    border: 1px solid #0D2B45;
+    border-radius: 12px;
+}
+
+/*Tiêu đề form*/
+.auth-header {
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.auth-header h1 {
+    margin-bottom: 4px;
+    color: var(--primary-color);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.auth-header h2 {
+    margin-bottom: 4px;
+    color: var(--primary-dark);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Khu vực footer */
+.auth-footer {
+    margin-top: 2px;
+    padding-top: 8px;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: blue;
+    text-decoration: underline;
+    font-weight: 300;
+}
+
+/*TRANG ĐĂNG KÝ*/
+
+/*Form đăng ký*/
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/*Các trường nhập liệu*/
+#registerForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+/*Ô nhập liệu*/
+#registerForm input[type="text"],
+#registerForm input[type="email"],
+#registerForm input[type="password"] {
+    display: block;
+    padding: 10px 20px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text-primary);
+    background-color: var(--surface);
+    min-width: 0;
+    min-height: 40px;
+}
+
+/*Chữ gợi ý*/
+#registerForm input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+    /*Giảm độ đậm của chữ gợi ý*/
+}
+
+/* Bố cục hai lựa chọn */
+#registerForm .role-options {
+    display: grid;
+    /*Sử dụng grid để chia đều cột*/
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /*tự động chia 2 cột bằng nhau*/
+    gap: 12px;
+    width: 100%;
+}
+
+/* Nút chọn radio */
+#registerForm .role-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--primary-color);
+}
+
+/*Nút đăng ký*/
+#registerForm .auth-button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 2px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: var(--surface);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Thông báo đăng ký*/
+#registerMessage {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+/*TRANG ĐĂNG NHẬP*/
+
+/*Form đăng nhập*/
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/*Các trường nhập liệu*/
+#loginForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+/*Ô nhập liệu*/
+#loginForm input[type="text"],
+#loginForm input[type="email"],
+#loginForm input[type="password"] {
+    display: block;
+    padding: 10px 20px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text-primary);
+    background-color: var(--surface);
+    min-width: 0;
+    min-height: 40px;
+}
+
+/*Chữ gợi ý*/
+#loginForm input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+    /*Giảm độ đậm của chữ gợi ý*/
+}
+
+/*Nút đăng nhập*/
+#loginForm .auth-button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 2px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: var(--surface);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Thông báo đăng nhập*/
+#loginMessage {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+#loginForm .form-options a {
+    color: blue;
+    text-decoration: underline;
+    font-weight: 300;
+}
