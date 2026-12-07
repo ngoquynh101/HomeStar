@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
     <link rel="stylesheet" href="../assets/css/main.css" />
     <title>Quy chế hoạt động</title>
   </head>
@@ -26,10 +30,21 @@
           <li>
             <a href="./calculator.html">Tính chi phí</a>
           </li>
-          <li>
-            <a href="./login.html" class="btn btn-outline">Đăng nhập</a>
+          <!-- chua dang nhap -->
+          <li class="guest">
+            <a href="pages/login.html" class="btn btn-outline">Đăng nhập</a>
           </li>
-          <li><a href="./register.html" class="btn">Đăng ký</a></li>
+          <li class="guest">
+            <a href="pages/register.html" class="btn">Đăng ký</a>
+          </li>
+
+          <!-- đã đăng nhập -->
+          <li class="user">
+            <a href="pages/account.html" class="account-link">
+              <i class="fa-regular fa-circle-user"></i>
+              <span>Tài khoản</span>
+            </a>
+          </li>
         </ul>
       </nav>
     </header>

@@ -90,6 +90,15 @@
     color: var(--primary-dark);
 }
 
+/* Thông báo lỗi số điện thoại */
+.error-msg {
+    display: block;
+    min-height: 20px;
+    margin-top: 5px;
+    font-size: 14px;
+    color: var(--error);
+}
+
 /* RESPONSIVE: TABLET & MOBILE */
 /* GIAO DIỆN TABLET (Màn hình nhỏ hơn 1032px - iPad, Tablet) */
 @media (max-width: 1032px) {
