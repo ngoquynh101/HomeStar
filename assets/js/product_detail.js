@@ -11,11 +11,9 @@ const AMENITY_LABELS = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Lấy ID phòng trên thanh URL (VD: product_detail.html?id=ROOM001)
     const urlParams = new URLSearchParams(window.location.search);
     const roomId = urlParams.get('id');
 
-    // 2. Đọc dữ liệu từ file JSON
     fetch(JSON_PATH)
         .then(response => {
             if (!response.ok) throw new Error("Không thể tải file JSON");
@@ -24,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
         .then(data => {
             const roomsList = data.rooms || [];
 
-            // Tìm phòng theo ID (Nếu không có ?id= trên URL, tạm lấy phòng đầu tiên để dễ test)
             const room = roomId 
                 ? roomsList.find(item => item.id === roomId) 
                 : roomsList[0];
@@ -35,54 +32,44 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // Đổ dữ liệu lên giao diện
             renderRoomDetails(room);
             setupGallery(room.media.images);
+            setupSaveButton(room.id);
+            setupBookingModal(room);
         })
         .catch(error => {
             console.error("Lỗi tải dữ liệu phòng:", error);
         });
 });
 
-// Hàm định dạng số thành tiền Việt (VD: 3500000 -> 3.500.000)
 function formatCurrency(amount) {
     return amount.toLocaleString('vi-VN');
 }
 
-// Hàm đổ toàn bộ thông tin chữ, tiện ích, bản đồ, liên hệ
 function renderRoomDetails(room) {
-    // Đổi tiêu đề tab trình duyệt
     document.title = `${room.name} - Homestar`;
-
-    // Đổi chữ "Chi tiết phòng" trên thanh điều hướng thành tên phòng
     document.getElementById('breadcrumb-title').innerText = room.name;
 
-    // Thông tin cơ bản
     document.getElementById('room-title').innerText = room.name;
     document.getElementById('room-price').innerText = `Giá: ${formatCurrency(room.price)} đ/tháng`;
     document.getElementById('room-area').innerText = `${room.area} m²`;
     
-    // Tình trạng phòng
     const statusEl = document.getElementById('room-status');
     statusEl.innerText = room.status.isAvailable ? "Còn phòng" : "Đã cho thuê";
     statusEl.style.color = room.status.isAvailable ? "#16a34a" : "#dc2626";
 
-    // Bảng thông tin chi tiết
     document.getElementById('room-district').innerText = room.address.zone;
     document.getElementById('room-address').innerText = `${room.address.detail}, ${room.address.zone}, Hà Nội`;
     document.getElementById('room-code').innerText = `#${room.id}`;
     document.getElementById('room-posted-date').innerText = room.status.createdAt;
     document.getElementById('room-expiry-date').innerText = room.status.updatedAt;
 
-    // Mô tả
     document.getElementById('room-description').innerHTML = `<p>${room.description}</p>`;
 
-    // Đặc điểm & Chi phí dịch vụ
     const featuresList = document.getElementById('room-features');
     const u = room.utilities;
     const roomAmenities = room.amenities || [];
     
-    // 1. Nhóm chi phí dịch vụ (Kiểm tra nếu có giá trị thì tích xanh, không có/undefined thì xám)
     const utilitiesData = [
         {
             label: "Tiền điện:",
@@ -112,7 +99,6 @@ function renderRoomDetails(room) {
         </li>
     `).join('');
 
-    // 2. Nhóm tiện ích (Duyệt tất cả mục trong từ điển AMENITY_LABELS)
     Object.entries(AMENITY_LABELS).forEach(([code, label]) => {
         const isAvailable = roomAmenities.includes(code);
         featuresHTML += `
@@ -124,7 +110,6 @@ function renderRoomDetails(room) {
 
     featuresList.innerHTML = featuresHTML;
 
-    // Vị trí & Bản đồ Google Maps
     const fullAddress = `${room.address.detail}, ${room.address.zone}, Hà Nội`;
     document.getElementById('map-address-text').innerText = `Địa chỉ: ${fullAddress}`;
 
@@ -135,7 +120,6 @@ function renderRoomDetails(room) {
         document.getElementById('map-direction-link').href = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
     }
 
-    // Thông tin chủ trọ (Sidebar)
     if (room.owner) {
         const ownerName = room.owner.name;
         document.getElementById('owner-name').innerText = ownerName;
@@ -152,7 +136,6 @@ function renderRoomDetails(room) {
     }
 }
 
-// Hàm xử lý thư viện ảnh & nút bấm chuyển ảnh
 function setupGallery(images) {
     if (!images || images.length === 0) return;
 
@@ -196,6 +179,8 @@ function setupGallery(images) {
         const newIndex = (currentIndex + 1) % images.length;
         updateGallery(newIndex);
     });
+} // <-- Đã đóng đúng hàm setupGallery tại đây
+
 function setupSaveButton(roomId) {
     const saveBtn = document.getElementById('savePostBtn');
     if (!saveBtn) return;
@@ -223,4 +208,60 @@ function setupSaveButton(roomId) {
         localStorage.setItem('homestar_saved_rooms', JSON.stringify(savedRooms));
     });
 }
+
+function setupBookingModal(room) {
+    const openBtn = document.getElementById('openBookingBtn');
+    const closeBtn = document.getElementById('closeBookingBtn');
+    const modal = document.getElementById('bookingModal');
+    const form = document.getElementById('bookingForm');
+    const dateInput = document.getElementById('visit-date');
+
+    if (!openBtn || !modal) return;
+
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    openBtn.addEventListener('click', () => {
+        document.getElementById('booking-room-id').value = `#${room.id}`;
+        document.getElementById('booking-owner-name').value = room.owner ? room.owner.name : 'Chủ phòng trọ';
+        document.getElementById('booking-owner-phone').value = room.owner ? room.owner.phone : 'Đang cập nhật';
+        
+        modal.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+    });
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const bookingData = {
+            bookingId: 'BK' + Date.now(),
+            roomId: room.id,
+            roomName: room.name,
+            ownerName: room.owner?.name || '',
+            ownerPhone: room.owner?.phone || '',
+            visitorName: document.getElementById('visitor-name').value.trim(),
+            visitorPhone: document.getElementById('visitor-phone').value.trim(),
+            visitDate: document.getElementById('visit-date').value,
+            visitTime: document.getElementById('visit-time').value,
+            note: document.getElementById('visit-note').value.trim(),
+            createdAt: new Date().toLocaleString('vi-VN')
+        };
+
+        const existingBookings = JSON.parse(localStorage.getItem('homestar_bookings')) || [];
+        existingBookings.push(bookingData);
+        localStorage.setItem('homestar_bookings', JSON.stringify(existingBookings));
+
+        alert(`Đặt lịch xem phòng thành công!\nMã phòng: #${bookingData.roomId}\nThời gian: ${bookingData.visitTime} ngày ${bookingData.visitDate}\nChủ trọ (${bookingData.ownerName}) sẽ liên hệ lại qua số ${bookingData.visitorPhone}.`);
+
+        document.getElementById('visitor-name').value = '';
+        document.getElementById('visitor-phone').value = '';
+        document.getElementById('visit-date').value = '';
+        document.getElementById('visit-time').value = '';
+        document.getElementById('visit-note').value = '';
+        modal.classList.remove('active');
+    });
 }

@@ -303,7 +303,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (accountRole) {
-        accountRole.textContent = "Người tìm phòng";
+        accountRole.textContent =
+            currentUser.role === "tenant"
+                ? "Người tìm phòng"
+                : "Chủ trọ";
     }
 
     if (tenantGreeting) {
