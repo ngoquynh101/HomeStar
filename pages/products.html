@@ -19,14 +19,23 @@
                 <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar">
             </a>
         </div>
+        <button class="nav-toggle"><i class="fa-solid fa-bars"></i></button>
         <nav class="site-nav">
             <ul>
                 <li><a href="../index.html">Trang chủ</a></li>
                 <li><a href="products.html" class="active">Tìm phòng</a></li>
                 <li><a href="blogs.html">Tin tức</a></li>
                 <li><a href="calculator.html">Tính chi phí</a></li>
-                <li><a href="login.html" class="btn btn-outline" style="color: var(--primary-color);">Đăng nhập</a></li>
-                <li><a href="register.html" class="btn" style="color: var(--surface)">Đăng ký</a></li>
+                <!-- chưa đăng nhập -->
+                <li class="guest"><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
+                <li class="guest"><a href="register.html" class="btn">Đăng ký</a></li>
+                <!-- đã đăng nhập -->
+                <li class="user">
+                    <a href="account_landlord.html" class="account-link">
+                        <i class="fa-regular fa-circle-user"></i>
+                        <span>Tài khoản</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -35,83 +44,130 @@
         <section class="khu-vuc-tim-kiem">
             <input type="text" class="o-tim-kiem" id="o-tim-kiem"
             placeholder="Nhập địa điểm, phòng trọ,... mà bạn muốn tìm kiếm">
-            <button type="submit" class="btn" id="btn-tim-kiem">
+            <button type="button" class="btn" id="btn-tim-kiem">
                 Tìm kiếm
             </button>
         </section>
         <!-- Khung chung chứa bộ lọc,sắp xếp, danh sách phòng -->
         <div class="bo-cuc-tim-phong">
-            <!-- CỘT BÊN TRÁI - BỘ LỌC -->
-            <div class="cot-ben-trai ">
-                <h2>Bộ lọc</h2>
-                <div class="bo-loc">
-                    <div>
-                    <h3>Xem theo khu vực</h3>
-                    <label><input type="checkbox" name="khu-vuc" value="ba-dinh"> Ba Đình</label>
-                    <label><input type="checkbox" name="khu-vuc" value="cau-giay"> Cầu Giấy</label>
-                    <label><input type="checkbox" name="khu-vuc" value="dong-da"> Đống Đa</label>
-                    <label><input type="checkbox" name="khu-vuc" value="hai-ba-trung"> Hai Bà Trưng</label>
-                    <label><input type="checkbox" name="khu-vuc" value="hoan-kiem"> Hoàn Kiếm</label>
-                    <label><input type="checkbox" name="khu-vuc" value="hoang-mai"> Hoàng Mai</label>
-                    <label><input type="checkbox" name="khu-vuc" value="long-bien"> Long Biên</label>
-                    <label><input type="checkbox" name="khu-vuc" value="tay-ho"> Tây Hồ</label>
-                    <label><input type="checkbox" name="khu-vuc" value="thanh-xuan"> Thanh Xuân</label>
-                    <label><input type="checkbox" name="khu-vuc" value="nam-tu-liem"> Nam Từ Liêm</label>
-                    <label><input type="checkbox" name="khu-vuc" value="bac-tu-liem"> Bắc Từ Liêm</label>
-                    <label><input type="checkbox" name="khu-vuc" value="ha-dong"> Hà Đông</label>
+            <!-- BỘ LỌC -->
+            <!-- THANH BỘ LỌC -->
+            <div class="thanh-bo-loc">
+
+                <!-- d-flex: hàng ngang; flex-wrap: tự xuống dòng;
+                    align-items-center: căn giữa dọc; p-3: padding 16px -->
+                <div class="bo-loc d-flex flex-wrap align-items-center p-3">
+
+                    <!-- LỌC THEO KHU VỰC -->
+
+                    <!-- dropdown: nhóm menu; mr-3: cách phải 16px; mb-2: cách dưới 8px -->
+                    <div class="dropdown mr-3 mb-2">
+
+                        <!-- nút hiển thị menu thả xuống -->
+                        <span class="muc-bo-loc">Khu vực</span>
+
+                        <!-- dropdown-menu: menu thả xuống; p-3: padding 16px -->
+                        <div class="dropdown-menu p-3">
+                            <h6>Xem theo khu vực</h6>
+
+                            <!-- d-block: mỗi lựa chọn nằm trên một dòng -->
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="ba-dinh"> Ba Đình</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="cau-giay"> Cầu Giấy</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="dong-da"> Đống Đa</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="hai-ba-trung"> Hai Bà Trưng</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="hoan-kiem"> Hoàn Kiếm</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="hoang-mai"> Hoàng Mai</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="long-bien"> Long Biên</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="tay-ho"> Tây Hồ</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="thanh-xuan"> Thanh Xuân</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="nam-tu-liem"> Nam Từ Liêm</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="bac-tu-liem"> Bắc Từ Liêm</label>
+                            <label class="d-block"><input type="checkbox" name="khu-vuc" value="ha-dong"> Hà Đông</label>
+                        </div>
                     </div>
-                    <div>
-                    <h3>Xem theo giá</h3>
-                    <label><input type="checkbox" name="gia" value="duoi-2m"> Dưới 2,000,000 VNĐ</label>
-                    <label><input type="checkbox" name="gia" value="2m-4m"> 2 triệu VNĐ đến 4 triệu VNĐ</label>
-                    <label><input type="checkbox" name="gia" value="4m-8m"> 4 triệu VNĐ đến 8 triệu VNĐ</label>
-                    <label><input type="checkbox" name="gia" value="tren-8m"> Trên 8 triệu VNĐ</label>
+
+                    <!-- LỌC THEO MỨC GIÁ -->
+                    <div class="dropdown mr-3 mb-2">
+                        <span class="muc-bo-loc">Mức giá</span>
+
+                        <div class="dropdown-menu p-3">
+                            <h6>Xem theo giá</h6>
+
+                            <label class="d-block"><input type="checkbox" name="gia" value="duoi-2m"> Dưới 2,000,000 VNĐ</label>
+                            <label class="d-block"><input type="checkbox" name="gia" value="2m-4m"> 2 triệu VNĐ đến 4 triệu VNĐ</label>
+                            <label class="d-block"><input type="checkbox" name="gia" value="4m-8m"> 4 triệu VNĐ đến 8 triệu VNĐ</label>
+                            <label class="d-block"><input type="checkbox" name="gia" value="tren-8m"> Trên 8 triệu VNĐ</label>
+                        </div>
                     </div>
-                    <div>
-                    <h3>Xem theo diện tích</h3>
-                    <label><input type="checkbox" name="dien-tich" value="duoi-20"> Dưới 20 m²</label>
-                    <label><input type="checkbox" name="dien-tich" value="20-50"> 20 - 50 m²</label>
-                    <label><input type="checkbox" name="dien-tich" value="50-100"> 50 - 100 m²</label>
-                    <label><input type="checkbox" name="dien-tich" value="tren-100"> Trên 100 m²</label>
+
+                    <!-- LỌC THEO DIỆN TÍCH -->
+                    <div class="dropdown mr-3 mb-2">
+                        <span class="muc-bo-loc">Diện tích</span>
+
+                        <div class="dropdown-menu p-3">
+                            <h6>Xem theo diện tích</h6>
+
+                            <label class="d-block"><input type="checkbox" name="dien-tich" value="duoi-20"> Dưới 20 m²</label>
+                            <label class="d-block"><input type="checkbox" name="dien-tich" value="20-50"> 20 - 50 m²</label>
+                            <label class="d-block"><input type="checkbox" name="dien-tich" value="50-100"> 50 - 100 m²</label>
+                            <label class="d-block"><input type="checkbox" name="dien-tich" value="tren-100"> Trên 100 m²</label>
+                        </div>
                     </div>
-                    <div>
-                    <h3>Xem theo tiện ích</h3>
-                    <label><input type="checkbox" name="tien-ich" value="wifi"> WiFi</label>
-                    <label><input type="checkbox" name="tien-ich" value="day-du-noi-that"> Đầy đủ nội thất</label>
-                    <label><input type="checkbox" name="tien-ich" value="khong-chung-chu"> Không chung chủ</label>
-                    <label><input type="checkbox" name="tien-ich" value="do-xe"> Đỗ xe</label>
-                    <label><input type="checkbox" name="tien-ich" value="bao-ve"> Bảo vệ</label>
-                    <label><input type="checkbox" name="tien-ich" value="ban-cong"> Ban công</label>
-                    <label><input type="checkbox" name="tien-ich" value="thang-may"> Thang máy</label>
-                    <label><input type="checkbox" name="tien-ich" value="gac-xep"> Gác xếp</label>
-                    <label><input type="checkbox" name="tien-ich" value="ve-sinh-khep-kin"> Vệ sinh khép kín</label>
+
+                    <!-- LỌC THEO TIỆN ÍCH -->
+                    <div class="dropdown mr-3 mb-2">
+                        <span class="muc-bo-loc">Tiện ích</span>
+
+                        <div class="dropdown-menu p-3">
+                            <h6>Xem theo tiện ích</h6>
+
+                            <label class="d-block"><input type="checkbox" name="tien-ich" value="wifi"> WiFi</label>
+                            <label class="d-block"><input type="checkbox" name="tien-ich" value="day-du-noi-that"> Đầy đủ nội thất</label>
+                            <label class="d-block"><input type="checkbox" name="tien-ich" value="khong-chung-chu"> Không chung chủ</label>
+                            <label class="d-block"><input type="checkbox" name="tien-ich" value="do-xe"> Đỗ xe</label>
+                            <label class="d-block"><input type="checkbox" name="tien-ich" value="bao-ve"> Bảo vệ</label>
+                            <label class="d-block"><input type="checkbox" name="tien-ich" value="ban-cong"> Ban công</label>
+                            <label class="d-block"><input type="checkbox" name="tien-ich" value="thang-may"> Thang máy</label>
+                            <label class="d-block"><input type="checkbox" name="tien-ich" value="gac-xep"> Gác xếp</label>
+                            <label class="d-block"><input type="checkbox" name="tien-ich" value="ve-sinh-khep-kin"> Vệ sinh khép kín</label>
+                        </div>
                     </div>
-                    <div class="col-12">
-                    <button type="button" class="btn nut-loc">Lọc</button>
-                    <button type="button" class="btn nut-dat-lai">Đặt lại</button>
+
+                    <!-- d-flex: hai nút nằm ngang; ml-auto: đẩy sang phải;
+                        mb-2: cách dưới 8px -->
+                    <div class="d-flex ml-auto mb-2">
+
+                        <!-- btn: main.css; nut-loc: xử lý JS; mr-2: cách phải 8px -->
+                        <button type="button" class="btn nut-loc mr-2">Lọc</button>
+
+                        <!-- btn-outline: main.css; nut-dat-lai: xử lý JS -->
+                        <button type="button" class="btn btn-outline nut-dat-lai">Đặt lại</button>
+
                     </div>
                 </div>
             </div>
-            <!-- CỘT BÊN PHẢI - SẮP XẾP VÀ DANH SÁCH PHÒNG -->
-            <div class="cot-ben-phai" >
-                <h2>Sắp xếp</h2>
-                <div class="sap-xep row">
-                    <!-- Cột sắp xếp theo giá -->
-                    <div class="col-md-6">
-                        <h3>Theo giá</h3>
-                        <label><input type="radio" name="sap-xep" value="gia-tang-dan"> Tăng dần</label>
-                        <label><input type="radio" name="sap-xep" value="gia-giam-dan"> Giảm dần</label>
-                    </div>
+            <!-- DANH SÁCH PHÒNG -->
+                <!-- Thanh kết quả tìm phòng -->
+                <div class="thanh-ket-qua" id="ket-qua-tim-phong">
+                    <h2>Danh sách phòng</h2>
 
-                    <!-- Cột sắp xếp theo diện tích -->
-                    <div class="col-md-6">
-                        <h3>Theo diện tích</h3>
-                        <label><input type="radio" name="sap-xep" value="dien-tich-tang-dan"> Tăng dần</label>
-                        <label><input type="radio" name="sap-xep" value="dien-tich-giam-dan"> Giảm dần</label>
-                    </div>
+                    <!-- Lựa chọn cách sắp xếp phòng -->
+                    <select id="chon-sap-xep" aria-label="Sắp xếp">
+                        <option value="" disabled selected>Sắp xếp</option>
+                        <option value="gia-tang-dan">Giá tăng dần</option>
+                        <option value="gia-giam-dan">Giá giảm dần</option>
+                        <option value="dien-tich-tang-dan">Diện tích tăng dần</option>
+                        <option value="dien-tich-giam-dan">Diện tích giảm dần</option>
+                    </select>
                 </div>
+
+                <!-- Hiển thị danh sách phòng -->
+                <div class="row danh-sach-phong" id="danh-sach-phong"></div>
+
+                <!-- Phân trang -->
+                <div class="phan-trang" id="phan-trang"></div>
                 <!-- TÌM PHÒNG THEO VỊ TRÍ HIỆN TẠI -->
-                <div class="tim-phong-vi-tri">
+                <div class="tim-phong-vi-tri" id="khung-ban-do">
                     <div class="tim-phong-vi-tri-header">
                         <div>
                             <h3>Tìm phòng quanh bạn</h3>
@@ -127,20 +183,12 @@
                         <!-- Vị trí hiển thị bản đồ -->
                     </div>
                 </div>
-                <h2>Danh sách phòng</h2>
-                <div class="row danh-sach-phong" id="danh-sach-phong">
-                        <!-- Vị trí các thẻ phòng  -->
-                </div>
-                    <div class="phan-trang" id="phan-trang">
-                    </div>
-                </div>
-            </div>
         </div>
     </main>
     <!-- footer -->
     <footer class="site-footer">
         <div class="footer-thong-tin">
-          <a href="index.html" class="site-footer-logo">
+          <a href="../index.html" class="site-footer-logo">
             <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo HomeStar">
           </a>
           <h3>CÔNG TY TNHH HOMESTAR</h3>
@@ -176,6 +224,15 @@
           <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
+    <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
+    <!-- jQuery hỗ trợ Bootstrap 4 -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+
+    <!-- Bootstrap JS đã bao gồm Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js"></script>
+        
+    <!-- JAVASCRIPT MAIN -->
+    <script src="../assets/js/main.js" defer></script>
 
     <!-- Leaflet JS -->
     <script
