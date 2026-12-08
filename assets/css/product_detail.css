@@ -795,3 +795,194 @@
 .submit-booking-btn:hover {
     background: var(--primary-dark);
 }
+/* ========================================
+   PHÒNG TƯƠNG TỰ (SIDEBAR)
+======================================== */
+.similar-rooms-card {
+    margin-top: 20px;
+}
+
+.similar-rooms-card h2 {
+    font-size: 20px;
+}
+
+.similar-rooms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.similar-room-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.similar-room-item:hover {
+    background-color: #f8fafc;
+    border-color: var(--border);
+}
+
+.similar-room-thumb {
+    width: 112px;
+    height: 88px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.similar-room-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.similar-room-info {
+    min-width: 0; /* Giúp cắt chữ 2 dòng không bị tràn khung */
+    flex: 1;
+}
+
+.similar-room-title {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    line-height: 1.35;
+    /* Giới hạn tối đa 2 dòng, dài quá tự hiện dấu ... */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.similar-room-price {
+    margin: 0 0 2px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.similar-room-meta {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+/* ========================================
+   LIGHTBOX XEM FULL ẢNH & VIDEO
+======================================== */
+/* Đổi con trỏ chuột thành kính lúp khi rê vào ảnh chính */
+#mainRoomImage {
+    cursor: zoom-in;
+}
+
+.media-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000; /* Cao hơn cả modal đặt lịch */
+    background: rgba(0, 0, 0, 0.92);
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.media-lightbox.active {
+    display: flex;
+}
+
+.lightbox-content {
+    max-width: 90vw;
+    max-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-content img,
+.lightbox-content video {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 40px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2001;
+    transition: color 0.2s;
+}
+
+.lightbox-close:hover {
+    color: #ef4444;
+}
+
+.lightbox-counter {
+    position: absolute;
+    top: 26px;
+    left: 28px;
+    color: #e2e8f0;
+    font-size: 15px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 2001;
+}
+
+.lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lightbox-prev { left: 24px; }
+.lightbox-next { right: 24px; }
+
+/* Nút play nhỏ đè lên thumbnail nếu đó là video */
+.thumbnail {
+    position: relative;
+}
+.video-badge-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 18px;
+    pointer-events: none;
+}

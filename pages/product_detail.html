@@ -39,23 +39,37 @@
             <span id="breadcrumb-title">Chi tiết phòng</span>
         </nav>
         <!-- KHU VỰC ẢNH -->
-<!-- THƯ VIỆN ẢNH PHÒNG TRỌ -->
-<section class="room-gallery" aria-label="Thư viện ảnh phòng trọ">
+        <!-- THƯ VIỆN ẢNH PHÒNG TRỌ -->
+        <section class="room-gallery" aria-label="Thư viện ảnh phòng trọ">
 
-    <!-- Ảnh lớn và nút chuyển ảnh -->
-    <div class="gallery-view">
         <!-- Ảnh lớn và nút chuyển ảnh -->
-    <div class="gallery-view">
-        <img id="mainRoomImage" src="" alt="Ảnh phòng trọ">
-        <span class="gallery-counter" id="galleryCounter">1 / 1</span>
-        <button class="gallery-arrow gallery-prev" type="button" aria-label="Ảnh trước">&#10094;</button>
-        <button class="gallery-arrow gallery-next" type="button" aria-label="Ảnh tiếp theo">&#10095;</button>
+        <div class="gallery-view">
+        <!-- Ảnh lớn và nút chuyển ảnh -->
+        <div class="gallery-view">
+            <img id="mainRoomImage" src="" alt="Ảnh phòng trọ">
+            <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+            <button class="gallery-arrow gallery-prev" type="button" aria-label="Ảnh trước">&#10094;</button>
+            <button class="gallery-arrow gallery-next" type="button" aria-label="Ảnh tiếp theo">&#10095;</button>
+        </div>
     </div>
-    </div>
+        <!-- LIGHTBOX XEM FULL ẢNH & VIDEO -->
+        <div class="media-lightbox" id="mediaLightbox">
+           <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Đóng">&times;</button>
+    
+           <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+
+             <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Trước">&#10094;</button>
+    
+           <div class="lightbox-content" id="lightboxContent">
+        <!-- JS sẽ tự đổ thẻ <img> hoặc <video> vào đây -->
+        </div>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Sau">&#10095;</button>
+</div>
     <!-- Đảm bảo thẻ này có mặt và đúng chính tả id="galleryThumbnails" -->
     <div class="gallery-thumbnails" id="galleryThumbnails"></div>
 </section>
-
+      
         <!-- NỘI DUNG VÀ SIDEBAR -->
         <div class="room-layout">
 
@@ -198,7 +212,12 @@
                         thông tin trước khi đặt cọc.
                     </p>
                 </section>
-
+                <section class="room-card similar-rooms-card">
+                    <h2>Phòng tương tự</h2>
+                    <div class="similar-rooms-list" id="similarRoomsList">
+                      <!-- JS sẽ tự đổ danh sách phòng vào đây -->
+                     </div>
+                </section>
             </aside>
 
         </div>
