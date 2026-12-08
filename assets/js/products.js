@@ -1,9 +1,10 @@
 // HIỂN THỊ DANH SÁCH PHÒNG
 // Bước 1: Tạo biến lưu danh sách phòng
 let danhSachPhong = []; //let: khai báo biến có thể thay đổi giá trị
+let danhSachPhongHienTai = [];
 
 // CÁC BIẾN QUẢN LÝ PHÂN TRANG
-let soPhongMoiTrang = 6;  // Số phòng hiển thị trên mỗi trang
+let soPhongMoiTrang = 8;  // Số phòng hiển thị trên mỗi trang
 let trangHienTai = 1;     // Trang đang được chọn
 let tongSoTrang = 1;      // Tổng số trang
 
@@ -30,8 +31,36 @@ async function taiDuLieuPhong() { // async: bất đồng bộ, cho phép sử d
         // Kiểm tra dữ liệu đã tải được chưa
         console.log(danhSachPhong);
 
-        // Gọi hàm hiển thị danh sách phòng
-        hienThiDanhSachPhong(danhSachPhong);
+        // Lấy từ khóa tìm kiếm được truyền từ trang chủ
+        const thamSoURL = new URLSearchParams(window.location.search);
+        const tuKhoa = thamSoURL.get("search");
+
+        // Nếu có từ khóa tìm kiếm từ trang chủ
+        if (tuKhoa && tuKhoa.trim() !== "") {
+
+            // Hiển thị từ khóa trong ô tìm kiếm của trang tìm phòng
+            document.getElementById("o-tim-kiem").value = tuKhoa;
+
+            // Gọi hàm tìm kiếm đã có
+            timKiemPhong(tuKhoa);
+
+        } else {
+
+            // Lấy danh sách ID phòng đã lưu
+            const danhSachIdDaLuu = JSON.parse(
+                sessionStorage.getItem("homestar_danh_sach_phong")
+            );
+
+            // Khôi phục danh sách phòng theo ID đã lưu
+            const danhSachKhoiPhuc = danhSachIdDaLuu
+                ? danhSachIdDaLuu
+                    .map(id => danhSachPhong.find(phong => phong.id === id))
+                    .filter(Boolean)
+                : danhSachPhong;
+
+            // Hiển thị danh sách đã khôi phục
+            hienThiDanhSachPhong(danhSachKhoiPhuc);
+        }
 
         // Hiển thị vị trí các phòng trên bản đồ
         hienThiViTriPhong();
@@ -48,6 +77,12 @@ taiDuLieuPhong();
 
 function hienThiDanhSachPhong(danhSach) {
     danhSachPhongHienTai = danhSach;
+
+    // Lưu danh sách phòng hiện tại vào sessionStorage
+    sessionStorage.setItem(
+        "homestar_danh_sach_phong",
+        JSON.stringify(danhSach.map(phong => phong.id))
+    );
 
     // Tính tổng số trang theo danh sách phòng hiện tại
     tinhTongSoTrang(danhSach);
@@ -82,7 +117,7 @@ function hienThiDanhSachPhong(danhSach) {
             }
 
             // Chuyển đến trang được chọn
-            nutSoTrang.addEventListener("click", function() {
+            nutSoTrang.addEventListener("click", function () {
                 trangHienTai = i;
 
                 hienThiDanhSachPhong(danhSachPhongHienTai);
@@ -102,7 +137,7 @@ function hienThiDanhSachPhong(danhSach) {
         khuVucPhanTrang.appendChild(nutSau);
 
         // Chuyển về trang trước
-        nutTruoc.addEventListener("click", function() {
+        nutTruoc.addEventListener("click", function () {
             if (trangHienTai > 1) {
                 trangHienTai--;
                 hienThiDanhSachPhong(danhSachPhongHienTai);
@@ -110,13 +145,13 @@ function hienThiDanhSachPhong(danhSach) {
         });
 
         // Chuyển sang trang sau
-        nutSau.addEventListener("click", function() {
+        nutSau.addEventListener("click", function () {
             if (trangHienTai < tongSoTrang) {
                 trangHienTai++;
                 hienThiDanhSachPhong(danhSachPhongHienTai);
             }
         });
-            }
+    }
 
     // Nếu trang hiện tại lớn hơn tổng số trang thì quay về trang cuối
     if (trangHienTai > tongSoTrang) {
@@ -132,20 +167,20 @@ function hienThiDanhSachPhong(danhSach) {
     // Tính vị trí bắt đầu của danh sách phòng trên trang hiện tại
     const viTriBatDau = (trangHienTai - 1) * soPhongMoiTrang;
 
-    // Lấy tối đa 6 phòng của trang hiện tại
+    // Lấy tối đa 8 phòng của trang hiện tại
     const danhSachHienThi = danhSach.slice(
         viTriBatDau,
         viTriBatDau + soPhongMoiTrang
     );
 
     // Duyệt qua từng phòng trong mảng
-    danhSachHienThi.forEach(function(phong) { //forEach: đại diện cho 1 phòng cụ thể
+    danhSachHienThi.forEach(function (phong) { //forEach: đại diện cho 1 phòng cụ thể
 
         // Tạo một thẻ div để chứa từng phòng
         const theChuaPhong = document.createElement("div");
 
-        // Thêm các class Bootstrap
-        theChuaPhong.className = "col-12 col-md-6 col-lg-4 mb-4";
+        // Khung chứa thẻ phòng và nút yêu thích
+        theChuaPhong.className = "card-wrap";
 
         // Tạo nội dung HTML cho thẻ phòng
         theChuaPhong.innerHTML = `
@@ -184,20 +219,22 @@ function hienThiDanhSachPhong(danhSach) {
     hienThiNutPhanTrang();
 }
 
-//CHỨC NANG TÌM KIẾM PHÒNG
+// CHỨC NĂNG TÌM KIẾM PHÒNG
+function timKiemPhong(tuKhoa) {
 
-function timKiemPhong() {
+    // Nếu không được truyền từ khóa thì lấy từ ô tìm kiếm trang tìm phòng
+    if (tuKhoa === undefined) {
+        tuKhoa = document.getElementById("o-tim-kiem").value;
+    }
 
-    // Lấy từ khóa người dùng nhập
-    const tuKhoa = document.getElementById("o-tim-kiem")
-        .value.toLowerCase().trim(); // toLowerCase(): chuyển tất cả ký tự thành chữ thường, trim(): loại bỏ khoảng trắng đầu và cuối chuỗi
+    tuKhoa = tuKhoa.toLowerCase().trim();
 
     // Lọc danh sách phòng theo từ khóa
-    const ketQuaTimKiem = danhSachPhong.filter(function(phong) {
+    const ketQuaTimKiem = danhSachPhong.filter(function (phong) {
 
         // Ghép các thông tin cần tìm kiếm thành một chuỗi
         const thongTinPhong = `
-            ${phong.name}  
+            ${phong.name}
             ${phong.description}
             ${phong.address.zone}
             ${phong.address.detail}
@@ -207,8 +244,11 @@ function timKiemPhong() {
         return thongTinPhong.includes(tuKhoa);
     });
 
+    // Quay về trang đầu khi tìm kiếm
+    trangHienTai = 1;
+
     // Hiển thị kết quả tìm kiếm
-    hienThiDanhSachPhong(ketQuaTimKiem);
+    hienThiDanhSachPhong(sapXepDanhSach(ketQuaTimKiem));
 }
 
 // Hoạt động khi người dùng nhấn nút tìm kiếm hoặc nhấn enter
@@ -217,11 +257,14 @@ const nutTimKiem = document.getElementById("btn-tim-kiem");
 const oTimKiem = document.getElementById("o-tim-kiem");
 
 // Khi nhấn nút Tìm kiếm
-nutTimKiem.addEventListener("click", timKiemPhong);
+nutTimKiem.addEventListener("click", function () {
+    timKiemPhong();
+});
 
 // Khi nhấn Enter trong ô tìm kiếm
-oTimKiem.addEventListener("keydown", function(event) {
+oTimKiem.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
+        event.preventDefault();
         timKiemPhong();
     }
 });
@@ -243,7 +286,7 @@ function chuanHoaKhuVuc(tenKhuVuc) {
 
 const nutLoc = document.querySelector(".nut-loc");
 
-nutLoc.addEventListener("click", function() {
+nutLoc.addEventListener("click", function () {
 
     // 1. LẤY KHU VỰC ĐƯỢC CHỌN
     const danhSachKhuVuc = Array.from(
@@ -270,7 +313,7 @@ nutLoc.addEventListener("click", function() {
 
 
     // 5. LỌC PHÒNG THEO CẢ 4 ĐIỀU KIỆN
-    const ketQuaLoc = danhSachPhong.filter(function(phong) {
+    const ketQuaLoc = danhSachPhong.filter(function (phong) {
 
         // Kiểm tra khu vực
         const khuVucPhong = chuanHoaKhuVuc(phong.address.zone);
@@ -281,7 +324,7 @@ nutLoc.addEventListener("click", function() {
 
         // Kiểm tra giá
         const dungGia = danhSachMucGia.length === 0 ||
-            danhSachMucGia.some(function(mucGia) {
+            danhSachMucGia.some(function (mucGia) {
 
                 if (mucGia === "duoi-2m") {
                     return phong.price < 2000000;
@@ -303,7 +346,7 @@ nutLoc.addEventListener("click", function() {
 
         // Kiểm tra diện tích
         const dungDienTich = danhSachDienTich.length === 0 ||
-            danhSachDienTich.some(function(mucDienTich) {
+            danhSachDienTich.some(function (mucDienTich) {
 
                 if (mucDienTich === "duoi-20") {
                     return phong.area < 20;
@@ -328,15 +371,15 @@ nutLoc.addEventListener("click", function() {
         const tienIchPhong = phong.amenities || [];
 
         // Chuẩn hóa tiện ích được chọn từ HTML
-        const tienIchDuocChon = danhSachTienIch.map(function(tienIch) {
+        const tienIchDuocChon = danhSachTienIch.map(function (tienIch) {
             return tienIch.replace(/-/g, "");
         });
 
         // Kiểm tra phòng có đủ tiện ích được chọn không
         const dungTienIch = tienIchDuocChon.length === 0 ||
-            tienIchDuocChon.every(function(tienIch) {
+            tienIchDuocChon.every(function (tienIch) {
                 return tienIchPhong.includes(tienIch);
-            });    
+            });
 
         // Phòng phải thỏa mãn tất cả điều kiện
         return dungKhuVuc && dungGia && dungDienTich && dungTienIch;
@@ -344,79 +387,83 @@ nutLoc.addEventListener("click", function() {
 
 
     // 6. HIỂN THỊ KẾT QUẢ
-    hienThiDanhSachPhong(ketQuaLoc);
+    trangHienTai = 1;
+    hienThiDanhSachPhong(sapXepDanhSach(ketQuaLoc));
 });
 
-
+// CHỨC NĂNG ĐẶT LẠI
 const nutDatLai = document.querySelector(".nut-dat-lai");
 
-nutDatLai.addEventListener("click", function() {
+nutDatLai.addEventListener("click", function () {
 
     // Lấy tất cả checkbox trong bộ lọc
     const cacCheckbox = document.querySelectorAll(
-        'input[name="khu-vuc"], input[name="gia"], input[name="dien-tich"], input[name="tien-ich"]'
+        '.bo-loc input[type="checkbox"]'
     );
 
     // Bỏ tích tất cả checkbox
-    cacCheckbox.forEach(function(checkbox) {
+    cacCheckbox.forEach(function (checkbox) {
         checkbox.checked = false;
     });
 
-    // Hiển thị lại toàn bộ danh sách phòng
+    // Xóa từ khóa tìm kiếm
+    oTimKiem.value = "";
+
+    // Đặt lại lựa chọn sắp xếp
+    document.getElementById("chon-sap-xep").value = "";
+
+    // Quay về trang đầu
+    trangHienTai = 1;
+
+    // Hiển thị lại toàn bộ phòng
     hienThiDanhSachPhong(danhSachPhong);
 });
+// CHỨC NĂNG SẮP XẾP
 
-//CHỨC NĂNG SẮP XẾP
+// Lấy ô lựa chọn sắp xếp
+const chonSapXep = document.getElementById("chon-sap-xep");
 
+// Hàm sắp xếp danh sách phòng
+function sapXepDanhSach(danhSach) {
 
-let luaChonSapXepTruoc = null;
+    // Sao chép mảng để không thay đổi dữ liệu gốc
+    const ketQua = [...danhSach];
 
-// Xử lý khi người dùng chọn hoặc bỏ chọn sắp xếp
-const cacLuaChonSapXep = document.querySelectorAll(
-    'input[name="sap-xep"]'
-);
+    // Lấy giá trị đang được chọn
+    const luaChon = chonSapXep.value;
 
-cacLuaChonSapXep.forEach(function(radio) {
+    // Giá tăng dần
+    if (luaChon === "gia-tang-dan") {
+        ketQua.sort((a, b) => a.price - b.price);
+    }
 
-    radio.addEventListener("click", function() {
+    // Giá giảm dần
+    else if (luaChon === "gia-giam-dan") {
+        ketQua.sort((a, b) => b.price - a.price);
+    }
 
-        // Nếu nhấn lại lựa chọn đang được chọn
-        if (luaChonSapXepTruoc === radio.value) {
+    // Diện tích tăng dần
+    else if (luaChon === "dien-tich-tang-dan") {
+        ketQua.sort((a, b) => a.area - b.area);
+    }
 
-            radio.checked = false;
-            luaChonSapXepTruoc = null;
+    // Diện tích giảm dần
+    else if (luaChon === "dien-tich-giam-dan") {
+        ketQua.sort((a, b) => b.area - a.area);
+    }
 
-            // Hiển thị lại danh sách theo thứ tự ban đầu
-            hienThiDanhSachPhong(danhSachPhongHienTai);
+    return ketQua;
+}
 
-        } else {
+// Khi người dùng thay đổi lựa chọn sắp xếp
+chonSapXep.addEventListener("change", function () {
 
-            luaChonSapXepTruoc = radio.value;
+    trangHienTai = 1;
 
-            // Lấy danh sách đang hiển thị
-            const ketQua = [...danhSachPhongHienTai];
-
-            // Sắp xếp theo lựa chọn
-            if (radio.value === "gia-tang-dan") {
-                ketQua.sort((a, b) => a.price - b.price);
-            }
-
-            else if (radio.value === "gia-giam-dan") {
-                ketQua.sort((a, b) => b.price - a.price);
-            }
-
-            else if (radio.value === "dien-tich-tang-dan") {
-                ketQua.sort((a, b) => a.area - b.area);
-            }
-
-            else if (radio.value === "dien-tich-giam-dan") {
-                ketQua.sort((a, b) => b.area - a.area);
-            }
-
-            // Hiển thị danh sách sau khi sắp xếp
-            hienThiDanhSachPhong(ketQua);
-        }
-    });
+    // Sắp xếp và hiển thị danh sách hiện tại
+    hienThiDanhSachPhong(
+        sapXepDanhSach(danhSachPhongHienTai)
+    );
 });
 
 // HIỂN THỊ BẢN ĐỒ
@@ -453,7 +500,7 @@ const nutViTri = document.getElementById("btn-vi-tri");
 if (nutViTri) {
 
     // Lắng nghe sự kiện khi người dùng nhấn nút
-    nutViTri.addEventListener("click", function() {
+    nutViTri.addEventListener("click", function () {
 
         // Kiểm tra trình duyệt có hỗ trợ lấy vị trí không
         if (navigator.geolocation) {
@@ -462,7 +509,7 @@ if (nutViTri) {
             navigator.geolocation.getCurrentPosition(
 
                 // Nếu lấy vị trí thành công
-                function(position) {
+                function (position) {
 
                     // Lấy vĩ độ
                     const latitude = position.coords.latitude;
@@ -470,8 +517,13 @@ if (nutViTri) {
                     // Lấy kinh độ
                     const longitude = position.coords.longitude;
 
-                    // Đưa bản đồ đến vị trí hiện tại của người dùng
-                    map.setView([latitude, longitude], 15);
+                    // Cập nhật kích thước bản đồ
+                    map.invalidateSize();
+
+                    // Đưa vị trí hiện tại về trung tâm bản đồ
+                    map.setView([latitude, longitude], 15, {
+                        animate: false
+                    });
 
                     // Kiểm tra dấu ghim đã tồn tại chưa
                     if (markerViTriNguoiDung === null) {
@@ -479,7 +531,9 @@ if (nutViTri) {
                         // Nếu chưa có thì tạo dấu ghim mới
                         markerViTriNguoiDung = L.marker([latitude, longitude])
                             .addTo(map)
-                            .bindPopup("Vị trí hiện tại của bạn");
+                            .bindPopup("Vị trí hiện tại của bạn", {
+                                autoPan: false // Không dịch chuyển bản đồ khi mở Popup
+                            });
 
                     } else {
 
@@ -494,7 +548,7 @@ if (nutViTri) {
                 },
 
                 // Nếu không lấy được vị trí
-                function(error) {
+                function (error) {
                     console.error("Không thể lấy vị trí:", error);
                     alert("Không thể lấy vị trí hiện tại. Hãy cấp quyền truy cập vị trí cho trình duyệt.");
                 },
@@ -522,7 +576,7 @@ function hienThiViTriPhong() {
     lopDanhDauPhong.clearLayers();
 
     // Duyệt qua danh sách phòng
-    danhSachPhong.forEach(function(phong) {
+    danhSachPhong.forEach(function (phong) {
 
         // Lấy tọa độ phòng
         const latitude = phong.location.latitude;
@@ -544,8 +598,8 @@ function hienThiViTriPhong() {
         L.marker([latitude, longitude], {
             icon: bieuTuong
         })
-        .addTo(lopDanhDauPhong)
-        .bindPopup(`
+            .addTo(lopDanhDauPhong)
+            .bindPopup(`
             <div>
                 <b>${phong.name}</b><br>
                 Giá: ${phong.price.toLocaleString("vi-VN")} VNĐ/tháng

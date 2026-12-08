@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Homestar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
     <link rel="stylesheet" href="../assets/css/main.css" />
     <link rel="stylesheet" href="../assets/css/product_detail.css" />
 </head>
@@ -17,15 +18,27 @@
                     alt="Logo Homestar" />
             </a>
         </div>
-        <!-- Menu -->
+
+        <button class="nav-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
         <nav class="site-nav">
             <ul>
                 <li><a href="../index.html">Trang chủ</a></li>
                 <li><a href="products.html">Tìm phòng</a></li>
                 <li><a href="blogs.html">Tin tức</a></li>
                 <li><a href="calculator.html">Tính chi phí</a></li>
-                <li><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
-                <li><a href="register.html" class="btn">Đăng ký</a></li>
+                <!-- chưa đăng nhập -->
+                <li class="guest"><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
+                <li class="guest"><a href="register.html" class="btn">Đăng ký</a></li>
+                <!-- đã đăng nhập -->
+                <li class="user">
+                    <a href="account_landlord.html" class="account-link">
+                        <i class="fa-regular fa-circle-user"></i>
+                        <span>Tài khoản</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -54,6 +67,22 @@
                     <button class="gallery-arrow gallery-next" type="button"
                         aria-label="Ảnh tiếp theo">&#10095;</button>
                 </div>
+            </div>
+            <!-- LIGHTBOX XEM FULL ẢNH & VIDEO -->
+            <div class="media-lightbox" id="mediaLightbox">
+                <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Đóng">&times;</button>
+
+                <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+
+                <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev"
+                    aria-label="Trước">&#10094;</button>
+
+                <div class="lightbox-content" id="lightboxContent">
+                    <!-- JS sẽ tự đổ thẻ <img> hoặc <video> vào đây -->
+                </div>
+
+                <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext"
+                    aria-label="Sau">&#10095;</button>
             </div>
             <!-- Đảm bảo thẻ này có mặt và đúng chính tả id="galleryThumbnails" -->
             <div class="gallery-thumbnails" id="galleryThumbnails"></div>
@@ -142,26 +171,30 @@
                 <section class="room-card">
                     <h2>Vị trí và bản đồ</h2>
 
-                    <!-- Thêm id cho mô tả địa chỉ map -->
-                    <p class="map-description" id="map-address-text">
-                        Địa chỉ: 185 Đường Phạm Văn Đồng, Phường Xuân Đỉnh, Hà Nội
-                    </p>
+                    <!-- VỊ TRÍ -->
+                    <section class="room-card">
+                        <h2>Vị trí và bản đồ</h2>
 
-                    <div class="room-map" id="room-map-container">
-                        <iframe id="map-iframe"
-                            src="https://maps.google.com/maps?q=185%20Pham%20Van%20Dong%2C%20Ha%20Noi&output=embed"
-                            width="100%" height="350" style="border: 0;" loading="lazy" allowfullscreen
-                            referrerpolicy="no-referrer-when-downgrade" title="Bản đồ vị trí phòng trọ">
-                        </iframe>
-                    </div>
+                        <!-- Thêm id cho mô tả địa chỉ map -->
+                        <p class="map-description" id="map-address-text">
+                            Địa chỉ: 185 Đường Phạm Văn Đồng, Phường Xuân Đỉnh, Hà Nội
+                        </p>
 
-                    <!-- Thêm id="map-direction-link" -->
-                    <a class="map-link" id="map-direction-link"
-                        href="https://www.google.com/maps/search/?api=1&query=185+Pham+Van+Dong%2C+Ha+Noi"
-                        target="_blank" rel="noopener noreferrer">
-                        Xem đường đi trên Google Maps ↗
-                    </a>
-                </section>
+                        <div class="room-map" id="room-map-container">
+                            <iframe id="map-iframe"
+                                src="https://maps.google.com/maps?q=185%20Pham%20Van%20Dong%2C%20Ha%20Noi&output=embed"
+                                width="100%" height="350" style="border: 0;" loading="lazy" allowfullscreen
+                                referrerpolicy="no-referrer-when-downgrade" title="Bản đồ vị trí phòng trọ">
+                            </iframe>
+                        </div>
+
+                        <!-- Thêm id="map-direction-link" -->
+                        <a class="map-link" id="map-direction-link"
+                            href="https://www.google.com/maps/search/?api=1&query=185+Pham+Van+Dong%2C+Ha+Noi"
+                            target="_blank" rel="noopener noreferrer">
+                            Xem đường đi trên Google Maps ↗
+                        </a>
+                    </section>
 
             </div>
 
@@ -192,7 +225,12 @@
                         thông tin trước khi đặt cọc.
                     </p>
                 </section>
-
+                <section class="room-card similar-rooms-card">
+                    <h2>Phòng tương tự</h2>
+                    <div class="similar-rooms-list" id="similarRoomsList">
+                        <!-- JS sẽ tự đổ danh sách phòng vào đây -->
+                    </div>
+                </section>
             </aside>
 
         </div>
@@ -301,9 +339,69 @@
             </form>
         </div>
     </div>
-    <script src="../assets/js/auth.js"></script>
-    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/main.js" defer></script>
     <script src="../assets/js/product_detail.js"></script>
+</body>
+
+</html>
+
+<form id="bookingForm" class="booking-form">
+    <!-- Khối thông tin tự động điền từ trang chi tiết -->
+    <div class="booking-auto-info">
+        <h4>Thông tin phòng & Chủ trọ</h4>
+        <div class="auto-info-grid">
+            <div class="form-group">
+                <label>Mã phòng</label>
+                <input type="text" id="booking-room-id" readonly>
+            </div>
+            <div class="form-group">
+                <label>Chủ trọ</label>
+                <input type="text" id="booking-owner-name" readonly>
+            </div>
+            <div class="form-group full-width">
+                <label>SĐT liên hệ chủ trọ</label>
+                <input type="text" id="booking-owner-phone" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- Khối thông tin người đăng ký nhập -->
+    <h4>Thông tin người đăng ký</h4>
+
+    <div class="form-group">
+        <label for="visitor-name">Họ và tên <span class="required">*</span></label>
+        <input type="text" id="visitor-name" placeholder="Nhập họ và tên của bạn" required>
+    </div>
+
+    <div class="form-group">
+        <label for="visitor-phone">Số điện thoại <span class="required">*</span></label>
+        <input type="tel" id="visitor-phone" placeholder="Nhập số điện thoại liên hệ" pattern="[0-9]{9,11}" required>
+    </div>
+
+    <div class="form-row-2">
+        <div class="form-group">
+            <label for="visit-date">Ngày muốn xem <span class="required">*</span></label>
+            <input type="date" id="visit-date" required>
+        </div>
+
+        <div class="form-group">
+            <label for="visit-time">Thời gian muốn xem <span class="required">*</span></label>
+            <input type="time" id="visit-time" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="visit-note">Ghi chú</label>
+        <textarea id="visit-note" rows="3" placeholder="Ví dụ: Mình muốn hỏi thêm về chỗ để xe, giờ giấc..."></textarea>
+    </div>
+
+    <button type="submit" class="submit-booking-btn">Đặt lịch xem phòng</button>
+</form>
+</div>
+</div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/product_detail.js"></script>
 </body>
 
 </html>
