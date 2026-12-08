@@ -37,11 +37,11 @@ if (backToTop) {
       localStorage.removeItem(CURRENT_KEY);
     }
 
-    // ⚡ THÊM DÒNG NÀY: Kiểm tra xem có đang ở trang login/register không
+    // THÊM DÒNG NÀY: Kiểm tra xem có đang ở trang login/register không
     const isAuthPage = window.location.pathname.includes("login.html") ||
       window.location.pathname.includes("register.html");
 
-    // ⚡ SỬA DÒNG NÀY: Chỉ hiển thị trạng thái đăng nhập nếu CÓ user VÀ KHÔNG PHẢI trang login/register
+    // SỬA DÒNG NÀY: Chỉ hiển thị trạng thái đăng nhập nếu CÓ user VÀ KHÔNG PHẢI trang login/register
     if (currentUser && !isAuthPage) {
       // Đã đăng nhập
       document.body.classList.add("logged-in");

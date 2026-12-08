@@ -1308,10 +1308,7 @@
         });
     }
 
-    // 3. Gọi hàm render ngay khi trang tải xong (Bạn cần gọi hàm này trong initializeLandlordDashboard và initializeTenantDashboard)
-    // Tôi sẽ hướng dẫn bạn chèn ở Bước 3 bên dưới.
-
-    // 4. Mở Popup
+    // 3. Mở Popup
     window.openAppointmentModal = function (id, role) {
         const STORAGE_KEY = `homestar_appointments_${getCurrentRole()}`;
         const savedData = readJSON(STORAGE_KEY, []);
@@ -1378,7 +1375,7 @@
         modal.classList.add("active");
     };
 
-    // 5. Xử lý Lưu thay đổi (Dành cho Người thuê)
+    // 4. Xử lý Lưu thay đổi (Dành cho Người thuê)
     const bookingForm = $("#bookingForm");
     if (bookingForm) {
         bookingForm.addEventListener("submit", function (e) {
