@@ -9,7 +9,10 @@
 
     <title>Tài khoản</title>
 
-    <link rel="stylesheet" href=" ../assets/css/account.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/account.css">
     <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 
@@ -17,7 +20,6 @@
 <body>
     <header class="site-header">
         <!-- logo -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
         <div class="site-header-logo">
             <a href="../index.html">
                 <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar" />
@@ -113,14 +115,14 @@
                         <div class="stat-card">
                             <span class="stat-icon">💗</span>
                             <p>Phòng yêu thích</p>
-                            <strong>3</strong>
+                            <strong></strong>
                         </div>
 
 
                         <div class="stat-card">
                             <span class="stat-icon">📅</span>
                             <p>Lịch hẹn</p>
-                            <strong>3</strong>
+                            <strong></strong>
                         </div>
 
                     </div>
@@ -137,49 +139,8 @@
                             </a>
                         </div>
 
-                        <div class="room-list">
-                            <a href="product_detail.html?id=ROOM003" class="room-card-link">
-                                <article class="room-card">
-                                    <div class="room-image">
-                                        <img src="../assets/images/rooms/room3/room3_1.jpg" alt="ảnh phòng 3_1">
-                                    </div>
-                                    <div class="room-info">
-                                        <h3>Phòng trọ giá rẻ cho sinh viên</h3>
-                                        <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
-                                        <p>Giá: <b>1 800 000 VNĐ/tháng</b> Diện tích: <b>18m²</b></p>
-                                        <button onclick="event.preventDefault()">Bỏ yêu thích</button>
-                                    </div>
-                                </article>
-                            </a>
+                        <div class="room-list" id="tenantFavoriteList">
 
-                            <a href="product_detail.html?id=ROOM004" class="room-card-link">
-                                <article class="room-card">
-                                    <div class="room-image">
-                                        <img src="../assets/images/rooms/room4/room4_1.jpg" alt="ảnh phòng 4_1">
-                                    </div>
-
-                                    <div class="room-info">
-                                        <h3>Phòng trọ hiện đại, nội thất mới 100%</h3>
-                                        <p>Địa chỉ: Số 15, ngõ 123, Đường Trần Hưng Đạo, Hà Nội</p>
-                                        <p>Giá: <b>5 000 000 VNĐ/tháng</b> Diện tích: <b>35m²</b></p>
-                                        <button onclick="event.preventDefault()">Bỏ yêu thích</button>
-                                    </div>
-                                </article>
-                            </a>
-
-                            <a href="product_detail.html?id=ROOM005" class="room-card-link">
-                                <article class="room-card">
-                                    <div class="room-image">
-                                        <img src="../assets/images/rooms/room5/room5_1.jpg" alt="ảnh phòng 5_1">
-                                    </div>
-                                    <div class="room-info">
-                                        <h3>Phòng trọ cao cấp, view đẹp</h3>
-                                        <p>Địa chỉ: Số 20, ngõ 456, Đường Kim Mã, Hà Nội</p>
-                                        <p>Giá: <b>6 000 000 VNĐ/tháng</b> Diện tích: <b>40m²</b></p>
-                                        <button onclick="event.preventDefault()">Bỏ yêu thích</button>
-                                    </div>
-                                </article>
-                            </a>
                         </div>
                     </div>
 
@@ -198,40 +159,28 @@
                         </div>
 
                         <div class="appointment-list">
-                            <div class="appointment-card">
+                            <div class="appointment-card" data-id="1">
                                 <div>
-                                    <strong>
-                                        Thứ 6, 12/09/2026 - 09:00
-                                    </strong>
-                                    <p>
-                                        Xem phòng tại Đống Đa
-                                    </p>
+                                    <strong>Thứ 6, 12/12/2026 - 09:00</strong>
+                                    <p>Nguyễn Thảo</p>
+                                    <span>Xem phòng tại Đống Đa</span>
                                 </div>
-
-
-                                <button>
-                                    Chi tiết
-                                </button>
+                                <div class="appointment-actions">
+                                    <span class="status upcoming">Sắp diễn ra</span>
+                                </div>
                             </div>
 
 
-                            <div class="appointment-card">
+                            <div class="appointment-card" data-id="2">
                                 <div>
-                                    <strong>
-                                        Thứ 3, 15/09/2026 - 14:00
-                                    </strong>
-                                    <p>
-                                        Xem phòng tại Cầu Giấy
-                                    </p>
+                                    <strong>Thứ 4, 16/12/2026 - 09:00</strong>
+                                    <p>Nguyễn Thảo</p>
+                                    <span>Xem phòng tại Nam Từ Liêm</span>
                                 </div>
-
-
-                                <button>
-                                    Chi tiết
-                                </button>
+                                <div class="appointment-actions">
+                                    <span class="status upcoming">Sắp diễn ra</span>
+                                </div>
                             </div>
-
-
                         </div>
                     </div>
                 </section>
@@ -244,147 +193,44 @@
                     </div>
 
 
-                    <div class="room-list">
-                        <a href="product_detail.html?id=ROOM003" class="room-card-link">
-                            <article class="room-card">
-                                <div class="room-image">
-                                    <img src="../assets/images/rooms/room3/room3_1.jpg" alt="ảnh phòng 3_1">
-                                </div>
+                    <div class="room-list" id="tenantFavoriteOverview">
 
-                                <div class="room-info">
-                                    <h3>Phòng trọ giá rẻ cho sinh viên</h3>
-                                    <p>Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội</p>
-                                    <p>Giá: <b>1 800 000 VNĐ/tháng</b> Diện tích: <b>18m²</b></p>
-
-                                    <button>
-                                        Bỏ yêu thích
-                                    </button>
-                                </div>
-                            </article>
-                        </a>
-
-                        <a href="product_detail.html?id=ROOM004" class="room-card-link">
-                            <article class="room-card">
-                                <div class="room-image">
-                                    <img src="../assets/images/rooms/room4/room4_1.jpg" alt="ảnh phòng 4_1">
-                                </div>
-
-                                <div class="room-info">
-                                    <h3>Phòng trọ hiện đại, nội thất mới 100%</h3>
-                                    <p>Địa chỉ: Số 15, ngõ 123, Đường Trần Hưng Đạo, Hà Nội</p>
-                                    <p>Giá: <b>5 000 000 VNĐ/tháng</b> Diện tích: <b>35m²</b></p>
-
-                                    <button>
-                                        Bỏ yêu thích
-                                    </button>
-                                </div>
-                            </article>
-                        </a>
-
-                        <a href="product_detail.html?id=ROOM005" class="room-card-link">
-                            <article class="room-card">
-                                <div class="room-image">
-                                    <img src="../assets/images/rooms/room5/room5_1.jpg" alt="ảnh phòng 5_1">
-                                </div>
-
-                                <div class="room-info">
-                                    <h3>Phòng trọ cao cấp, view đẹp</h3>
-                                    <p>Địa chỉ: Số 20, ngõ 456, Đường Kim Mã, Hà Nội</p>
-                                    <p>Giá: <b>6 000 000 VNĐ/tháng</b> Diện tích: <b>40m²</b></p>
-
-                                    <button>
-                                        Bỏ yêu thích
-                                    </button>
-                                </div>
-                            </article>
-                        </a>
                     </div>
                 </section>
 
                 <!-- 3.Lịch hẹn -->
-
 
                 <section id="tenant-appointments" class="account-section">
                     <div class="page-title">
                         <h1>Lịch hẹn</h1>
                     </div>
 
-
                     <div class="appointment-list">
-                        <div class="appointment-card">
+                        <div class="appointment-card" data-id="1">
                             <div>
-                                <strong>
-                                    Thứ 6, 12/09/2026 - 09:00
-                                </strong>
-                                <p>
-                                    Phòng trọ full nội thất
-                                </p>
-                                <span>
-                                    Cầu Giấy, Hà Nội
-                                </span>
+                                <strong>Thứ 6, 12/12/2026 - 09:00</strong>
+                                <p>Nguyễn Thảo</p>
+                                <span>Xem phòng tại Đống Đa</span>
                             </div>
-
-
                             <div class="appointment-actions">
-                                <span class="status upcoming">
-                                    Sắp diễn ra
-                                </span>
-
-
-                                <button>
-                                    Chi tiết
-                                </button>
+                                <span class="status upcoming">Sắp diễn ra</span>
+                                <button class="btn-action btn-edit"
+                                    onclick="openAppointmentModal(1, 'tenant')">Sửa</button>
+                                <button class="btn-action btn-delete" onclick="confirmDeleteAppointment(1)">Xóa</button>
                             </div>
                         </div>
 
-                        <div class="appointment-card">
+                        <div class="appointment-card" data-id="2">
                             <div>
-                                <strong>
-                                    Thứ 3, 15/09/2026 - 14:00
-                                </strong>
-                                <p>
-                                    Phòng gần HV Ngân hàng
-                                </p>
-                                <span>
-                                    Đống Đa, Hà Nội
-                                </span>
+                                <strong>Thứ 4, 16/12/2026 - 09:00</strong>
+                                <p>Nguyễn Thảo</p>
+                                <span>Xem phòng tại Nam Từ Liêm</span>
                             </div>
-
-
                             <div class="appointment-actions">
-                                <span class="status upcoming">
-                                    Sắp diễn ra
-                                </span>
-
-
-                                <button>
-                                    Chi tiết
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="appointment-card">
-                            <div>
-                                <strong>
-                                    Thứ 7, 05/09/2026 - 10:00
-                                </strong>
-                                <p>
-                                    Phòng trọ mới xây
-                                </p>
-                                <span>
-                                    Thanh Xuân, Hà Nội
-                                </span>
-                            </div>
-
-                            <div class="appointment-actions">
-                                <span class="status completed">
-                                    Đã hoàn thành
-                                </span>
-
-                                <button>
-                                    Xem lại
-                                </button>
-
+                                <span class="status upcoming">Sắp diễn ra</span>
+                                <button class="btn-action btn-edit"
+                                    onclick="openAppointmentModal(2, 'tenant')">Sửa</button>
+                                <button class="btn-action btn-delete" onclick="confirmDeleteAppointment(2)">Xóa</button>
                             </div>
                         </div>
                     </div>
@@ -494,7 +340,72 @@
             <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
+    <!-- MODAL ĐẶT LỊCH XEM PHÒNG -->
+    <div class="booking-modal-overlay" id="bookingModal">
+        <div class="booking-modal">
+            <div class="booking-modal-header">
+                <h3>Đặt lịch xem phòng</h3>
+                <button type="button" class="close-modal-btn" id="closeBookingBtn" aria-label="Đóng">&times;</button>
+            </div>
 
+            <form id="bookingForm" class="booking-form">
+                <!-- Khối thông tin tự động điền từ trang chi tiết -->
+                <div class="booking-auto-info">
+                    <h4>Thông tin phòng & Chủ trọ</h4>
+                    <div class="auto-info-grid">
+                        <div class="form-group">
+                            <label>Mã phòng</label>
+                            <input type="text" id="booking-room-id" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Chủ trọ</label>
+                            <input type="text" id="booking-owner-name" readonly>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>SĐT liên hệ chủ trọ</label>
+                            <input type="text" id="booking-owner-phone" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khối thông tin người đăng ký nhập -->
+                <h4>Thông tin người đăng ký</h4>
+
+                <div class="form-group">
+                    <label for="visitor-name">Họ và tên <span class="required">*</span></label>
+                    <input type="text" id="visitor-name" placeholder="Nhập họ và tên của bạn" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="visitor-phone">Số điện thoại <span class="required">*</span></label>
+                    <input type="tel" id="visitor-phone" placeholder="Nhập số điện thoại liên hệ" pattern="[0-9]{9,11}"
+                        required>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="visit-date">Ngày muốn xem <span class="required">*</span></label>
+                        <input type="date" id="visit-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visit-time">Thời gian muốn xem <span class="required">*</span></label>
+                        <input type="time" id="visit-time" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="visit-note">Ghi chú</label>
+                    <textarea id="visit-note" rows="3"
+                        placeholder="Ví dụ: Mình muốn hỏi thêm về chỗ để xe, giờ giấc..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-booking-btn">Đặt lịch xem phòng</button>
+            </form>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
 
     <script src="../assets/js/account.js"></script>
     <script src="../assets/js/auth.js"></script>

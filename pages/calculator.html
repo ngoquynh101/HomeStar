@@ -62,14 +62,14 @@
                     <p>Chọn từ 2 đến 6 phòng để so sánh</p>
                 </div>
 
-                <!-- Để trống, JS sẽ tự đổ dữ liệu vào -->
-                <div id="favoriteRoomList" class="favorite-room-list"></div>
+                <div class="favorite-room-scroll-wrapper">
+                    <div id="favoriteRoomList" class="favorite-room-list"></div>
+                </div>
 
                 <div id="selectedCount" class="selected-count">
                     <p>Đã chọn: 0/6 phòng</p>
                 </div>
             </section>
-
 
             <!-- THÔNG TIN TÍNH CHI PHÍ -->
             <section class="calculator-column input-column">
@@ -98,8 +98,6 @@
                 <button type="button" id="calculateBtn" class="calculate-btn">
                     Tính chi phí
                 </button>
-
-
             </section>
 
 
@@ -115,11 +113,12 @@
                 <!-- Để trống, JS sẽ tự đổ dữ liệu vào -->
                 <div id="resultCards" class="result-cards"></div>
             </section>
+        </div>
 
-            <div class="result-note">
-                Lưu ý: Kết quả chỉ mang tính chất tham khảo. Chi phí thực tế
-                có thể thay đổi tùy theo mức sử dụng và quy định của từng phòng.
-            </div>
+        <div class="result-note">
+            Lưu ý: Kết quả chỉ mang tính chất tham khảo. Chi phí thực tế
+            có thể thay đổi tùy theo mức sử dụng và quy định của từng phòng.
+        </div>
 
         </div>
     </main>
@@ -158,6 +157,7 @@
             <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
+    <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
 
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/main.js"></script>

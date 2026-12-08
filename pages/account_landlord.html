@@ -133,7 +133,7 @@
                                 Tổng phòng
                             </p>
                             <strong>
-                                5
+
                             </strong>
                         </div>
 
@@ -145,7 +145,7 @@
                                 Đang trống
                             </p>
                             <strong>
-                                4
+
                             </strong>
                         </div>
                     </div>
@@ -191,24 +191,18 @@
                         <div class="appointment-list">
                             <div class="appointment-card">
                                 <div>
-                                    <strong>
-                                        Thứ 6, 12/09/2026 - 09:00
-                                    </strong>
-                                    <p>
-                                        Nguyễn Văn D - Xem phòng 301
-                                    </p>
+                                    <strong>Thứ 6, 12/12/2026 - 09:00</strong>
+                                    <p>Nguyễn Thảo</p>
+                                    <span>Xem phòng tại Đống Đa</span>
                                 </div>
                             </div>
 
 
                             <div class="appointment-card">
                                 <div>
-                                    <strong>
-                                        Thứ 3, 15/09/2026 - 14:00
-                                    </strong>
-                                    <p>
-                                        Trần Thị E - Xem phòng 202
-                                    </p>
+                                    <strong>Thứ 3, 15/12/2026 - 10:00</strong>
+                                    <p>Đỗ Dung</p>
+                                    <span>Xem phòng tại Tây Hồ</span>
                                 </div>
                             </div>
                         </div>
@@ -242,14 +236,7 @@
 
                     <!-- Danh sách phòng -->
                     <div class="management-list" id="managementRoomList">
-                        <div class="management-room">
-                            <div class="management-actions">
 
-                                <button onclick="openEditRoom('${room.id}')">Sửa</button>
-
-                                <button onclick="confirmDelete('${room.id}')">Xóa</button>
-                            </div>
-                        </div>
                     </div>
                 </section>
 
@@ -266,58 +253,31 @@
 
 
                     <div class="appointment-list">
-                        <div class="appointment-card">
+                        <div class="appointment-card" data-id="1">
                             <div>
-                                <strong>
-                                    Thứ 6, 12/09/2026 - 09:00
-                                </strong>
-                                <p>
-                                    Nguyễn Văn D
-                                </p>
-                                <span>
-                                    Xem phòng 301 - Cầu Giấy
-                                </span>
+                                <strong>Thứ 6, 12/12/2026 - 09:00</strong>
+                                <p>Nguyễn Thảo</p>
+                                <span>Xem phòng tại Đống Đa</span>
                             </div>
-
-
                             <div class="appointment-actions">
                                 <span class="status upcoming">Sắp diễn ra</span>
-
-                                <button class="btn-action btn-edit" onclick="editAppointment(1)">
-                                    Sửa
-                                </button>
-
-                                <button class="btn-action btn-delete" onclick="confirmDeleteAppointment(1)">
-                                    Xóa
-                                </button>
+                                <button class="btn-action btn-edit" onclick="openAppointmentModal(1, 'landlord')">Chi
+                                    tiết</button>
+                                <button class="btn-action btn-delete" onclick="confirmDeleteAppointment(1)">Xóa</button>
                             </div>
                         </div>
 
-
-                        <div class="appointment-card">
+                        <div class="appointment-card" data-id="2">
                             <div>
-                                <strong>
-                                    Thứ 3, 15/09/2026 - 14:00
-                                </strong>
-                                <p>
-                                    Trần Thị E
-                                </p>
-                                <span>
-                                    Xem phòng 202 - Đống Đa
-                                </span>
+                                <strong>Thứ 3, 15/12/2026 - 10:00</strong>
+                                <p>Đỗ Dung</p>
+                                <span>Xem phòng tại Tây Hồ</span>
                             </div>
-
-
                             <div class="appointment-actions">
                                 <span class="status upcoming">Sắp diễn ra</span>
-
-                                <button class="btn-action btn-edit" onclick="editAppointment(1)">
-                                    Sửa
-                                </button>
-
-                                <button class="btn-action btn-delete" onclick="confirmDeleteAppointment(1)">
-                                    Xóa
-                                </button>
+                                <button class="btn-action btn-edit" onclick="openAppointmentModal(2, 'landlord')">Chi
+                                    tiết</button>
+                                <button class="btn-action btn-delete" onclick="confirmDeleteAppointment(2)">Xóa</button>
                             </div>
                         </div>
                     </div>
@@ -531,7 +491,7 @@
                                 <label class="required-label" for="waterPrice">Giá nước</label>
                                 <div class="input-with-unit">
                                     <input type="number" id="waterPrice" name="waterPrice" min="0"
-                                        placeholder="Ví dụ: 30000" required>
+                                        placeholder="Ví dụ: 30000">
                                     <span>VNĐ/m³</span>
                                 </div>
                             </div>
@@ -540,7 +500,7 @@
                                 <label class="required-label" for="waterFixedPrice">Tiền nước</label>
                                 <div class="input-with-unit">
                                     <input type="number" id="waterFixedPrice" name="waterFixedPrice" min="0"
-                                        placeholder="Ví dụ: 100000" required>
+                                        placeholder="Ví dụ: 100000">
                                     <span>VNĐ/tháng</span>
                                 </div>
                             </div>
@@ -678,6 +638,72 @@
             <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
+    <!-- MODAL ĐẶT LỊCH XEM PHÒNG -->
+    <div class="booking-modal-overlay" id="bookingModal">
+        <div class="booking-modal">
+            <div class="booking-modal-header">
+                <h3>Đặt lịch xem phòng</h3>
+                <button type="button" class="close-modal-btn" id="closeBookingBtn" aria-label="Đóng">&times;</button>
+            </div>
+
+            <form id="bookingForm" class="booking-form">
+                <!-- Khối thông tin tự động điền từ trang chi tiết -->
+                <div class="booking-auto-info">
+                    <h4>Thông tin phòng & Chủ trọ</h4>
+                    <div class="auto-info-grid">
+                        <div class="form-group">
+                            <label>Mã phòng</label>
+                            <input type="text" id="booking-room-id" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Chủ trọ</label>
+                            <input type="text" id="booking-owner-name" readonly>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>SĐT liên hệ chủ trọ</label>
+                            <input type="text" id="booking-owner-phone" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khối thông tin người đăng ký nhập -->
+                <h4>Thông tin người đăng ký</h4>
+
+                <div class="form-group">
+                    <label for="visitor-name">Họ và tên <span class="required">*</span></label>
+                    <input type="text" id="visitor-name" placeholder="Nhập họ và tên của bạn" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="visitor-phone">Số điện thoại <span class="required">*</span></label>
+                    <input type="tel" id="visitor-phone" placeholder="Nhập số điện thoại liên hệ" pattern="[0-9]{9,11}"
+                        required>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="visit-date">Ngày muốn xem <span class="required">*</span></label>
+                        <input type="date" id="visit-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visit-time">Thời gian muốn xem <span class="required">*</span></label>
+                        <input type="time" id="visit-time" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="visit-note">Ghi chú</label>
+                    <textarea id="visit-note" rows="3"
+                        placeholder="Ví dụ: Mình muốn hỏi thêm về chỗ để xe, giờ giấc..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-booking-btn">Đặt lịch xem phòng</button>
+            </form>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
 
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/main.js"></script>

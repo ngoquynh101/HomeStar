@@ -1,15 +1,19 @@
+
 {
   "rooms": [
     {
       "id": "ROOM001",
       "name": "Phòng studio đầy đủ nội thất gần Học viện Ngân hàng",
       "description": "Phòng khép kín, trang bị giường, tủ quần áo, điều hòa, nóng lạnh và bàn làm việc. Không gian thoáng mát, phù hợp với sinh viên và người đi làm.",
+
       "address": {
         "zone": "Đống Đa",
         "detail": "Số 10, ngõ 20, phố Tây Sơn"
       },
+
       "area": 25,
       "price": 3500000,
+
       "utilities": {
         "electricity": {
           "price": 3500,
@@ -23,12 +27,15 @@
         "internet": 100000,
         "serviceFee": 100000
       },
+
       "media": {
         "images": [
           "../assets/images/rooms/room1/room1_1.jpg",
-          "../assets/images/rooms/room1/room1_2.jpg"
+          "../assets/images/rooms/room1/room1_2.jpg",
+          "../assets/images/rooms/room1/room1_3.jpg"
         ]
       },
+
       "amenities": [
         "wifi",
         "daydunoithat",
@@ -36,16 +43,19 @@
         "baove",
         "doxe"
       ],
+
       "location": {
         "latitude": 21.014261255588657,
         "longitude": 105.82628698240467
       },
+
       "owner": {
         "ownerId": "OWNER001",
         "name": "Nguyễn Văn A",
         "phone": "0987654321",
         "email": "nguyenvana@example.com"
       },
+
       "status": {
         "isAvailable": true,
         "isFeatured": false,
@@ -53,16 +63,20 @@
         "updatedAt": "2026-11-27"
       }
     },
+
     {
       "id": "ROOM002",
       "name": "Phòng trọ tiện nghi, giá rẻ",
       "description": "Phòng trọ khép kín, đầy đủ tiện nghi, có điều hòa, nóng lạnh, gần trường học và các tiện ích.",
+
       "address": {
         "zone": "Đống Đa",
         "detail": "ngõ 25, Hồ Đắc Di, phường Kim Liên"
       },
+
       "area": 18,
       "price": 1950000,
+
       "utilities": {
         "electricity": {
           "price": 3800,
@@ -76,6 +90,7 @@
         "internet": 100000,
         "serviceFee": 150000
       },
+
       "media": {
         "images": [
           "../assets/images/rooms/room2/room2_1.jpg",
@@ -83,6 +98,7 @@
           "../assets/images/rooms/room2/room2_3.jpg"
         ]
       },
+
       "amenities": [
         "vesinhkhepkin",
         "daydunoithat",
@@ -90,16 +106,19 @@
         "thangmay",
         "doxe"
       ],
+
       "location": {
         "latitude": 21.011374363675873,
         "longitude": 105.8300764956998
       },
+
       "owner": {
         "ownerId": "OWNER002",
         "name": "Trần Thị B",
         "phone": "0912345678",
         "email": "tranthib@example.com"
       },
+
       "status": {
         "isAvailable": true,
         "isFeatured": true,
@@ -107,16 +126,20 @@
         "updatedAt": "2026-11-29"
       }
     },
+
     {
       "id": "ROOM003",
       "name": "CHO THUÊ PHÒNG TRỌ STUDIO",
       "description": "Phòng trọ khép kín, đầy đủ tiện nghi, có điều hòa, nóng lạnh, gần các trường đại học Bách - Kinh - Xây, chợ dân sinh và các tiện ích.",
+
       "address": {
         "zone": "Hai Bà Trưng",
         "detail": "Ngõ 40, phố Tạ Quang Bửu, phường Bạch Mai"
       },
+
       "area": 55,
       "price": 4000000,
+
       "utilities": {
         "electricity": {
           "price": 4000,
@@ -130,6 +153,7 @@
         "internet": 80000,
         "serviceFee": 100000
       },
+
       "media": {
         "images": [
           "../assets/images/rooms/room3/room3_1.jpg",
@@ -137,6 +161,7 @@
           "../assets/images/rooms/room3/room3_3.jpg"
         ]
       },
+
       "amenities": [
         "wifi",
         "daydunoithat",
@@ -144,16 +169,19 @@
         "vesinhkhepkin",
         "gacxep"
       ],
+
       "location": {
-        "latitude": 21.00345718360384,
+        "latitude": 21.00345718360384, 
         "longitude": 105.84624089411513
       },
+
       "owner": {
         "ownerId": "OWNER003",
         "name": "Lê Văn C",
         "phone": "0976543210",
         "email": "levanc@example.com"
       },
+
       "status": {
         "isAvailable": true,
         "isFeatured": false,
@@ -161,16 +189,20 @@
         "updatedAt": "2026-11-27"
       }
     },
+
     {
       "id": "ROOM004",
       "name": "KHAI TRƯƠNG CCMN MỚI",
       "description": "Căn hộ thiết kế hiện đại, có ban công đón ánh sáng tự nhiên, khu vực bếp riêng và nhà vệ sinh khép kín. Phù hợp với người đi làm hoặc sinh viên muốn có không gian riêng tư.",
+
       "address": {
         "zone": "Thanh Xuân",
         "detail": "Ngõ 47, phố Nhân Hòa, phường Thanh Xuân"
       },
+
       "area": 30,
       "price": 4500000,
+
       "utilities": {
         "electricity": {
           "price": 3500,
@@ -184,6 +216,7 @@
         "internet": 100000,
         "serviceFee": 100000
       },
+
       "media": {
         "images": [
           "../assets/images/rooms/room4/room4_1.jpg",
@@ -191,25 +224,30 @@
           "../assets/images/rooms/room4/room4_3.jpg"
         ]
       },
+
       "amenities": [
         "wifi",
         "daydunoithat",
         "khongchungchu",
         "vesinhkhepkin",
+        "gacxep",
         "thangmay",
         "bancong",
         "baove"
       ],
+
       "location": {
         "latitude": 21.00194476339238,
         "longitude": 105.8077554556088
       },
+
       "owner": {
         "ownerId": "OWNER004",
         "name": "Phạm Thị D",
         "phone": "0965432109",
         "email": "phamthid@example.com"
       },
+
       "status": {
         "isAvailable": true,
         "isFeatured": false,
@@ -217,16 +255,20 @@
         "updatedAt": "2026-11-30"
       }
     },
+
     {
       "id": "ROOM005",
       "name": "Chính chủ cho thuê CCMN mới xây, full nội thất, có thang máy, camera, PCCC",
       "description": "Camera, thang máy, có thiết bị PCCC, k giới hạn xe, k giới hạn người ở",
+
       "address": {
         "zone": "Cầu Giấy",
         "detail": "Ngõ 58, phố Nguyễn Khánh Toàn, phường Nghĩa Đô"
       },
+
       "area": 20,
       "price": 3500000,
+
       "utilities": {
         "electricity": {
           "price": 3500,
@@ -240,6 +282,7 @@
         "internet": 100000,
         "serviceFee": 150000
       },
+
       "media": {
         "images": [
           "../assets/images/rooms/room5/room5_1.jpg",
@@ -247,25 +290,30 @@
           "../assets/images/rooms/room5/room5_3.jpg"
         ]
       },
+
       "amenities": [
         "wifi",
         "daydunoithat",
         "khongchungchu",
         "vesinhkhepkin",
+        "gacxep",
         "thangmay",
         "bancong",
         "baove"
       ],
+
       "location": {
         "latitude": 21.036916590295373,
         "longitude": 105.80326111456311
       },
+
       "owner": {
         "ownerId": "OWNER005",
         "name": "Nguyễn Thị E",
         "phone": "0954321098",
         "email": "nguyenthiE@example.com"
       },
+
       "status": {
         "isAvailable": true,
         "isFeatured": false,
@@ -273,16 +321,20 @@
         "updatedAt": "2026-11-30"
       }
     },
+
     {
       "id": "ROOM006",
       "name": "Mini Apartment – Căn hộ nhỏ, tiện nghi đầy đủ",
       "description": "Phòng mới xây với thiết kế đơn giản, hiện đại, tường và sàn sạch sẽ. Hệ thống điện nước được bố trí thuận tiện, có cửa sổ thông gió và nhà vệ sinh khép kín. Không gian phù hợp cho nhu cầu sinh hoạt lâu dài.",
+
       "address": {
         "zone": "Đống Đa",
         "detail": "Ngõ 95, phố Chùa Bộc, phường Kim Liên"
       },
+
       "area": 25,
       "price": 6400000,
+
       "utilities": {
         "electricity": {
           "price": 4000,
@@ -296,6 +348,7 @@
         "internet": 80000,
         "serviceFee": 100000
       },
+
       "media": {
         "images": [
           "../assets/images/rooms/room6/room6_1.jpg",
@@ -305,6 +358,7 @@
           "../assets/images/rooms/room6/room6_5.jpg"
         ]
       },
+
       "amenities": [
         "wifi",
         "daydunoithat",
@@ -314,33 +368,41 @@
         "bancong",
         "baove"
       ],
+
       "location": {
-        "latitude": 21.006864138344532,
+        "latitude": 21.006864138344532, 
         "longitude": 105.82823150337639
       },
+
       "owner": {
         "ownerId": "OWNER001",
         "name": "Nguyễn Văn A",
         "phone": "0987654321",
         "email": "nguyenvana@example.com"
       },
+
       "status": {
         "isAvailable": true,
         "isFeatured": true,
         "createdAt": "2026-12-5",
         "updatedAt": "2026-12-5"
       }
+
     },
+
     {
       "id": "ROOM007",
       "name": "Căn hộ mini có nội thất cao cấp tại Tây Hồ",
       "description": "Căn hộ có thiết kế hiện đại, trang bị đầy đủ giường, tủ, điều hòa, tủ lạnh và khu vực bếp. Không gian riêng tư, có ban công và ánh sáng tự nhiên.",
+
       "address": {
         "zone": "Tây Hồ",
         "detail": "Số nhà 7,Ngõ 31, đường Xuân Diệu, phường Tây Hồ"
       },
+
       "area": 25,
       "price": 6400000,
+
       "utilities": {
         "electricity": {
           "price": 4000,
@@ -354,13 +416,14 @@
         "internet": 150000,
         "serviceFee": 100000
       },
+
       "media": {
         "images": [
           "../assets/images/rooms/room7/room7_1.jpg",
           "../assets/images/rooms/room7/room7_2.jpg",
           "../assets/images/rooms/room7/room7_3.jpg"
         ],
-        "videos": [
+          "videos": [
           "../assets/videos/rooms/room7/room7_1.mp4"
         ]
       },
@@ -374,23 +437,28 @@
         "baove",
         "doxe"
       ],
+
       "location": {
         "latitude": 21.063218134516855,
-        "longitude": 105.82872087019294
+        "longitude":  105.82872087019294
       },
+
       "owner": {
         "ownerId": "OWNER001",
         "name": "Nguyễn Văn A",
         "phone": "0987654321",
         "email": "nguyenvana@example.com"
       },
+
       "status": {
         "isAvailable": true,
         "isFeatured": true,
         "createdAt": "2026-12-5",
         "updatedAt": "2026-12-5"
       }
+
     },
+
     {
       "id": "ROOM008",
       "name": "Phòng trọ khép kín thiết kế hiện đại",
@@ -399,8 +467,10 @@
         "zone": "Nam Từ Liêm",
         "detail": "Ngõ 89, phố Lê Đức Thọ, phường Mỹ Đình"
       },
+
       "area": 101,
       "price": 8100000,
+
       "utilities": {
         "electricity": {
           "price": 4000,
@@ -414,134 +484,18 @@
         "internet": 100000,
         "serviceFee": 150000
       },
+
       "media": {
         "images": [
           "../assets/images/rooms/room8/room8_1.jpg",
           "../assets/images/rooms/room8/room8_2.jpg",
           "../assets/images/rooms/room8/room8_3.jpg"
         ],
-        "videos": [
+          "videos": [
           "../assets/videos/rooms/room8/room8_1.mp4"
         ]
       },
-      "amenities": [
-        "wifi",
-        "daydunoithat",
-        "khongchungchu",
-        "vesinhkhepkin",
-        "thangmay",
-        "bancong",
-        "baove",
-        "doxe",
-        "gacxep"
-      ],
-      "location": {
-        "latitude": 21.028936273912837,
-        "longitude": 105.76945178553274
-      },
-      "owner": {
-        "ownerId": "OWNER002",
-        "name": "Trần Thị B",
-        "phone": "0912345678",
-        "email": "tranthib@example.com"
-      },
-      "status": {
-        "isAvailable": true,
-        "isFeatured": true,
-        "createdAt": "2026-12-3",
-        "updatedAt": "2026-12-3"
-      }
-    },
-    {
-      "id": "ROOM009",
-      "name": "Căn hộ mini khép kín phong cách tối giản",
-      "description": "Căn hộ được thiết kế theo phong cách tối giản, ưu tiên sự gọn gàng và tiện dụng trong từng khu vực. Có bếp riêng, nhà vệ sinh khép kín và nội thất phục vụ nhu cầu sinh hoạt hàng ngày. Không gian được tận dụng hợp lý, tạo cảm giác rộng rãi và thoải mái.",
-      "address": {
-        "zone": "Hoàng Mai",
-        "detail": "21, Ngõ 286, đường Giáp Bát, phường Giáp Bát"
-      },
-      "area": 25,
-      "price": 6400000,
-      "utilities": {
-        "electricity": {
-          "price": 4000,
-          "unit": "kWh"
-        },
-        "water": {
-          "type": "fixed",
-          "price": 100000,
-          "unit": "month"
-        },
-        "internet": 150000,
-        "serviceFee": 100000
-      },
-      "media": {
-        "images": [
-          "../assets/images/rooms/room9/room9_1.jpg",
-          "../assets/images/rooms/room9/room9_2.jpg",
-          "../assets/images/rooms/room9/room9_3.jpg"
-        ],
-        "videos": [
-          "../assets/videos/rooms/room9/room9_1.mp4"
-        ]
-      },
-      "amenities": [
-        "wifi",
-        "daydunoithat",
-        "khongchungchu",
-        "vesinhkhepkin",
-        "thangmay",
-        "bancong",
-        "doxe",
-        "gacxep"
-      ],
-      "location": {
-        "latitude": 20.980807329498433,
-        "longitude": 105.84407054062196
-      },
-      "owner": {
-        "ownerId": "OWNER003",
-        "name": "Lê Văn C",
-        "phone": "0976543210",
-        "email": "levanc@example.com"
-      },
-      "status": {
-        "isAvailable": true,
-        "isFeatured": true,
-        "createdAt": "2026-12-3",
-        "updatedAt": "2026-12-3"
-      }
-    },
-    {
-      "id": "ROOM010",
-      "name": "Phòng trọ riêng tư giờ giấc tự do",
-      "description": "Phòng có không gian sinh hoạt độc lập, đảm bảo sự riêng tư cho người thuê. Thiết kế khép kín, có nhà vệ sinh riêng, khu vực nấu ăn và chỗ để xe thuận tiện. Người thuê có thể chủ động sắp xếp thời gian sinh hoạt theo nhu cầu.",
-      "address": {
-        "zone": "Cầu Giấy",
-        "detail": "Ngõ 81, đường Trung Kính, phường Yên Hòa"
-      },
-      "area": 25,
-      "price": 5000000,
-      "utilities": {
-        "electricity": {
-          "price": 4000,
-          "unit": "kWh"
-        },
-        "water": {
-          "type": "fixed",
-          "price": 100000,
-          "unit": "month"
-        },
-        "internet": 150000,
-        "serviceFee": 100000
-      },
-      "media": {
-        "images": [
-          "../assets/images/rooms/room10/room10_1.jpg",
-          "../assets/images/rooms/room10/room10_2.jpg",
-          "../assets/images/rooms/room10/room10_3.jpg"
-        ]
-      },
+
       "amenities": [
         "wifi",
         "daydunoithat",
@@ -552,23 +506,164 @@
         "baove",
         "doxe"
       ],
+
       "location": {
-        "latitude": 21.013436503487483,
-        "longitude": 105.79853759005971
+        "latitude": 21.028936273912837, 
+        "longitude": 105.76945178553274
       },
+
       "owner": {
-        "ownerId": "OWNER004",
-        "name": "Phạm Thị D",
-        "phone": "0965432109",
-        "email": "phamthid@example.com"
+        "ownerId": "OWNER002",
+        "name": "Trần Thị B",
+        "phone": "0912345678",
+        "email": "tranthib@example.com"
       },
+
       "status": {
         "isAvailable": true,
         "isFeatured": true,
         "createdAt": "2026-12-3",
         "updatedAt": "2026-12-3"
       }
+
     },
+
+    {
+      "id": "ROOM009",
+      "name": "Căn hộ mini khép kín phong cách tối giản",
+      "description": "Căn hộ được thiết kế theo phong cách tối giản, ưu tiên sự gọn gàng và tiện dụng trong từng khu vực. Có bếp riêng, nhà vệ sinh khép kín và nội thất phục vụ nhu cầu sinh hoạt hàng ngày. Không gian được tận dụng hợp lý, tạo cảm giác rộng rãi và thoải mái.",
+
+      "address": {
+        "zone": "Hoàng Mai",
+        "detail": "21, Ngõ 286, đường Giáp Bát, phường Giáp Bát"
+      },
+
+      "area": 25,
+      "price": 6400000,
+
+      "utilities": {
+        "electricity": {
+          "price": 4000,
+          "unit": "kWh"
+        },
+        "water": {
+          "type": "fixed",
+          "price": 100000,
+          "unit": "month"
+        },
+        "internet": 150000,
+        "serviceFee": 100000
+      },
+
+      "media": {
+        "images": [
+          "../assets/images/rooms/room9/room9_1.jpg",
+          "../assets/images/rooms/room9/room9_2.jpg",
+          "../assets/images/rooms/room9/room9_3.jpg"
+        ],
+          "videos": [
+          "../assets/videos/rooms/room9/room9_1.mp4"
+        ]
+      },
+
+      "amenities": [
+        "wifi",
+        "daydunoithat",
+        "khongchungchu",
+        "vesinhkhepkin",
+        "thangmay",
+        "bancong",
+        "doxe"
+      ],
+
+      "location": {
+        "latitude": 20.980807329498433,
+        "longitude": 105.84407054062196
+      },
+
+      "owner": {
+        "ownerId": "OWNER003",
+        "name": "Lê Văn C",
+        "phone": "0976543210",
+        "email": "levanc@example.com"
+      },
+
+      "status": {
+        "isAvailable": true,
+        "isFeatured": true,
+        "createdAt": "2026-12-3",
+        "updatedAt": "2026-12-3"
+      }
+
+    },
+
+    {
+      "id": "ROOM010",
+      "name": "Phòng trọ riêng tư giờ giấc tự do",
+      "description": "Phòng có không gian sinh hoạt độc lập, đảm bảo sự riêng tư cho người thuê. Thiết kế khép kín, có nhà vệ sinh riêng, khu vực nấu ăn và chỗ để xe thuận tiện. Người thuê có thể chủ động sắp xếp thời gian sinh hoạt theo nhu cầu.",
+
+      "address": {
+        "zone": "Cầu Giấy",
+        "detail": "Ngõ 81, đường Trung Kính, phường Yên Hòa"
+      },
+
+      "area": 25,
+      "price": 5000000,
+
+      "utilities": {
+        "electricity": {
+          "price": 4000,
+          "unit": "kWh"
+        },
+        "water": {
+          "type": "fixed",
+          "price": 100000,
+          "unit": "month"
+        },
+        "internet": 150000,
+        "serviceFee": 100000
+      },
+
+      "media": {
+        "images": [
+          "../assets/images/rooms/room10/room10_1.jpg",
+          "../assets/images/rooms/room10/room10_2.jpg",
+          "../assets/images/rooms/room10/room10_3.jpg"
+        ]
+      },
+
+      "amenities": [
+        "wifi",
+        "daydunoithat",
+        "khongchungchu",
+        "vesinhkhepkin",
+        "thangmay",
+        "bancong",
+        "baove",
+        "doxe"
+      ],
+
+      "location": {
+        "latitude": 21.013436503487483,
+        "longitude": 105.79853759005971
+      },
+
+      "owner": {
+        "ownerId": "OWNER004",
+        "name": "Phạm Thị D",
+        "phone": "0965432109",
+        "email": "phamthid@example.com"
+      },
+
+      "status": {
+        "isAvailable": true,
+        "isFeatured": true,
+        "createdAt": "2026-12-3",
+        "updatedAt": "2026-12-3"
+      }
+
+    },
+    
     {
       "id": "ROOM011",
       "name": "Phòng studio đầy đủ tiện nghi gần Đại học Khoa học Tự nhiên",
@@ -1123,3 +1218,4 @@
     }
   ]
 }
+  

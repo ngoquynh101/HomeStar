@@ -506,3 +506,320 @@
     font-size: 12.5px;
     line-height: 1.6;
 }
+
+/* =========================================
+   RESPONSIVE CHO TRANG TÍNH CHI PHÍ
+   ========================================= */
+
+/* --- 1. TABLET (Màn hình dưới 1032px) --- */
+@media (max-width: 1032px) {
+    .calculator-layout {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 20px;
+        align-items: flex-start;
+        width: 100% !important;
+    }
+
+    /* 1. PHÒNG YÊU THÍCH: Nằm bên trái (50%) */
+    .favorite-column {
+        flex: 0 0 calc(50% - 10px) !important;
+        width: calc(50% - 10px) !important;
+        max-width: calc(50% - 10px) !important;
+        box-sizing: border-box;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    /* Bên trong danh sách phòng: Xếp dọc 1 cột cho rộng rãi */
+    .favorite-room-list {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .favorite-room-item {
+        display: flex;
+        flex-direction: row;
+        /* Ảnh bên trái, chữ bên phải */
+        align-items: center;
+        gap: 12px;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        position: relative;
+    }
+
+    .favorite-room-thumb {
+        width: 80px !important;
+        height: 80px !important;
+        flex-shrink: 0;
+    }
+
+    .favorite-room-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    .favorite-room-info {
+        flex: 1;
+        min-width: 0;
+        /* Chống tràn chữ */
+    }
+
+    /* Chống cắt chữ, cho phép xuống dòng */
+    .favorite-room-info h3 {
+        font-size: 15px;
+        margin-bottom: 4px;
+        white-space: normal;
+        word-wrap: break-word;
+    }
+
+    .favorite-room-info p {
+        font-size: 13px;
+        margin-bottom: 4px;
+        white-space: normal;
+        word-wrap: break-word;
+    }
+
+    /* Đưa checkbox ra góc trên bên phải */
+    .favorite-room-check {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 4px;
+        padding: 2px;
+        border: 1px solid #ccc;
+    }
+
+    /* 2. NHẬP MỨC SỬ DỤNG: Chiếm toàn bộ hàng ngang */
+    .input-column {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        padding: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    /* Tạo khung chứa các ô nhập liệu để dàn ngang */
+    .input-column form,
+    .input-column {
+        display: flex;
+        flex-wrap: wrap;
+        /* Cho phép các ô rớt dòng nếu màn hình quá nhỏ */
+        gap: 16px;
+        /* Khoảng cách giữa các ô */
+        align-items: flex-end;
+        /* Căn đáy cho đều */
+    }
+
+    /* Chỉnh lại tiêu đề "Nhập mức sử dụng" cho nó chiếm 1 hàng riêng */
+    .input-column .column-title {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    /* Chia các ô nhập liệu thành 3 cột đều nhau */
+    .input-column .calculator-form-group {
+        flex: 1;
+        /* Tự động giãn đều */
+        min-width: 150px;
+        /* Đảm bảo không bị bóp quá nhỏ */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 0;
+    }
+
+    /* Nút Tính chi phí chiếm toàn bộ hàng dưới */
+    .calculate-btn {
+        flex: 0 0 100%;
+        width: 100%;
+        margin-top: 8px;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    /* 3. KẾT QUẢ: Chiếm toàn bộ hàng ngang bên dưới */
+    .result-column {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 10px;
+        padding: 16px;
+        box-sizing: border-box;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .result-cards {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 20px;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .result-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+}
+
+/* --- 2. MOBILE (Màn hình dưới 576px) --- */
+@media (max-width: 576px) {
+    .calculator-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .calculator-page {
+        padding: 10px;
+    }
+
+    .calculator-column {
+        width: 100% !important;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    /* Thu gọn ô nhập liệu */
+    .input-column .calculator-form-group:nth-of-type(1),
+    .input-column .calculator-form-group:nth-of-type(2) {
+        display: inline-flex;
+        flex-direction: column;
+        width: calc(50% - 6px);
+        margin-right: 12px;
+        vertical-align: top;
+    }
+
+    .input-column .calculator-form-group:nth-of-type(3) {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .calculator-form-group label {
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .calculator-form-group input {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .calculate-btn {
+        width: 100%;
+        margin-top: 16px;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    /* --- SỬA LỖI VUỐT NGANG BỊ CẮT XÉN TRÊN MOBILE --- */
+
+    /* Khung chứa các thẻ kết quả */
+    .result-cards {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        /* Tạo khoảng trống 2 bên để thẻ không bị dính sát mép */
+        padding: 0 12px 16px 12px;
+        -webkit-overflow-scrolling: touch;
+        align-items: stretch;
+        height: auto;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    /* Ẩn thanh cuộn cho đẹp (tùy chọn) */
+    .result-cards::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Từng thẻ kết quả */
+    .result-card {
+        /* Chiếm 85% màn hình, để lộ 15% thẻ tiếp theo */
+        flex: 0 0 85% !important;
+        scroll-snap-align: center;
+        /* Căn giữa thẻ khi vuốt */
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+        height: auto;
+        box-sizing: border-box;
+        /* Đảm bảo không bị tràn viền */
+        margin: 0;
+    }
+
+    /* Ảnh trong thẻ kết quả */
+    .result-card-image img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+
+    /* Phần nội dung chữ bên dưới ảnh */
+    .result-card-body {
+        padding: 12px;
+        flex: 1;
+    }
+
+    .favorite-room-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .favorite-room-thumb {
+        width: 70px;
+        height: 70px;
+    }
+
+    .favorite-room-info h3 {
+        font-size: 14px;
+    }
+
+    .favorite-room-info p {
+        font-size: 12px;
+    }
+}
+
+/* Ép khung Phòng yêu thích chiếm toàn bộ chiều ngang */
+.favorite-column {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    /* Đảm bảo nó chiếm hết 1 hàng */
+    box-sizing: border-box;
+}
+
+/* Nếu thẻ cha đang dùng grid, ép nó chiếm cả 2 cột */
+@media (max-width: 1032px) {
+    .favorite-column {
+        grid-column: 1 / -1 !important;
+    }
+}

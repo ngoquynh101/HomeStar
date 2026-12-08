@@ -1,560 +1,328 @@
 <!doctype html>
 <html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/index.css" />
+    <title>Homestar</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <!-- logo -->
+      <div class="site-header-logo">
+        <a href="index.html">
+          <img
+            src="assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
+            alt="Logo Homestar"
+          />
+        </a>
+      </div>
+      <button class="nav-toggle"><i class="fa-solid fa-bars"></i></button>
+      <!-- Menu -->
+      <nav class="site-nav">
+        <ul>
+          <li><a href="index.html" class="active">Trang chủ</a></li>
+          <li><a href="pages/products.html">Tìm phòng</a></li>
+          <li><a href="pages/blogs.html">Tin tức</a></li>
+          <li>
+            <a href="pages/calculator.html">Tính chi phí</a>
+          </li>
+          <!-- chua dang nhap -->
+          <li class="guest">
+            <a href="pages/login.html" class="btn btn-outline">Đăng nhập</a>
+          </li>
+          <li class="guest">
+            <a href="pages/register.html" class="btn">Đăng ký</a>
+          </li>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/index.css">
-  <title>Homestar</title>
-</head>
-
-<body>
-  <header class="site-header">
-    <!-- logo -->
-    <div class="site-header-logo">
-      <a href="index.html">
-        <img src="assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar" />
-      </a>
-    </div>
-    <button class="nav-toggle"><i class="fa-solid fa-bars"></i></button>
-    <!-- Menu -->
-    <nav class="site-nav">
-      <ul>
-        <li><a href="index.html" class="active">Trang chủ</a></li>
-        <li><a href="pages/products.html">Tìm phòng</a></li>
-        <li><a href="pages/blogs.html">Tin tức</a></li>
-        <li>
-          <a href="pages/calculator.html">Tính chi phí</a>
-        </li>
-        <!-- chua dang nhap -->
-        <li class="guest">
-          <a href="pages/login.html" class="btn btn-outline">Đăng nhập</a>
-        </li>
-        <li class="guest">
-          <a href="pages/register.html" class="btn">Đăng ký</a>
-        </li>
-
-        <!-- đã đăng nhập -->
-        <li class="user">
-          <a href="pages/account_landlord.html" class="account-link">
-            <i class="fa-regular fa-circle-user"></i>
-            <span>Tài khoản</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </header>
-  <main>
-    <!-- banner+tieu de -->
-    <section class="hero-section">
-      <div class="hero-content">
-        <span class="title">-YOUR PERFECT SPACE</span>
-        <h1>
-          <span class="strong-text">Find The Best Room </span>
-          <span class="text"> Move In Today</span>
-        </h1>
-        <p>
-          <span>Tìm phòng, đăng phòng cho thuê nhanh chóng và dễ dàng tại</span>
-          <span class="strong-text">Homestar</span>
-        </p>
-      </div>
-      <!-- Tìm kiếm  -->
-      <div class="search-section">
-        <form action="pages/products.html" method="get" class="search-form">
-          <input type="text" name="search" placeholder="Nhập địa điểm hoặc tên phòng..." />
-          <button type="submit" class="btn">Tìm kiếm</button>
-        </form>
-      </div>
-    </section>
-    <!-- Các tính năng nổi bật (Features Section) -->
-    <section class="features-section">
-      <div class="container features-container">
-        <!-- Item 1 -->
-        <div class="feature-item">
-          <div class="feature-icon">
-            <i class="fa-sharp fa-solid fa-location-dot"></i>
-          </div>
-          <div class="feature-text">
-            <h4>Vị trí đắc địa</h4>
-            <p>Những căn phòng được chọn lọc ở những khu vực tốt nhất.</p>
-          </div>
-        </div>
-        <!-- Item 2 -->
-        <div class="feature-item">
-          <div class="feature-icon">
-            <i class="fa-regular fa-handshake"></i>
-          </div>
-          <div class="feature-text">
-            <h4>Đáng tin cậy & Xác minh</h4>
-            <p>Mọi tin đăng đều được kiểm duyệt để bạn yên tâm.</p>
-          </div>
-        </div>
-        <!-- Item 3 -->
-        <div class="feature-item">
-          <div class="feature-icon">
-            <i class="fa-solid fa-user-pen"></i>
-          </div>
-          <div class="feature-text">
-            <h4>Hỗ trợ bởi chuyên gia</h4>
-            <p>Nhận lời khuyên chuyên nghiệp trong suốt quá trình thuê.</p>
-          </div>
-        </div>
-        <!-- Item 4 -->
-        <div class="feature-item">
-          <div class="feature-icon">
-            <i class="fa-duotone fa-solid fa-chart-line"></i>
-          </div>
-          <div class="feature-text">
-            <h4>Lợi ích tối ưu</h4>
-            <p>Chi phí hợp lý cùng không gian sống an toàn, hoàn hảo.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Phòng mới đăng -->
-    <section class="room-section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Phòng mới đăng</h2>
-          <a href="./pages/products.html" class="view-more">Xem thêm &gt;</a>
-        </div>
-        <div class="card-list" id="new-rooms"></div>
-      </div>
-    </section>
-    <!-- phòng nổi bật -->
-    <section class="room-section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Phòng nổi bật</h2>
-          <a href="./pages/products.html" class="view-more">Xem thêm &gt;</a>
-        </div>
-        <div class="card-list" id="featured-rooms"></div>
-      </div>
-    </section>
-    <section class="about-data-section">
-      <div class="container about-data-container">
-        <!-- Cột ảnh bên trái -->
-        <div class="about-image">
-          <img src="../HomeStar/assets/images/common/anhtro.webp" alt="anh tro" />
-        </div>
-        <!-- Cột nội dung và số liệu bên phải -->
-        <div class="about-content">
-          <span class="nd">TẠI SAO CHỌN HOMESTAR</span>
-          <h2>Không chỉ là phòng trọ.<br />Chúng tôi xây dựng tổ ấm.</h2>
+          <!-- đã đăng nhập -->
+          <li class="user">
+            <a href="pages/account_landlord.html" class="account-link">
+              <i class="fa-regular fa-circle-user"></i>
+              <span>Tài khoản</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <!-- banner+tieu de -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <span class="title">-YOUR PERFECT SPACE</span>
+          <h1>
+            <span class="strong-text">Find The Best Room </span>
+            <span class="text"> Move In Today</span>
+          </h1>
           <p>
-            Dù bạn đang tìm kiếm một căn phòng giá rẻ hay chung cư mini cao
-            cấp, quy trình xác minh chặt chẽ của chúng tôi giúp bạn thuê nhà
-            an tâm, minh bạch và nhanh chóng.
+            <span
+              >Tìm phòng, đăng phòng cho thuê nhanh chóng và dễ dàng tại</span
+            >
+            <span class="strong-text">Homestar</span>
           </p>
+        </div>
+        <!-- Tìm kiếm  -->
+        <div class="search-section">
+          <form action="pages/products.html" method="get" class="search-form">
+            <input
+              type="text"
+              name="search"
+              placeholder="Nhập địa điểm hoặc tên phòng..."
+            />
+            <button type="submit" class="btn">Tìm kiếm</button>
+          </form>
+        </div>
+      </section>
+      <!-- Các tính năng nổi bật (Features Section) -->
+      <section class="features-section">
+        <div class="container features-container">
+          <!-- Item 1 -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-sharp fa-solid fa-location-dot"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Vị trí đắc địa</h4>
+              <p>Những căn phòng được chọn lọc ở những khu vực tốt nhất.</p>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-regular fa-handshake"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Đáng tin cậy & Xác minh</h4>
+              <p>Mọi tin đăng đều được kiểm duyệt để bạn yên tâm.</p>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-solid fa-user-pen"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Hỗ trợ bởi chuyên gia</h4>
+              <p>Nhận lời khuyên chuyên nghiệp trong suốt quá trình thuê.</p>
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-duotone fa-solid fa-chart-line"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Lợi ích tối ưu</h4>
+              <p>Chi phí hợp lý cùng không gian sống an toàn, hoàn hảo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Phòng mới đăng -->
+      <section class="room-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Phòng mới đăng</h2>
+            <a href="./pages/products.html" class="view-more">Xem thêm &gt;</a>
+          </div>
+          <div class="card-list" id="new-rooms"></div>
+        </div>
+      </section>
+      <!-- phòng nổi bật -->
+      <section class="room-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Phòng nổi bật</h2>
+            <a href="./pages/products.html" class="view-more">Xem thêm &gt;</a>
+          </div>
+          <div class="card-list" id="featured-rooms"></div>
+        </div>
+      </section>
+      <section class="about-data-section">
+        <div class="container about-data-container">
+          <!-- Cột ảnh bên trái -->
+          <div class="about-image">
+            <img
+              src="../HomeStar/assets/images/common/anhtro.webp"
+              alt="anh tro"
+            />
+          </div>
+          <!-- Cột nội dung và số liệu bên phải -->
+          <div class="about-content">
+            <span class="nd">TẠI SAO CHỌN HOMESTAR</span>
+            <h2>Không chỉ là phòng trọ.<br />Chúng tôi xây dựng tổ ấm.</h2>
+            <p>
+              Dù bạn đang tìm kiếm một căn phòng giá rẻ hay chung cư mini cao
+              cấp, quy trình xác minh chặt chẽ của chúng tôi giúp bạn thuê nhà
+              an tâm, minh bạch và nhanh chóng.
+            </p>
 
-          <head>
-            <meta charset="UTF-8" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
-            <link rel="stylesheet" href="assets/css/main.css" />
-            <link rel="stylesheet" href="assets/css/index.css" />
-            <title>Homestar</title>
-          </head>
-
-          <body>
-            <script>
-              document.querySelector(".nav-toggle").addEventListener("click", () => {
-                document.querySelector(".site-nav").classList.toggle("open");
-              });
-            </script>
-            <header class="site-header">
-              <!-- logo -->
-              <div class="site-header-logo">
-                <a href="index.html">
-                  <img src="assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar" />
-                </a>
+            <!-- Bảng số liệu -->
+            <div class="data-grid">
+              <div class="data-item">
+                <h3>10K+</h3>
+                <p>Người dùng</p>
               </div>
-              <button class="nav-toggle"><i class="fa-solid fa-bars"></i></button>
-              <!-- Menu -->
-              <nav class="site-nav">
-                <ul>
-                  <li><a href="index.html" class="active">Trang chủ</a></li>
-                  <li><a href="pages/products.html">Tìm phòng</a></li>
-                  <li><a href="pages/blogs.html">Tin tức</a></li>
-                  <li>
-                    <a href="pages/calculator.html">Tính chi phí</a>
-                  </li>
-                  <li>
-                    <a href="pages/login.html" class="btn btn-outline">Đăng nhập</a>
-                  </li>
-                  <li><a href="pages/register.html" class="btn">Đăng ký</a></li>
-                </ul>
-              </nav>
-            </header>
-            <main>
-              <!-- banner+tieu de -->
-              <section class="hero-section">
-                <div class="hero-content">
-                  <span class="title">-YOUR PERFECT SPACE</span>
-                  <h1>
-                    <span class="strong-text">Find The Best Room </span>
-                    <span class="text"> Move In Today</span>
-                  </h1>
+              <div class="data-item">
+                <h3>500+</h3>
+                <p>Phòng đã duyệt</p>
+              </div>
+              <div class="data-item">
+                <h3>25+</h3>
+                <p>Khu vực</p>
+              </div>
+              <div class="data-item">
+                <h3>98%</h3>
+                <p>Hài lòng</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- FAQ -->
+      <section class="faq-section">
+        <div class="container">
+          <div class="faq-box">
+            <h2>Câu hỏi thường gặp?</h2>
+
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>Thuê phòng trọ có cần đăng ký tạm trú không?</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
                   <p>
-                    <span>Tìm phòng, đăng phòng cho thuê nhanh chóng và dễ dàng tại</span>
-                    <span class="strong-text">Homestar</span>
+                    Có, thuê phòng trọ bắt buộc phải đăng ký tạm trú. Theo Điều
+                    27 Luật Cư trú 2020, công dân đến sinh sống tại chỗ ở hợp
+                    pháp ngoài phạm vi đơn vị hành chính cấp xã nơi đã đăng ký
+                    thường trú từ 30 ngày trở lên thì phải đăng ký tạm trú.
+                    Trách nhiệm đăng ký thuộc về người thuê và chủ nhà trọ có
+                    nghĩa vụ cung cấp những giấy tờ cần thiết.
                   </p>
                 </div>
-                <!-- Tìm kiếm  -->
-                <div class="search-section">
-                  <form action="" class="search-form">
-                    <input type="text" name="search" placeholder="Nhập địa điểm hoặc tên phòng..." />
-                    <button type="submit" class="btn">Tìm kiếm</button>
-                  </form>
-                </div>
-              </section>
-              <!-- Các tính năng nổi bật (Features Section) -->
-              <section class="features-section">
-                <div class="container features-container">
-                  <!-- Item 1 -->
-                  <div class="feature-item">
-                    <div class="feature-icon">
-                      <i class="fa-sharp fa-solid fa-location-dot"></i>
-                    </div>
-                    <div class="feature-text">
-                      <h4>Vị trí đắc địa</h4>
-                      <p>Những căn phòng được chọn lọc ở những khu vực tốt nhất.</p>
-                    </div>
-                  </div>
-                  <!-- Item 2 -->
-                  <div class="feature-item">
-                    <div class="feature-icon">
-                      <i class="fa-regular fa-handshake"></i>
-                    </div>
-                    <div class="feature-text">
-                      <h4>Đáng tin cậy & Xác minh</h4>
-                      <p>Mọi tin đăng đều được kiểm duyệt để bạn yên tâm.</p>
-                    </div>
-                  </div>
-                  <!-- Item 3 -->
-                  <div class="feature-item">
-                    <div class="feature-icon">
-                      <i class="fa-solid fa-user-pen"></i>
-                    </div>
-                    <div class="feature-text">
-                      <h4>Hỗ trợ bởi chuyên gia</h4>
-                      <p>Nhận lời khuyên chuyên nghiệp trong suốt quá trình thuê.</p>
-                    </div>
-                  </div>
-                  <!-- Item 4 -->
-                  <div class="feature-item">
-                    <div class="feature-icon">
-                      <i class="fa-duotone fa-solid fa-chart-line"></i>
-                    </div>
-                    <div class="feature-text">
-                      <h4>Lợi ích tối ưu</h4>
-                      <p>Chi phí hợp lý cùng không gian sống an toàn, hoàn hảo.</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-              <!-- Phòng mới đăng -->
-              <section class="room-section">
-                <div class="container">
-                  <div class="section-header">
-                    <h2>Phòng mới đăng</h2>
-                    <a href="./pages/products.html" class="view-more">Xem thêm &gt;</a>
-                  </div>
-                  <div class="card-list">
-                    <a href="pages/product_detail.html" class="card-link">
-                      <article class="card">
-                        <img src="./assets/images/rooms/room1/room1_1.jpg" alt="ảnh phòng" />
-                        <div class="card-body">
-                          <h3 class="card-title">Phòng studio đầy đủ nội thất</h3>
-                          <p class="card-text">
-                            Địa chỉ: Số 10, ngõ 123, Đường Cầu Giấy, Hà Nội
-                          </p>
-                          <p class="card-text">
-                            Giá: <b>2 500 000 VNĐ/tháng</b> Diện tích: <b>20m²</b>
-                          </p>
-                        </div>
-                      </article>
-                    </a>
-                    <a href="pages/product_detail.html" class="card-link">
-                      <article class="card">
-                        <img src="./assets/images/rooms/room2/room2_1.jpg" alt="ảnh phòng" />
-                        <div class="card-body">
-                          <h3 class="card-title">Phòng trọ tiện nghi gần trung tâm</h3>
-                          <p class="card-text">
-                            Địa chỉ: Số 5, ngõ 456, Đường Láng, Hà Nội
-                          </p>
-                          <p class="card-text">
-                            Giá: <b>3 000 000 VNĐ/tháng</b> Diện tích: <b>25m²</b>
-                          </p>
-                        </div>
-                      </article>
-                    </a>
-                    <a href="pages/product_detail.html" class="card-link">
-                      <article class="card">
-                        <img src="./assets/images/rooms/room3/room3_1.jpg" alt="ảnh phòng" />
-                        <div class="card-body">
-                          <h3 class="card-title">Phòng trọ giá rẻ cho sinh viên</h3>
-                          <p class="card-text">
-                            Địa chỉ: Số 8, ngõ 789, Đường Nguyễn Trãi, Hà Nội
-                          </p>
-                          <p class="card-text">
-                            Giá: <b>1 800 000 VNĐ/tháng</b> Diện tích: <b>18m²</b>
-                          </p>
-                        </div>
-                      </article>
-                    </a>
-                    <a href="pages/product_detail.html" class="card-link">
-                      <article class="card">
-                        <img src="./assets/images/rooms/room4/room4_1.jpg" alt="ảnh phòng" />
-                        <div class="card-body">
-                          <h3 class="card-title">
-                            Phòng trọ 1 khách 2 ngủ cho gia đình
-                          </h3>
-                          <p class="card-text">
-                            Địa chỉ: Số 5, ngõ 789, Đường Hồ Tùng Mậu, Hà Nội
-                          </p>
-                          <p class="card-text">
-                            Giá: <b>5 000 000 VNĐ/tháng</b> Diện tích: <b>90m²</b>
-                          </p>
-                        </div>
-                      </article>
-                    </a>
-                  </div>
-                </div>
-              </section>
-              <!-- phòng nổi bật -->
-              <section class="room-section">
-                <div class="container">
-                  <div class="section-header">
-                    <h2>Phòng nổi bật</h2>
-                    <a href="./pages/products.html" class="view-more">Xem thêm &gt;</a>
-                  </div>
-                  <div class="card-list">
-                    <a href="pages/product_detail.html" class="card-link">
-                      <article class="card">
-                        <img src="./assets/images/rooms/room5/room5_1.jpg" alt="ảnh phòng" />
-                        <div class="card-body">
-                          <h3 class="card-title">Phòng trọ cao cấp với ban công</h3>
-                          <p class="card-text">
-                            Địa chỉ: Số 12, ngõ 321, Đường Hoàng Quốc Việt, Hà Nội
-                          </p>
-                          <p class="card-text">
-                            Giá: <b>4 500 000 VNĐ/tháng</b> Diện tích: <b>30m²</b>
-                          </p>
-                        </div>
-                      </article>
-                    </a>
-                    <a href="pages/product_detail.html" class="card-link">
-                      <article class="card">
-                        <img src="./assets/images/rooms/room2/room2_2.jpg" alt="ảnh phòng" />
-                        <div class="card-body">
-                          <h3 class="card-title">
-                            Phòng trọ tiện nghi khép kín đầy đủ nội thất
-                          </h3>
-                          <p class="card-text">
-                            Địa chỉ: Số 8, ngõ 456, Đường Láng, Hà Nội
-                          </p>
-                          <p class="card-text">
-                            Giá: <b>3 000 000 VNĐ/tháng</b> Diện tích: <b>25m²</b>
-                          </p>
-                        </div>
-                      </article>
-                    </a>
-                    <a href="pages/product_detail.html" class="card-link">
-                      <article class="card">
-                        <img src="./assets/images/rooms/room3/room3_2.jpg" alt="ảnh phòng" />
-                        <div class="card-body">
-                          <h3 class="card-title">
-                            Trọ CCMN giá rẻ cho nuôi pet có ban công rộng rãi
-                          </h3>
-                          <p class="card-text">
-                            Địa chỉ: Số 11, ngõ 231, Đường Phạm Văn Đồng, Hà Nội
-                          </p>
-                          <p class="card-text">
-                            Giá: <b>2 700 000 VNĐ/tháng</b> Diện tích: <b>20m²</b>
-                          </p>
-                        </div>
-                      </article>
-                    </a>
-                    <a href="pages/product_detail.html" class="card-link">
-                      <article class="card">
-                        <img src="./assets/images/rooms/room4/room4_2.jpg" alt="ảnh phòng" />
-                        <div class="card-body">
-                          <h3 class="card-title">
-                            Trọ gần HVNH, Thủy Lợi gần bến xe bus, chợ
-                          </h3>
-                          <p class="card-text">
-                            Địa chỉ: Số 64, ngõ 638, Chùa Bộc, Hà Nội
-                          </p>
-                          <p class="card-text">
-                            Giá: <b>4 000 000 VNĐ/tháng</b> Diện tích: <b>30m²</b>
-                          </p>
-                        </div>
-                      </article>
-                    </a>
-                  </div>
-                </div>
-              </section>
-              <section class="about-data-section">
-                <div class="container about-data-container">
-                  <!-- Cột ảnh bên trái -->
-                  <div class="about-image">
-                    <img src="../HomeStar/assets/images/common/anhtro.webp" alt="anh tro" />
-                  </div>
-                  <!-- Cột nội dung và số liệu bên phải -->
-                  <div class="about-content">
-                    <span class="nd">TẠI SAO CHỌN HOMESTAR</span>
-                    <h2>Không chỉ là phòng trọ.<br />Chúng tôi xây dựng tổ ấm.</h2>
-                    <p>
-                      Dù bạn đang tìm kiếm một căn phòng giá rẻ hay chung cư mini cao
-                      cấp, quy trình xác minh chặt chẽ của chúng tôi giúp bạn thuê nhà
-                      an tâm, minh bạch và nhanh chóng.
-                    </p>
+              </div>
 
-                    <!-- Bảng số liệu -->
-                    <div class="data-grid">
-                      <div class="data-item">
-                        <h3>10K+</h3>
-                        <p>Người dùng</p>
-                      </div>
-                      <div class="data-item">
-                        <h3>500+</h3>
-                        <p>Phòng đã duyệt</p>
-                      </div>
-                      <div class="data-item">
-                        <h3>25+</h3>
-                        <p>Khu vực</p>
-                      </div>
-                      <div class="data-item">
-                        <h3>98%</h3>
-                        <p>Hài lòng</p>
-                      </div>
-                    </div>
-                  </div>
-              </section>
-              <!-- FAQ -->
-              <section class="faq-section">
-                <div class="container">
-                  <div class="faq-box">
-                    <h2>Câu hỏi thường gặp?</h2>
-
-                    <div class="faq-list">
-                      <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                          <span>Thuê phòng trọ có cần đăng ký tạm trú không?</span>
-                          <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="faq-answer">
-                          <p>
-                            Có, thuê phòng trọ bắt buộc phải đăng ký tạm trú. Theo Điều
-                            27 Luật Cư trú 2020, công dân đến sinh sống tại chỗ ở hợp
-                            pháp ngoài phạm vi đơn vị hành chính cấp xã nơi đã đăng ký
-                            thường trú từ 30 ngày trở lên thì phải đăng ký tạm trú.
-                            Trách nhiệm đăng ký thuộc về người thuê và chủ nhà trọ có
-                            nghĩa vụ cung cấp những giấy tờ cần thiết.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                          <span>Đăng tin cho thuê phòng có mất phí không?</span>
-                          <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="faq-answer">
-                          <p>
-                            Hiện tại việc đăng tin trên Homestar hoàn toàn miễn phí.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                          <span>Tôi cần chuẩn bị giấy tờ gì khi thuê phòng?</span>
-                          <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="faq-answer">
-                          <p>
-                            Thông thường bạn cần CCCD/CMND và thông tin liên hệ. Một số
-                            chủ nhà có thể yêu cầu thêm giấy xác nhận cư trú.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                          <span>Làm sao biết phòng còn trống hay đã cho thuê?</span>
-                          <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="faq-answer">
-                          <p>
-                            Mỗi tin đăng đều hiển thị trạng thái phòng. Bạn cũng có thể
-                            liên hệ trực tiếp chủ nhà để xác nhận trước khi đến xem.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                          <span>Nếu gặp tin đăng sai sự thật thì báo cáo ở đâu?</span>
-                          <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="faq-answer">
-                          <p>
-                            Bạn có thể gửi phản ánh qua trang Liên hệ. Chúng tôi sẽ xử
-                            lý trong thời gian sớm nhất.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>Đăng tin cho thuê phòng có mất phí không?</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Hiện tại việc đăng tin trên Homestar hoàn toàn miễn phí.
+                  </p>
                 </div>
-              </section>
-              <!-- CTA -->
-              <section class="cta-section">
-                <div class="container">
-                  <div class="cta-content">
-                    <h2>Bạn muốn tìm phòng/đăng phòng cho thuê?</h2>
-                    <p>
-                      HomeStar giúp bạn tìm kiếm phòng trọ phù hợp nhanh chóng, dễ dàng
-                      và tiện lợi.
-                    </p>
-                    <div class="cta-buttons">
-                      <a href="pages/products.html" class="btn"> Tìm phòng ngay </a>
-                      <a href="pages/login.html" class="btn btn-outline">Đăng tin cho thuê</a>
-                    </div>
-                  </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>Tôi cần chuẩn bị giấy tờ gì khi thuê phòng?</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Thông thường bạn cần CCCD/CMND và thông tin liên hệ. Một số
+                    chủ nhà có thể yêu cầu thêm giấy xác nhận cư trú.
+                  </p>
                 </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>Làm sao biết phòng còn trống hay đã cho thuê?</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Mỗi tin đăng đều hiển thị trạng thái phòng. Bạn cũng có thể
+                    liên hệ trực tiếp chủ nhà để xác nhận trước khi đến xem.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>Nếu gặp tin đăng sai sự thật thì báo cáo ở đâu?</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Bạn có thể gửi phản ánh qua trang Liên hệ. Chúng tôi sẽ xử
+                    lý trong thời gian sớm nhất.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="footer-cot">
-          <h3>Khám phá</h3>
-          <ul>
-            <li><a href="pages/about.html">Giới thiệu</a></li>
-            <li><a href="pages/rules.html">Quy chế hoạt động</a></li>
-            <li><a href="pages/terms.html">Quy định sử dụng</a></li>
-            <li><a href="pages/privacy.html">Chính sách bảo mật</a></li>
-          </ul>
+      </section>
+      <!-- CTA -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-content">
+            <h2>Bạn muốn tìm phòng/đăng phòng cho thuê?</h2>
+            <p>
+              HomeStar giúp bạn tìm kiếm phòng trọ phù hợp nhanh chóng, dễ dàng
+              và tiện lợi.
+            </p>
+            <div class="cta-buttons">
+              <a href="pages/products.html" class="btn"> Tìm phòng ngay </a>
+              <a href="pages/login.html" class="btn btn-outline"
+                >Đăng tin cho thuê</a
+              >
+            </div>
+          </div>
         </div>
-        <div class="footer-cot">
-          <h3>Dành cho khách hàng</h3>
-          <ul>
-            <li><a href="pages/questions.html">Câu hỏi thường gặp</a></li>
-            <li><a href="pages/posting.html">Quy định đăng tin</a></li>
-            <li>
-              <a href="pages/complaints.html">Giải quyết khiếu nại</a>
-            </li>
-            <li><a href="pages/contact.html">Liên hệ</a></li>
-          </ul>
-        </div>
-        <div class="footer-bottom">
-          <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
-        </div>
-        </footer>
-        <!-- <script src="./assets/js/main.js" defer></script> -->
-        <script src="assets/js/index.js" defer></script>
-        <script src="assets/js/main.js" defer></script>
-</body>
-
+      </section>
+    </main>
+    <!-- footer -->
+    <footer class="site-footer">
+      <div class="footer-thong-tin">
+        <a href="index.html" class="site-footer-logo">
+          <img
+            src="assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
+            alt="Logo HomeStar"
+          />
+        </a>
+        <h3>CÔNG TY TNHH HOMESTAR</h3>
+        <p>Địa chỉ: 123 Đường ABC, Quận XYZ, Hà Nội</p>
+        <p>Điện thoại: 0123 456 789</p>
+        <p>Nhóm: Coconut</p>
+      </div>
+      <div class="footer-cot">
+        <h3>Khám phá</h3>
+        <ul>
+          <li><a href="pages/about.html">Giới thiệu</a></li>
+          <li><a href="pages/rules.html">Quy chế hoạt động</a></li>
+          <li><a href="pages/terms.html">Quy định sử dụng</a></li>
+          <li><a href="pages/privacy.html">Chính sách bảo mật</a></li>
+        </ul>
+      </div>
+      <div class="footer-cot">
+        <h3>Dành cho khách hàng</h3>
+        <ul>
+          <li><a href="pages/questions.html">Câu hỏi thường gặp</a></li>
+          <li><a href="pages/posting.html">Quy định đăng tin</a></li>
+          <li>
+            <a href="pages/complaints.html">Giải quyết khiếu nại</a>
+          </li>
+          <li><a href="pages/contact.html">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
+      </div>
+    </footer>
+    <a href="#" class="back-to-top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </a>
+    <script src="./assets/js/main.js" defer></script>
+    <script src="./assets/js/index.js" defer></script>
+  </body>
 </html>
