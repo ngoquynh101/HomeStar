@@ -217,6 +217,7 @@
         updateFavoriteCount();
         updateAppointmentCount();
         applyDeletedAppointments();
+        renderDynamicAppointments();
     }
 
     async function loadRoomData() {
@@ -339,7 +340,10 @@
         });
     }
 
+    // ====================================================
     // 5. LỊCH HẸN - DÙNG CHUNG CHO HAI VAI TRÒ
+    // ====================================================
+
     function getDeletedAppointmentKey() {
         return `homestar_deleted_appointments_${getCurrentRole()}`;
     }
@@ -349,29 +353,96 @@
         return Array.isArray(ids) ? ids.map(String) : [];
     }
 
-    function applyDeletedAppointments() {
+    // ⚡ Hàm mới: Vẽ lịch hẹn từ LocalStorage nối tiếp HTML cứng
+    function renderDynamicAppointments() {
+        const role = getCurrentRole();
+        if (!role || !currentUser) return;
+
+        const sectionId = role === "tenant" ? "#tenant-appointments" : "#landlord-appointments";
+        const container = $(`${sectionId} .appointment-list`);
+        if (!container) return;
+
+        const allBookings = readJSON("homestar_bookings", []);
         const deletedIds = new Set(getDeletedAppointmentIds());
 
-        // Một lịch hẹn có thể xuất hiện ở Tổng quan và mục Lịch hẹn.
-        // Xóa/ẩn tất cả bản sao có cùng data-id.
+        // Lọc lịch hẹn theo tài khoản
+        const myBookings = allBookings.filter(booking => {
+            if (role === "tenant") {
+                // So sánh ID hoặc Email (chính xác hơn so sánh tên)
+                return String(booking.tenantId) === String(currentUser.id) ||
+                    booking.tenantEmail === currentUser.email;
+            }
+            if (role === "landlord") {
+                // So sánh tên chủ trọ (dữ liệu tĩnh trong file JSON)
+                return booking.ownerName === currentUser.name ||
+                    booking.ownerName === "Nguyễn Văn A";
+            }
+            return false;
+        });
+
+        if (myBookings.length === 0) return;
+
+        // Lấy danh sách ID đang có sẵn trên HTML cứng để tránh vẽ trùng
+        const existingIds = new Set(
+            $$(`${sectionId} .appointment-card[data-id]`).map(card => card.getAttribute("data-id"))
+        );
+
+        let html = '';
+        myBookings.forEach(booking => {
+            if (deletedIds.has(String(booking.bookingId))) return;
+            if (existingIds.has(String(booking.bookingId))) return;
+
+            const dateParts = booking.visitDate.split("-");
+            const dateObj = new Date(booking.visitDate);
+
+            // Mảng tên thứ trong tuần
+            const daysOfWeek = ["Chủ Nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+            const dayName = daysOfWeek[dateObj.getDay()];
+
+            // Format ngày: "Thứ X, DD/MM/YYYY"
+            const formattedDate = `${dayName}, ${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+
+            const actionBtn = role === "landlord"
+                ? `<button class="btn-action btn-edit" onclick="openAppointmentModal('${booking.bookingId}', 'landlord')">Chi tiết</button>`
+                : `<button class="btn-action btn-edit" onclick="openAppointmentModal('${booking.bookingId}', 'tenant')">Sửa</button>`;
+
+            html += `
+                <div class="appointment-card" data-id="${booking.bookingId}">
+                    <div>
+                        <strong>${formattedDate} - ${booking.visitTime}</strong>
+                        <p>${booking.visitorName}</p>
+                        <span>Xem phòng tại ${booking.roomName || '...'}</span>
+                    </div>
+                    <div class="appointment-actions">
+                        <span class="status upcoming">Sắp diễn ra</span>
+                        ${actionBtn}
+                        <button class="btn-action btn-delete" onclick="confirmDeleteAppointment('${booking.bookingId}')">Xóa</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        if (html !== '') {
+            container.insertAdjacentHTML('beforeend', html);
+            updateAppointmentCount();
+        }
+    }
+
+    function applyDeletedAppointments() {
+        const deletedIds = new Set(getDeletedAppointmentIds());
         $$(".appointment-card[data-id]").forEach(card => {
             if (deletedIds.has(String(card.dataset.id))) {
                 card.remove();
             }
         });
-
         updateAppointmentCount();
     }
 
     function setupAppointmentDeletion() {
-        // Dùng event delegation, không gắn listener lặp lại cho từng nút.
         document.addEventListener("click", event => {
             const button = event.target.closest(".btn-delete");
             if (!button || !button.hasAttribute("onclick")) return;
-            // Nút xóa lịch hẹn cũ vẫn gọi hàm global bên dưới.
         });
-
-        // Hỗ trợ nút Xóa đang dùng onclick="confirmDeleteAppointment(id)" trong HTML.
         window.confirmDeleteAppointment = confirmDeleteAppointment;
     }
 
@@ -380,44 +451,29 @@
 
         const appointmentId = String(id);
         const deletedIds = new Set(getDeletedAppointmentIds());
-
         deletedIds.add(appointmentId);
-
         writeJSON(getDeletedAppointmentKey(), [...deletedIds]);
 
-        // Xóa đồng thời tất cả bản hiển thị có cùng ID.
-        $$(`.appointment-card[data-id="${CSS.escape(appointmentId)}"]`)
-            .forEach(card => {
-                card.style.opacity = "0";
-                card.style.transition = "opacity 0.2s ease";
-
-                window.setTimeout(() => card.remove(), 200);
-            });
+        $$(`.appointment-card[data-id="${CSS.escape(appointmentId)}"]`).forEach(card => {
+            card.style.opacity = "0";
+            card.style.transition = "opacity 0.2s ease";
+            window.setTimeout(() => card.remove(), 200);
+        });
 
         window.setTimeout(updateAppointmentCount, 220);
     }
 
     function updateAppointmentCount() {
         if (!currentUser) return;
-
-        const sectionId = currentUser.role === "tenant"
-            ? "#tenant-appointments"
-            : "#landlord-appointments";
-
-        const appointmentSection = $(sectionId);
-
+        const sectionId = currentUser.role === "tenant" ? "#tenant-appointments" : "#landlord-appointments";
         const stat = currentUser.role === "tenant"
             ? $("#tenant-overview .dashboard-statistics .stat-card:nth-child(2) strong")
             : null;
-
         if (!stat) return;
 
-        // Đếm lịch hẹn duy nhất ở mục Lịch hẹn, không đếm bản sao ở Tổng quan.
         const ids = new Set(
-            $$(`${sectionId} .appointment-card[data-id]`)
-                .map(card => String(card.dataset.id))
+            $$(`${sectionId} .appointment-card[data-id]`).map(card => String(card.dataset.id))
         );
-
         stat.textContent = ids.size;
     }
 
@@ -596,6 +652,7 @@
         renderAppointmentsUI();
         applyDeletedAppointments();
         await loadLandlordData();
+        renderDynamicAppointments();
     }
 
     async function loadLandlordData() {
@@ -1310,41 +1367,52 @@
 
     // 3. Mở Popup
     window.openAppointmentModal = function (id, role) {
-        const STORAGE_KEY = `homestar_appointments_${getCurrentRole()}`;
-        const savedData = readJSON(STORAGE_KEY, []);
+        // 1. Tìm dữ liệu trong mảng lịch hẹn động (homestar_bookings)
+        const allBookings = readJSON("homestar_bookings", []);
+        let appData = allBookings.find(item => String(item.bookingId) === String(id));
 
-        // Tìm dữ liệu bằng ID (chuyển sang String để so sánh)
-        const appData = savedData.find(item => String(item.id) === String(id));
+        // 2. Nếu không thấy, thử tìm trong lịch hẹn cứng (cách cũ)
+        if (!appData) {
+            const savedData = readJSON(`homestar_appointments_${getCurrentRole()}`, []);
+            appData = savedData.find(item => String(item.id) === String(id));
+        }
+
         if (!appData) return;
 
-        // Parse ngày giờ từ chuỗi "..., DD/MM/YYYY - HH:MM"
+        // 3. Parse ngày giờ
         let dateVal = "";
         let timeVal = "";
         try {
-            const parts = appData.dateTimeText.split(" - ");
-            if (parts.length === 2) {
-                timeVal = parts[1].trim();
-                const datePart = parts[0].split(", ")[1];
-                const [d, m, y] = datePart.split("/");
-                dateVal = `${y}-${m}-${d}`;
+            if (appData.visitDate) {
+                dateVal = appData.visitDate; // Định dạng YYYY-MM-DD
+                timeVal = appData.visitTime;
+            } else if (appData.dateTimeText) {
+                // Nếu là lịch cứng, cắt chuỗi
+                const parts = appData.dateTimeText.split(" - ");
+                if (parts.length === 2) {
+                    timeVal = parts[1].trim();
+                    const datePart = parts[0].split(", ")[1];
+                    const [d, m, y] = datePart.split("/");
+                    dateVal = `${y}-${m}-${d}`;
+                }
             }
         } catch (e) { console.log("Lỗi parse ngày giờ", e); }
 
-        // Điền dữ liệu vào Popup
+        // 4. Điền dữ liệu vào Popup
         const modal = $("#bookingModal");
         if (!modal) return;
 
         $("#booking-room-id").value = "#" + id;
-        $("#booking-owner-name").value = appData.name;
-        $("#booking-owner-phone").value = "Ẩn";
+        $("#booking-owner-name").value = appData.ownerName || appData.name || "";
+        $("#booking-owner-phone").value = appData.ownerPhone || "Ẩn";
 
-        $("#visitor-name").value = appData.name;
-        $("#visitor-phone").value = "09xxx";
+        $("#visitor-name").value = appData.visitorName || appData.name || "";
+        $("#visitor-phone").value = appData.visitorPhone || "09xxx";
         $("#visit-date").value = dateVal;
         $("#visit-time").value = timeVal;
-        $("#visit-note").value = appData.note;
+        $("#visit-note").value = appData.note || appData.note || "";
 
-        // Phân quyền (Chủ trọ Readonly, Người thuê Sửa được)
+        // 5. Phân quyền
         const inputs = ["visitor-name", "visitor-phone", "visit-date", "visit-time", "visit-note"];
         inputs.forEach(inputId => {
             const input = $("#" + inputId);
@@ -1357,7 +1425,7 @@
             }
         });
 
-        // Đổi nút Submit
+        // 6. Đổi nút Submit
         const submitBtn = $(".submit-booking-btn");
         if (submitBtn) {
             if (role === 'landlord') {

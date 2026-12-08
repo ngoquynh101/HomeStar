@@ -357,7 +357,9 @@ function setupBookingModal(room) {
             visitDate: document.getElementById('visit-date').value,
             visitTime: document.getElementById('visit-time').value,
             note: document.getElementById('visit-note').value.trim(),
-            createdAt: new Date().toLocaleString('vi-VN')
+            createdAt: new Date().toLocaleString('vi-VN'),
+            tenantId: JSON.parse(localStorage.getItem("homestar_current_user"))?.id || "",
+            tenantEmail: JSON.parse(localStorage.getItem("homestar_current_user"))?.email || ""
         };
 
         const existingBookings = JSON.parse(localStorage.getItem('homestar_bookings')) || [];
