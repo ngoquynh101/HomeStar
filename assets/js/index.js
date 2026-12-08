@@ -1,6 +1,6 @@
 
 const ROOMS_URL = "./assets/data/rooms.json"; // Đường dẫn tới file JSON chứa dữ liệu phòng
-const FAV_KEY = "tenant"; 
+const FAV_KEY = "tenant";
 // 1. Đọc & cập nhật danh sách phòng yêu thích trong localStorage
 function getFavorites() {
   const saved = localStorage.getItem(FAV_KEY);
@@ -97,7 +97,12 @@ document.addEventListener("click", (e) => {
     b.setAttribute("aria-pressed", liked);
     b.querySelector("i").className = liked ? "fa-solid fa-heart" : "fa-regular fa-heart";
   });
+
+  if (typeof updateFavoriteCount === 'function') {
+    updateFavoriteCount();
+  }
 });
+
 
 loadRooms();
 
@@ -109,7 +114,7 @@ faqItems.forEach((item) => {
 
   question.addEventListener("click", () => {
     const isOpen = item.classList.toggle("open");  // Đổi trạng thái mở/đóng, trả về true nếu đang mở
-    question.setAttribute("aria-expanded", isOpen);// Báo trạng thái cho screen reader
+    -  question.setAttribute("aria-expanded", isOpen);// Báo trạng thái cho screen reader
   });
 });
 

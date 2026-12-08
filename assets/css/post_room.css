@@ -1,5 +1,4 @@
-/* ĐĂNG PHÒNG (CHỦ TRỌ) */
-/* Lớp nền mờ bao phủ toàn màn hình */
+/* 1. Lớp nền mờ & Container */
 .post-room-section {
     position: fixed;
     top: 0;
@@ -7,51 +6,39 @@
     width: 100vw;
     height: 100vh;
     background-color: rgba(0, 0, 0, 0.6);
-    /* Nền đen mờ */
     z-index: 9999;
-    /* Đảm bảo đè lên mọi thứ */
-
-    /* Căn giữa khung form */
     display: flex;
     justify-content: center;
     align-items: center;
-
-    /* Mặc định ẩn đi (sẽ được JS bật lên) */
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
 }
 
-/* Khi form được bật */
 .post-room-section.active {
     opacity: 1;
     visibility: visible;
 }
 
-/* Khung trắng chứa nội dung form */
-.post-room-section>div.post-room-modal-content {
-    background-color: var(--surface);
+.post-room-modal-content {
+    background-color: #fff;
     width: 100%;
     max-width: 800px;
-    /* Độ rộng tối đa của form */
     max-height: 90vh;
-    /* Không cao quá 90% màn hình */
     overflow-y: auto;
-    /* Cho phép cuộn nếu form quá dài */
     overflow-x: hidden;
     border-radius: 12px;
     position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
 }
 
-.post-room-section.active>div.post-room-modal-content {
+.post-room-section.active .post-room-modal-content {
     transform: translateY(0);
 }
 
-.post-room-section.active>div.post-room-modal-content {
-    transform: translateY(0);
-}
-
-/* Làm thanh cuộn mỏng và đẹp (không đè lên góc bo) */
+/* Thanh cuộn mỏng */
 .post-room-modal-content::-webkit-scrollbar {
     width: 6px;
 }
@@ -66,47 +53,45 @@
     margin: 12px 0;
 }
 
-
-/* Nút Đóng (X) ở góc phải */
-.close-post-room {
-    background: none;
-    border: none;
-    font-size: 28px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    transition: color 0.2s ease;
-}
-
-.close-post-room:hover {
-    color: var(--error);
-    /* Đổi màu đỏ khi hover */
-}
-
-/* Header của form */
+/* 2. Header & Nút đóng */
 .post-room-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 20px;
-    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .post-room-header h1 {
     font-size: 20px;
-    color: var(--primary-dark);
+    color: #0f172a;
     margin: 0;
+    font-weight: 700;
 }
 
-/* Thanh tiến trình */
+.close-post-room {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.close-post-room:hover {
+    color: var(--primary-color);
+}
+
+/* 3. Thanh tiến trình (Steps) */
 .post-room-steps {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 500px;
-    padding: 10px;
+    width: 100%;
+    padding: 16px 24px;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .post-step {
@@ -114,60 +99,332 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    color: var(--text-secondary);
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
 }
 
 .post-step.active {
     color: var(--primary-color);
-    font-weight: 600;
 }
 
 .step-number {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background-color: var(--border);
+    background-color: #e2e8f0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 12px;
+    color: #64748b;
+    transition: all 0.3s;
 }
 
 .post-step.active .step-number {
     background-color: var(--primary-color);
-    color: var(--surface);
-}
-
-.post-step.active span {
-    font-size: 14px;
+    color: #fff;
 }
 
 .step-line {
     flex: 1;
     height: 2px;
-    background-color: var(--border);
+    background-color: #e2e8f0;
     margin: 0 16px;
+    margin-bottom: 20px;
+    /* Căn giữa theo chiều dọc */
 }
 
-/* Nội dung các bước */
+/* 4. Nội dung các bước (Grid Layout) */
 .post-room-step-content {
     display: none;
-    padding: 16px;
+    padding: 24px;
 }
 
 .post-room-step-content.active {
-    display: block;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* 2 cột */
+    gap: 20px 24px;
+    align-items: start;
 }
 
+/* Các phần tử chiếm full chiều ngang */
+.post-room-step-content.active .post-form-group:has(textarea),
+.post-room-step-content.active .post-form-group:nth-child(1),
+/* Tiêu đề */
+.post-room-step-content.active .post-form-group:nth-child(3),
+/* Địa chỉ */
+.post-room-step-content.active .water-full-width,
+.post-room-step-content.active .contact-info-box,
+.post-room-step-content.active .post-room-actions,
+.post-room-step-content.active .upload-group,
+.post-room-step-content.active .post-room-section-title {
+    grid-column: 1 / -1;
+}
+
+/* 5. Style cho các ô nhập liệu */
+.post-form-group,
+.post-room-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.post-form-group label,
+.post-room-group label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #334155;
+}
+
+.required-label::after {
+    content: " *";
+    color: var(--error);
+}
+
+/* Input & Textarea cơ bản */
+.post-form-group input,
+.post-room-group input,
+.post-form-group textarea,
+.post-room-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+    background-color: #fff;
+    color: #1e293b;
+}
+
+.post-form-group input:focus,
+.post-room-group input:focus,
+.post-form-group textarea:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+}
+
+.post-form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* 5. Chuẩn hóa các ô input */
+
+/* Chiều cao chuẩn cho mọi ô input thường (Địa chỉ, Tiêu đề...) */
+.post-form-group>input,
+.post-room-group>input {
+    height: 40px !important;
+    padding: 0 12px !important;
+    /* Chỉ padding 2 bên, bỏ trên dưới */
+    box-sizing: border-box;
+    line-height: 40px;
+}
+
+/* Khung bao ngoài của ô có đơn vị (m2, VNĐ) */
+.input-with-unit {
+    height: 40px !important;
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+/* Thẻ input nằm BÊN TRONG khung đơn vị */
+.input-with-unit input {
+    height: 100% !important;
+    padding: 0 12px !important;
+    /* Bỏ padding trên dưới để không bị đội */
+    border: none !important;
+    outline: none;
+    flex: 1;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+/* Phần chữ đơn vị (m2, VNĐ/tháng) */
+.input-with-unit span {
+    height: 100% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    background-color: #f8fafc;
+    color: #64748b;
+    font-size: 14px;
+    border-left: 1px solid #cbd5e1;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+
+/* 6. Phần Cách tính tiền nước (Radio) */
+.water-type-options {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 8px;
+    padding: 4px 0;
+}
+
+.water-type-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #334155;
+    font-weight: 500;
+}
+
+.water-type-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.water-price-group {
+    margin-top: 8px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 7. Nút điều hướng (Actions) */
 .post-room-actions {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     gap: 12px;
     margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px dashed #cbd5e1;
+    grid-column: 1 / -1;
 }
 
-.post-room-section-title {
-    font-size: 16px;
+.post-room-actions>button:only-child {
+    margin-left: auto;
+}
 
+.secondary-button {
+    background-color: #fff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.secondary-button:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+/* 9. Style cho Bước 2 (Upload ảnh) & Bước 3 (Tiện ích) */
+.post-room-section-title {
+    margin-bottom: 8px;
+}
+
+.post-room-section-title h2 {
+    font-size: 18px;
+    color: #0f172a;
+    margin: 0;
+}
+
+/* Upload Box */
+.upload-group {
+    margin-bottom: 16px;
+}
+
+.upload-title {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 14px;
+}
+
+.upload-box {
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    background-color: #f8fafc;
+    transition: all 0.2s;
+}
+
+.upload-box:hover {
+    border-color: var(--primary-color);
+    background-color: #fff7ed;
+}
+
+.upload-label {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    gap: 8px;
+}
+
+.upload-icon {
+    font-size: 28px;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.upload-label strong {
+    color: #334155;
+    font-size: 14px;
+}
+
+.upload-label small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Preview List (nếu bạn có dùng JS để hiển thị ảnh) */
+.image-preview-list {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+/* Bước 3: Tiện ích */
+#postStep3 .post-form-group {
+    grid-column: 1 / -1;
+}
+
+/* Ép nút Tiếp tục luôn nằm trên cùng và có thể click */
+#nextStep1,
+#prevStep2,
+#nextStep2,
+#prevStep3,
+#submitPostRoom {
+    position: relative;
+    z-index: 9999;
+    pointer-events: auto !important;
+    cursor: pointer;
 }

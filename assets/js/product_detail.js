@@ -22,12 +22,12 @@ document.addEventListener("DOMContentLoaded", () => {
         .then(data => {
             const roomsList = data.rooms || [];
 
-            const room = roomId 
-                ? roomsList.find(item => item.id === roomId) 
+            const room = roomId
+                ? roomsList.find(item => item.id === roomId)
                 : roomsList[0];
 
             if (!room) {
-                document.querySelector('.room-page').innerHTML = 
+                document.querySelector('.room-page').innerHTML =
                     `<h2 style="text-align:center; padding: 50px;">Không tìm thấy thông tin phòng trọ!</h2>`;
                 return;
             }
@@ -54,7 +54,7 @@ function renderRoomDetails(room) {
     document.getElementById('room-title').innerText = room.name;
     document.getElementById('room-price').innerText = `Giá: ${formatCurrency(room.price)} đ/tháng`;
     document.getElementById('room-area').innerText = `${room.area} m²`;
-    
+
     const statusEl = document.getElementById('room-status');
     statusEl.innerText = room.status.isAvailable ? "Còn phòng" : "Đã cho thuê";
     statusEl.style.color = room.status.isAvailable ? "#16a34a" : "#dc2626";
@@ -70,7 +70,7 @@ function renderRoomDetails(room) {
     const featuresList = document.getElementById('room-features');
     const u = room.utilities;
     const roomAmenities = room.amenities || [];
-    
+
     const utilitiesData = [
         {
             label: "Tiền điện:",
@@ -124,10 +124,10 @@ function renderRoomDetails(room) {
     if (room.owner) {
         const ownerName = room.owner.name;
         document.getElementById('owner-name').innerText = ownerName;
-        
+
         const words = ownerName.trim().split(" ");
-        const initials = words.length > 1 
-            ? words[0][0] + words[words.length - 1][0] 
+        const initials = words.length > 1
+            ? words[0][0] + words[words.length - 1][0]
             : ownerName.substring(0, 2);
         document.getElementById('owner-avatar').innerText = initials.toUpperCase();
 
@@ -341,7 +341,7 @@ function setupBookingModal(room) {
         document.getElementById('booking-room-id').value = `#${room.id}`;
         document.getElementById('booking-owner-name').value = room.owner ? room.owner.name : 'Chủ phòng trọ';
         document.getElementById('booking-owner-phone').value = room.owner ? room.owner.phone : 'Đang cập nhật';
-        
+
         modal.classList.add('active');
     });
 

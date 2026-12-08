@@ -14,24 +14,35 @@
 <body>
     <header class="site-header">
         <!-- logo -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
         <div class="site-header-logo">
-<<<<<<< HEAD
-            <a href="index.html"><img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar" />
-=======
-            <a href="index.html"><img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png"
-                    alt="Logo Homestar" />
->>>>>>> 99bc61fda8ed1d7b811664d39b556a457a09158d
-            </a>
+            <a href="../index.html">
+                <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar" />
         </div>
+        <button class="nav-toggle"><i class="fa-solid fa-bars"></i></button>
         <!-- Menu -->
         <nav class="site-nav">
             <ul>
-                <li><a href="../index.html">Trang chủ</a></li>
+                <li><a href="../index.html" class="active">Trang chủ</a></li>
                 <li><a href="products.html">Tìm phòng</a></li>
                 <li><a href="blogs.html">Tin tức</a></li>
-                <li><a href="calculator.html">Tính chi phí</a></li>
-                <li><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
-                <li><a href="register.html" class="btn active">Đăng ký</a></li>
+                <li>
+                    <a href="calculator.html">Tính chi phí</a>
+                </li>
+                <!-- chua dang nhap -->
+                <li class="guest">
+                    <a href="login.html" class="btn btn-outline">Đăng nhập</a>
+                </li>
+                <li class="guest">
+                    <a href="register.html" class="btn">Đăng ký</a>
+                </li>
+                <!-- đã đăng nhập -->
+                <li class="user">
+                    <a href="account.html" class="account-link">
+                        <i class="fa-regular fa-circle-user"></i>
+                        <span>Tài khoản</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -53,11 +64,11 @@
                 </div>
                 <div class="form-group">
                     <label for="registerPassword">Mật khẩu</label>
-                    <input type="text" id="registerPassword" placeholder="Nhập mật khẩu" required>
+                    <input type="password" id="registerPassword" placeholder="Nhập mật khẩu" required>
                 </div>
                 <div class="form-group">
                     <label for="registerConfirmPassword">Xác nhận mật khẩu</label>
-                    <input type="text" id="registerConfirmPassword" placeholder="Xác nhận mật khẩu" required>
+                    <input type="password" id="registerConfirmPassword" placeholder="Xác nhận mật khẩu" required>
                 </div>
                 <div class="form-group">
                     <label>Vai trò</label>
@@ -123,8 +134,8 @@
         </div>
     </footer>
 
-    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/main.js"></script>
 </body>
-
 
 </html>

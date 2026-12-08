@@ -259,6 +259,7 @@ h1,h2,h3,h4,h5,h6{
     font-size: 22px;
     color: var(--btn);
 }
+
 /* FOOTER */
 .site-footer {
     display: flex;
@@ -446,6 +447,28 @@ h1,h2,h3,h4,h5,h6{
     font-size: 24px;
     color: var(--primary-dark);
     cursor: pointer;
+}
+
+/* nut quay lai dau trang */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--btn);
+    color: var(--surface);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px var(--primary-dark);
+    text-decoration: none;
+}
+.back-to-top.show {
+    display: flex;
 }
 
 /* Mobile */

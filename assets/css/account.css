@@ -1,8 +1,10 @@
 .account-page {
     width: 100%;
-    max-width: 1400px;
+    max-width: 1500px;
+    margin: 0 auto;
     padding: 24px;
     background-color: var(--background);
+
 }
 
 /* TRANG DASHBOARD */
@@ -67,7 +69,7 @@
 }
 
 .account-menu a.active {
-    background-color: var(--primary-light);
+    background-color: white;
     color: var(--primary-color);
 }
 
@@ -88,6 +90,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 24px;
+    padding: 0 24px;
 }
 
 .dashboard-header h1 {
@@ -123,10 +126,11 @@
     justify-content: start;
     column-gap: 5px;
     margin-bottom: 24px;
+    padding: 0 24px;
 }
 
 .stat-card {
-    background-color: #fbf2d7cd;
+    background-color: #c8eeff;
     /* #cdd5dfcd #daecffcd */
     padding: 20px;
     border-radius: 12px;
@@ -189,6 +193,54 @@
     overflow: hidden;
 }
 
+.management-room-link {
+    text-decoration: none;
+    /* Bỏ gạch chân */
+    color: inherit;
+    /* Giữ nguyên màu chữ */
+    display: flex;
+    /* Để căn chỉnh giống cũ */
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    /* Đẩy nút Sửa/Xóa sang phải */
+    cursor: pointer;
+}
+
+/* Hiệu ứng khi di chuột vào phòng */
+.management-room-link:hover {
+    background-color: #f8fafc;
+    transition: background-color 0.2s ease;
+}
+
+/* Link bao ngoài thẻ phòng */
+.room-card-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Thẻ phòng */
+.room-card {
+    width: 100%;
+    height: 100%;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hiệu ứng khi di chuột */
+.room-card-link:hover .room-card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #cbd5e1;
+}
+
+/* Ảnh phòng */
 .room-image {
     width: 100%;
     height: 140px;
@@ -201,6 +253,7 @@
     object-fit: cover;
 }
 
+/* Thông tin phòng */
 .room-info {
     padding: 12px;
 }
@@ -210,7 +263,6 @@
     color: var(--primary-dark);
     margin-bottom: 4px;
     white-space: nowrap;
-    /* Không cho phép xuống dòng */
     overflow: hidden;
     text-overflow: ellipsis;
 }
@@ -220,10 +272,8 @@
     color: var(--text-secondary);
     margin-bottom: 8px;
     white-space: nowrap;
-    /* Không cho phép xuống dòng */
     overflow: hidden;
     text-overflow: ellipsis;
-    /* Hiện dấu "..." ở cuối */
 }
 
 /* Nút bỏ yêu thích (màu đỏ nhạt) trong Phòng yêu thích của tenant*/
@@ -508,4 +558,745 @@
     background: var(--surface);
     border-radius: 6px;
     cursor: pointer;
+}
+
+
+/* ========================================
+   MODAL ĐẶT LỊCH XEM PHÒNG
+======================================== */
+.contact-button {
+    cursor: pointer;
+}
+
+.booking-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.booking-modal-overlay.active {
+    display: flex;
+}
+
+.booking-modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.booking-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.booking-modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--primary-dark);
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    font-size: 26px;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.close-modal-btn:hover {
+    color: #ef4444;
+}
+
+/* Khung thông tin tự động điền */
+.booking-auto-info {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.booking-form h4 {
+    margin: 0 0 12px 0;
+    font-size: 15px;
+    color: var(--primary-dark);
+}
+
+.auto-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.auto-info-grid .full-width {
+    grid-column: span 2;
+}
+
+.booking-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.auto-info-grid .form-group {
+    margin-bottom: 0;
+}
+
+.booking-form label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.booking-form .required {
+    color: #ef4444;
+}
+
+.booking-form input,
+.booking-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.booking-form input[readonly] {
+    background-color: #e2e8f0;
+    color: #334155;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.booking-form input:focus:not([readonly]),
+.booking-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.submit-booking-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    background: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.submit-booking-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* ĐỒNG NHẤT GIAO DIỆN Ô PHÒNG TRONG DASHBOARD GIỐNG TRANG CHỦ */
+
+/* Khung chứa thẻ phòng: Chia 4 cột đều nhau trên màn hình lớn */
+#tenantFavoriteList,
+#tenantFavoriteOverview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+/* Đảm bảo ảnh to như trang chủ */
+#tenantFavoriteList .card img,
+#tenantFavoriteOverview .card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Ẩn các thẻ lịch hẹn đã bị xóa */
+.appointment-card[style*="display: none"] {
+    display: none !important;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.account-page {
+    flex: 1;
+    /* Tự động giãn nở chiếm hết khoảng trống còn lại, đẩy footer xuống dưới */
+}
+
+/* RESPONSIVE CHO TRANG ACCOUNT */
+
+/* --- 1. TABLET (Màn hình dưới 1032px) --- */
+@media (max-width: 1032px) {
+    .account-page {
+        padding: 16px;
+    }
+
+    .account-dashboard {
+        grid-template-columns: 200px minmax(0, 1fr);
+        column-gap: 16px;
+    }
+
+    /* Thu gọn sidebar */
+    .account-sidebar {
+        padding: 16px 12px;
+    }
+
+    .dashboard-header {
+        padding: 0;
+    }
+
+    .dashboard-statistics {
+        padding: 0;
+        display: flex;
+        gap: 12px;
+    }
+
+    .stat-card {
+        width: 180px;
+        max-width: 100%;
+    }
+
+    .dashboard-block {
+        padding: 20px;
+    }
+
+    /* Form thông tin chuyển thành 2 cột */
+    .profile-card {
+        flex-direction: row;
+        /* Để ảnh đại diện bên trái, form bên phải */
+        align-items: flex-start;
+        /* Căn lên trên */
+        text-align: left;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .profile-form {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    /* Tạo grid cho từng dòng: 120px cho nhãn, còn lại cho ô nhập */
+    .profile-form .form-group {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        align-items: center;
+        /* Căn giữa nhãn và ô nhập */
+        gap: 12px;
+    }
+
+    /* Chỉnh lại nhãn cho thẳng hàng */
+    .profile-form .form-group label {
+        margin-bottom: 0;
+        text-align: left;
+    }
+
+    /* Nút bấm chiếm toàn bộ chiều rộng */
+    .profile-form .primary-button,
+    .profile-form .logout-button {
+        grid-column: 1 / -1;
+    }
+
+    /* Danh sách phòng yêu thích / quản lý */
+    .room-list {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    #tenantFavoriteList,
+    #tenantFavoriteOverview {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+
+    /* Modal đặt lịch */
+    .booking-modal {
+        max-width: 90%;
+    }
+}
+
+/* --- 2. MOBILE (Màn hình dưới 576px) --- */
+@media (max-width: 576px) {
+
+    /* 1. ÉP TOÀN BỘ TRANG KHÔNG BỊ TRÀN */
+    html,
+    body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        /* Cấm tràn ngang */
+        margin: 0;
+        padding: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box !important;
+        /* Ép padding không cộng dồn chiều rộng */
+    }
+
+    /* Header & Footer */
+    .site-header,
+    .site-footer {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        left: 0;
+        right: 0;
+    }
+
+    .account-page {
+        padding: 10px !important;
+        /* Lề đều 2 bên */
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .account-dashboard {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    /* 2. SIDEBAR (Khối xanh) */
+    .account-sidebar {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .sidebar-user {
+        justify-content: flex-start;
+        margin-bottom: 12px;
+        padding: 0;
+    }
+
+    /* Menu cuộn ngang, không bị cắt chữ */
+    .account-menu {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 8px;
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .account-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .account-menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 8px 14px;
+        font-size: 13px;
+        background-color: rgba(255, 255, 255, 0.6);
+        border-radius: 20px;
+    }
+
+    .account-menu a.active {
+        background-color: white;
+        color: var(--primary-color);
+    }
+
+    /* 3. LỊCH HẸN (Sửa lỗi mất nút Xóa) */
+    .appointment-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+        gap: 12px;
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 12px;
+    }
+
+    .appointment-card>div:first-child {
+        width: 100%;
+    }
+
+    .appointment-actions {
+        display: flex;
+        flex-wrap: wrap;
+        /* Cho phép xuống dòng nếu không đủ chỗ */
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        margin-top: 8px;
+        padding-top: 12px;
+        border-top: 1px dashed #cbd5e1;
+    }
+
+    .appointment-actions .status {
+        margin-right: auto;
+        /* Đẩy trạng thái sang trái */
+    }
+
+    /* Đảm bảo nút Xóa luôn hiển thị bên phải */
+    .appointment-actions .btn-delete {
+        margin-left: 0;
+        /* Bỏ margin-left auto cũ để không bị đẩy ra ngoài */
+        display: inline-block;
+    }
+
+    .dashboard-block,
+    .account-section {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 16px !important;
+        box-sizing: border-box !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* 4. THÔNG TIN CÁ NHÂN (Sửa lỗi ảnh lệch và form bị bóp) */
+    .profile-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 16px;
+    }
+
+    .profile-avatar img {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 16px;
+        display: block;
+    }
+
+    .profile-form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .profile-form .form-group {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-form .form-group label {
+        width: 100%;
+        text-align: left;
+        margin-bottom: 6px;
+    }
+
+    .profile-form .form-group input,
+    .profile-form .form-group textarea {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .profile-form .primary-button,
+    .profile-form .logout-button {
+        width: 100%;
+    }
+
+    /* 5. PHÒNG YÊU THÍCH & THỐNG KÊ */
+    .dashboard-statistics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 0;
+        width: 100%;
+    }
+
+    .stat-card {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .room-list,
+    #tenantFavoriteList,
+    #tenantFavoriteOverview {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 0;
+        width: 100%;
+    }
+
+    .card-wrap {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+
+    .card-wrap img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .card-body {
+        padding: 12px;
+    }
+}
+
+/* =========================================================
+   BỔ SUNG CHO GIAO DIỆN CHỦ TRỌ (LANDLORD)
+   (Chỉ thêm mới, không sửa code cũ)
+   ========================================================= */
+
+/* --- TABLET (Dưới 1032px) --- */
+@media (max-width: 1032px) {
+
+    /* 1. QUẢN LÝ PHÒNG: Chỉ chia 1 cột trên Tablet để đủ chỗ cho chữ */
+    .management-list {
+        display: flex;
+        flex-direction: column;
+        /* Xếp dọc 1 cột thay vì 2 cột */
+        gap: 16px;
+    }
+
+    .management-room {
+        display: flex;
+        flex-direction: row;
+        /* Ảnh bên trái, chữ bên phải */
+        align-items: flex-start;
+        padding: 16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .management-room-link {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .management-room-image {
+        width: 140px;
+        /* Cố định kích thước ảnh */
+        flex-shrink: 0;
+    }
+
+    .management-room-image img {
+        width: 100%;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .management-room-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .management-room-info h3 {
+        font-size: 16px;
+        white-space: normal;
+        word-wrap: break-word;
+        margin-bottom: 6px;
+    }
+
+    .management-room-info p {
+        font-size: 14px;
+        white-space: normal;
+        word-wrap: break-word;
+        margin-bottom: 4px;
+    }
+
+    .management-actions {
+        display: flex;
+        flex-direction: column;
+        /* Nút Sửa/Xóa xếp dọc bên phải */
+        gap: 8px;
+        margin-left: 16px;
+        align-self: center;
+        /* Căn giữa theo chiều dọc */
+    }
+
+    .management-actions button {
+        padding: 6px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+
+/* --- MOBILE (Dưới 576px) --- */
+@media (max-width: 576px) {
+
+    /* 1. Sidebar */
+    .account-sidebar {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-statistics {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card p {
+        font-size: 14px;
+    }
+
+    .stat-card strong {
+        font-size: 18px;
+    }
+
+    /* 2. QUẢN LÝ PHÒNG: SỬA LỖI BÓP NGHẸT CHỮ */
+    .management-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .management-room {
+        display: flex;
+        flex-direction: column;
+        /* Xếp dọc: Ảnh trên, chữ dưới */
+        padding: 16px;
+        border-radius: 12px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .management-room-link {
+        display: flex;
+        flex-direction: column;
+        /* Link cũng xếp dọc */
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .management-room-image {
+        width: 100%;
+    }
+
+    .management-room-image img {
+        width: 100%;
+        height: 180px;
+        /* Ảnh to rõ */
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .management-room-info {
+        margin-top: 12px;
+        width: 100%;
+    }
+
+    .management-room-info h3 {
+        font-size: 16px;
+        white-space: normal;
+        word-wrap: break-word;
+        margin-bottom: 6px;
+    }
+
+    .management-room-info p {
+        font-size: 13px;
+        white-space: normal;
+        word-wrap: break-word;
+        margin-bottom: 4px;
+    }
+
+    /* Các nút Sửa/Xóa nằm ngang bên dưới */
+    .management-actions {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        margin-top: 12px;
+        width: 100%;
+    }
+
+    .management-actions button {
+        flex: 1;
+        /* 2 nút chia đều 50% */
+        padding: 8px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    /* 3. Lịch hẹn */
+    .appointment-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .appointment-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed #cbd5e1;
+    }
+
+    /* 4. Form đăng phòng */
+    .post-room-section>div.post-room-modal-content {
+        max-width: 95%;
+        max-height: 95vh;
+        padding: 12px;
+    }
+
+    .post-room-steps {
+        padding: 12px 0;
+    }
+
+    .post-step span {
+        font-size: 11px;
+    }
 }

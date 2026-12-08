@@ -8,22 +8,30 @@
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header class="site-header">
+     <!-- HEADER -->
+    <header class ="site-header">
         <div class="site-header-logo">
             <a href="../index.html">
                 <img src="../assets/images/common/Logo HomeStar Ngôi Nhà Sao.png" alt="Logo Homestar">
             </a>
         </div>
-
+        <button class="nav-toggle"><i class="fa-solid fa-bars"></i></button>
         <nav class="site-nav">
             <ul>
                 <li><a href="../index.html">Trang chủ</a></li>
-                <li><a href="products.html" class="active">Tìm phòng</a></li>
+                <li><a href="products.html">Tìm phòng</a></li>
                 <li><a href="blogs.html">Tin tức</a></li>
                 <li><a href="calculator.html">Tính chi phí</a></li>
-                <li><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
-                <li><a href="register.html" class="btn">Đăng ký</a></li>
+                <!-- chưa đăng nhập -->
+                <li class="guest"><a href="login.html" class="btn btn-outline">Đăng nhập</a></li>
+                <li class="guest"><a href="register.html" class="btn">Đăng ký</a></li>
+                <!-- đã đăng nhập -->
+                <li class="user">
+                    <a href="account_landlord.html" class="account-link">
+                        <i class="fa-regular fa-circle-user"></i>
+                        <span>Tài khoản</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -52,7 +60,7 @@
                             Hiện nay, người có nhu cầu thuê phòng thường tìm thông tin thông qua các hội nhóm mạng xã hội, website đăng tin, môi giới hoặc người quen. Người thuê phải tự tìm kiếm và liên hệ với nhiều tin đăng khác nhau để hỏi về giá, diện tích, vị trí, tiện ích và tình trạng phòng. Điều này khiến quá trình tìm kiếm phụ thuộc vào nhiều nguồn thông tin và mất khá nhiều thời gian. Cách tìm phòng hiện tại còn tồn tại nhiều hạn chế như thông tin bị phân tán, khó lọc và so sánh các phòng theo nhu cầu cá nhân, khó xác định chính xác vị trí phòng và khó tính toán tổng chi phí thực tế. Ngoài ra, người có ngân sách hạn chế có nhu cầu ở ghép nhưng việc tìm người phù hợp còn khó khăn. Người thuê cũng cần thận trọng với những thông tin không đầy đủ hoặc không chính xác trên các tin đăng.
                         </p>
                         <p>
-                            Từ những hạn chế trên, thị trường cần một nền tảng tập trung thông tin phòng trọ và tạo sự kết nối thuận tiện giữa người tìm phòng và người cho thuê. Nền tảng cần cung cấp thông tin phòng đầy đủ, rõ ràng và dễ tìm kiếm, đồng thời có các công cụ hỗ trợ lọc, sắp xếp, xem vị trí và đánh giá chi phí để người thuê dễ dàng lựa chọn. Bên cạnh đó, nền tảng cần có cơ chế đăng và quản lý tin phòng, tiếp nhận liên hệ và đặt lịch xem phòng để đáp ứng nhu cầu của người cho thuê. Việc tích hợp chức năng tìm người ở ghép và các kênh liên hệ sẽ giúp quá trình tìm kiếm, lựa chọn và kết nối giữa hai bên thuận tiện, hiệu quả hơn.
+                            Từ những hạn chế trên, thị trường cần một nền tảng tập trung thông tin phòng trọ và tạo sự kết nối thuận tiện giữa người tìm phòng và người cho thuê. Nền tảng cần cung cấp thông tin phòng đầy đủ, rõ ràng và dễ tìm kiếm, đồng thời có các công cụ hỗ trợ lọc, sắp xếp, xem vị trí và đánh giá chi phí để người thuê dễ dàng lựa chọn. Bên cạnh đó, nền tảng cần có cơ chế đăng và quản lý tin phòng, tiếp nhận liên hệ và đặt lịch xem phòng để đáp ứng nhu cầu của người cho thuê. Việc tích hợp liên hệ sẽ giúp quá trình tìm kiếm, lựa chọn và kết nối giữa hai bên thuận tiện, hiệu quả hơn.
                         </p>
                     </li>
 
@@ -101,13 +109,13 @@
                                 <tr>
                                     <td>2</td>
                                     <td>Đỗ Thị Dung</td>
-                                    <td>27A4043</td>
+                                    <td>27A4043278</td>
                                     <td>Thành viên</td>
                                 </tr>
                                 <tr>
                                     <td>3</td>
                                     <td>Ngô Thị Quỳnh</td>
-                                    <td>27A40433</td>
+                                    <td>27A4043342</td>
                                     <td>Thành viên</td>
                                 </tr>
                                 <tr>
@@ -161,6 +169,10 @@
             <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
+    <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
+    
+    <!-- JAVASCRIPT MAIN -->
+    <script src="../assets/js/main.js" defer></script>
 
 </body>
 </html>

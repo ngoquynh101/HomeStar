@@ -229,6 +229,7 @@
         "daydunoithat",
         "khongchungchu",
         "vesinhkhepkin",
+        "gacxep",
         "thangmay",
         "bancong",
         "baove"
@@ -294,6 +295,7 @@
         "daydunoithat",
         "khongchungchu",
         "vesinhkhepkin",
+        "gacxep",
         "thangmay",
         "bancong",
         "baove"
@@ -501,8 +503,7 @@
         "thangmay",
         "bancong",
         "baove",
-        "doxe",
-        "gacxep"
+        "doxe"
       ],
 
       "location": {
@@ -571,8 +572,7 @@
         "vesinhkhepkin",
         "thangmay",
         "bancong",
-        "doxe",
-        "gacxep"
+        "doxe"
       ],
 
       "location": {
