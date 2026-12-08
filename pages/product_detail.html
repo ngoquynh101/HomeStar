@@ -39,23 +39,37 @@
             <span id="breadcrumb-title">Chi tiết phòng</span>
         </nav>
         <!-- KHU VỰC ẢNH -->
-<!-- THƯ VIỆN ẢNH PHÒNG TRỌ -->
-<section class="room-gallery" aria-label="Thư viện ảnh phòng trọ">
+        <!-- THƯ VIỆN ẢNH PHÒNG TRỌ -->
+        <section class="room-gallery" aria-label="Thư viện ảnh phòng trọ">
 
-    <!-- Ảnh lớn và nút chuyển ảnh -->
-    <div class="gallery-view">
         <!-- Ảnh lớn và nút chuyển ảnh -->
-    <div class="gallery-view">
-        <img id="mainRoomImage" src="" alt="Ảnh phòng trọ">
-        <span class="gallery-counter" id="galleryCounter">1 / 1</span>
-        <button class="gallery-arrow gallery-prev" type="button" aria-label="Ảnh trước">&#10094;</button>
-        <button class="gallery-arrow gallery-next" type="button" aria-label="Ảnh tiếp theo">&#10095;</button>
+        <div class="gallery-view">
+        <!-- Ảnh lớn và nút chuyển ảnh -->
+        <div class="gallery-view">
+            <img id="mainRoomImage" src="" alt="Ảnh phòng trọ">
+            <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+            <button class="gallery-arrow gallery-prev" type="button" aria-label="Ảnh trước">&#10094;</button>
+            <button class="gallery-arrow gallery-next" type="button" aria-label="Ảnh tiếp theo">&#10095;</button>
+        </div>
     </div>
-    </div>
+        <!-- LIGHTBOX XEM FULL ẢNH & VIDEO -->
+        <div class="media-lightbox" id="mediaLightbox">
+           <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Đóng">&times;</button>
+    
+           <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+
+             <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Trước">&#10094;</button>
+    
+           <div class="lightbox-content" id="lightboxContent">
+        <!-- JS sẽ tự đổ thẻ <img> hoặc <video> vào đây -->
+        </div>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Sau">&#10095;</button>
+</div>
     <!-- Đảm bảo thẻ này có mặt và đúng chính tả id="galleryThumbnails" -->
     <div class="gallery-thumbnails" id="galleryThumbnails"></div>
 </section>
-
+      
         <!-- NỘI DUNG VÀ SIDEBAR -->
         <div class="room-layout">
 
@@ -122,7 +136,6 @@
     </div>
 </section>
 
-                <!-- ĐẶC ĐIỂM -->
                <!-- ĐẶC ĐIỂM -->
 <section class="room-card">
     <h2>Đặc điểm phòng trọ</h2>
@@ -131,7 +144,7 @@
         <!-- Dữ liệu sẽ được render tự động bằng JS -->
     </ul>
 </section>
-                <!-- VỊ TRÍ -->
+
                 <!-- VỊ TRÍ -->
 <section class="room-card">
     <h2>Vị trí và bản đồ</h2>
@@ -188,17 +201,23 @@
                         Gọi điện
                     </a>
 
-                    <a class="message-button"
-                       href="account.html">
-                        Đặt lịch xem phòng
-                    </a>
+                    <button type="button"
+                            class="message-button"
+                            id="openBookingBtn">
+                            Đặt lịch xem phòng
+                    </button>
 
                     <p class="safety-note">
                         Lưu ý: Hãy xem phòng thực tế và xác minh
                         thông tin trước khi đặt cọc.
                     </p>
                 </section>
-
+                <section class="room-card similar-rooms-card">
+                    <h2>Phòng tương tự</h2>
+                    <div class="similar-rooms-list" id="similarRoomsList">
+                      <!-- JS sẽ tự đổ danh sách phòng vào đây -->
+                     </div>
+                </section>
             </aside>
 
         </div>
@@ -243,6 +262,68 @@
           <p>&copy; 2026 HomeStar. Bản quyền thuộc về nhóm Coconut.</p>
         </div>
     </footer>
+<!-- MODAL ĐẶT LỊCH XEM PHÒNG -->
+<div class="booking-modal-overlay" id="bookingModal">
+    <div class="booking-modal">
+        <div class="booking-modal-header">
+            <h3>Đặt lịch xem phòng</h3>
+            <button type="button" class="close-modal-btn" id="closeBookingBtn" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+            <!-- Khối thông tin tự động điền từ trang chi tiết -->
+            <div class="booking-auto-info">
+                <h4>Thông tin phòng & Chủ trọ</h4>
+                <div class="auto-info-grid">
+                    <div class="form-group">
+                        <label>Mã phòng</label>
+                        <input type="text" id="booking-room-id" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Chủ trọ</label>
+                        <input type="text" id="booking-owner-name" readonly>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>SĐT liên hệ chủ trọ</label>
+                        <input type="text" id="booking-owner-phone" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khối thông tin người đăng ký nhập -->
+            <h4>Thông tin người đăng ký</h4>
+            
+            <div class="form-group">
+                <label for="visitor-name">Họ và tên <span class="required">*</span></label>
+                <input type="text" id="visitor-name" placeholder="Nhập họ và tên của bạn" required>
+            </div>
+
+            <div class="form-group">
+                <label for="visitor-phone">Số điện thoại <span class="required">*</span></label>
+                <input type="tel" id="visitor-phone" placeholder="Nhập số điện thoại liên hệ" pattern="[0-9]{9,11}" required>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="visit-date">Ngày muốn xem <span class="required">*</span></label>
+                    <input type="date" id="visit-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="visit-time">Thời gian muốn xem <span class="required">*</span></label>
+                    <input type="time" id="visit-time" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="visit-note">Ghi chú</label>
+                <textarea id="visit-note" rows="3" placeholder="Ví dụ: Mình muốn hỏi thêm về chỗ để xe, giờ giấc..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-booking-btn">Đặt lịch xem phòng</button>
+        </form>
+    </div>
+</div>
 <script src="../assets/js/product_detail.js"></script>
 </body>
 </html>
