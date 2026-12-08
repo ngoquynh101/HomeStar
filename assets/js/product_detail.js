@@ -294,17 +294,24 @@ function setupSaveButton(roomId) {
     const saveBtn = document.getElementById('savePostBtn');
     if (!saveBtn) return;
 
-    let savedRooms = JSON.parse(localStorage.getItem('homestar_saved_rooms')) || [];
+    const FAV_KEY = 'tenant'; // Dùng chung key với trang chủ
+    let savedRooms = JSON.parse(localStorage.getItem(FAV_KEY)) || [];
 
     function updateButtonUI(isSaved) {
         saveBtn.classList.toggle('saved', isSaved);
         saveBtn.title = isSaved ? 'Bỏ lưu tin' : 'Lưu tin';
+        
+        // Nếu bên trong nút có icon trái tim (FontAwesome hoặc Bootstrap Icons) thì đổi trạng thái luôn
+        const icon = saveBtn.querySelector('i');
+        if (icon && icon.classList.contains('fa-heart')) {
+            icon.className = isSaved ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+        }
     }
 
     updateButtonUI(savedRooms.includes(roomId));
 
     saveBtn.addEventListener('click', () => {
-        savedRooms = JSON.parse(localStorage.getItem('homestar_saved_rooms')) || [];
+        savedRooms = JSON.parse(localStorage.getItem(FAV_KEY)) || [];
         
         if (savedRooms.includes(roomId)) {
             savedRooms = savedRooms.filter(id => id !== roomId);
@@ -314,7 +321,7 @@ function setupSaveButton(roomId) {
             updateButtonUI(true);
         }
 
-        localStorage.setItem('homestar_saved_rooms', JSON.stringify(savedRooms));
+        localStorage.setItem(FAV_KEY, JSON.stringify(savedRooms));
     });
 }
 
