@@ -2,6 +2,29 @@
 // Bước 1: Tạo biến lưu danh sách phòng
 let danhSachPhong = []; //let: khai báo biến có thể thay đổi giá trị
 
+// KEY LƯU DANH SÁCH PHÒNG YÊU THÍCH
+const FAV_KEY = "tenant";
+// LẤY DANH SÁCH PHÒNG YÊU THÍCH
+function getFavorites() {
+    const saved = localStorage.getItem(FAV_KEY);
+    return saved ? JSON.parse(saved) : [];
+}
+// THÊM HOẶC BỎ PHÒNG KHỎI DANH SÁCH YÊU THÍCH
+function toggleFavorite(id) {
+    const danhSachYeuThich = getFavorites();
+    const viTri = danhSachYeuThich.indexOf(id);
+
+    if (viTri === -1) {
+        danhSachYeuThich.push(id);
+    } else {
+        danhSachYeuThich.splice(viTri, 1);
+    }
+
+    localStorage.setItem(FAV_KEY, JSON.stringify(danhSachYeuThich));
+
+    return viTri === -1;
+}
+
 // CÁC BIẾN QUẢN LÝ PHÂN TRANG
 let soPhongMoiTrang = 6;  // Số phòng hiển thị trên mỗi trang
 let trangHienTai = 1;     // Trang đang được chọn
@@ -145,11 +168,13 @@ function hienThiDanhSachPhong(danhSach) {
         const theChuaPhong = document.createElement("div");
 
         // Thêm các class Bootstrap
-        theChuaPhong.className = "col-12 col-md-6 col-lg-4 mb-4";
+        theChuaPhong.className = "col-12 col-md-6 col-lg-4 mb-4 card-wrap";
 
         // Tạo nội dung HTML cho thẻ phòng
+        // Kiểm tra phòng đã được yêu thích chưa
+        const daYeuThich = getFavorites().includes(phong.id);
         theChuaPhong.innerHTML = `
-            <a href="product_detail.html" class="card-link">
+            <a href="product_detail.html?id=${phong.id}" class="card-link">
                 <article class="card the-phong"
                     data-room-card
                     data-lat="${phong.location.latitude}"
@@ -174,6 +199,13 @@ function hienThiDanhSachPhong(danhSach) {
 
                 </article>
             </a>
+            <button type="button"
+                    class="fav-btn ${daYeuThich ? "active" : ""}"
+                    data-id="${phong.id}"
+                    aria-label="Yêu thích phòng"
+                    aria-pressed="${daYeuThich}">
+                <i class="${daYeuThich ? "fa-solid" : "fa-regular"} fa-heart"></i>
+            </button>
         `;
 
         // Đưa thẻ phòng vừa tạo vào danh sách
@@ -557,3 +589,21 @@ function hienThiViTriPhong() {
         `);
     });
 }
+
+// XỬ LÝ KHI NHẤN NÚT YÊU THÍCH
+document.addEventListener("click", function(e) {
+    const nutYeuThich = e.target.closest(".fav-btn");
+
+    if (!nutYeuThich) return;
+
+    const idPhong = nutYeuThich.dataset.id;
+    const daYeuThich = toggleFavorite(idPhong);
+
+    // Cập nhật giao diện trái tim
+    nutYeuThich.classList.toggle("active", daYeuThich);
+    nutYeuThich.setAttribute("aria-pressed", daYeuThich);
+
+    nutYeuThich.querySelector("i").className = daYeuThich
+        ? "fa-solid fa-heart"
+        : "fa-regular fa-heart";
+});
