@@ -774,6 +774,9 @@
                         </div>
                     </a>
                     <div class="management-actions">
+                        <button type="button" onclick="toggleRoomStatus('${escapeHTML(id)}')">
+                            ${room.status?.isAvailable ? 'Đã cho thuê' : 'Còn trống'}
+                        </button>
                         <button type="button" onclick="openEditRoom('${escapeHTML(id)}')">Sửa</button>
                         <button type="button" onclick="confirmDelete('${escapeHTML(id)}')">Xóa</button>
                     </div>
@@ -1506,6 +1509,37 @@
         });
     }
 
+    // THAY ĐỔI TRẠNG THÁI PHÒNG TRỌ
+    function toggleRoomStatus(roomId) {
+        let localRooms = readJSON(STORAGE.LANDLORD_ROOMS, []);
+        const roomIndex = localRooms.findIndex(r => String(r.id) === String(roomId));
+
+        if (roomIndex !== -1) {
+            // 1. Nếu là phòng tự đăng (đã có trong LocalStorage)
+            localRooms[roomIndex].status.isAvailable = !localRooms[roomIndex].status.isAvailable;
+            writeJSON(STORAGE.LANDLORD_ROOMS, localRooms);
+            loadLandlordData();
+        } else {
+            // 2. Nếu là phòng từ file JSON (chưa có trong LocalStorage)
+            // Ta cần tìm phòng đó trong allRooms (đã được fetch từ JSON) và lưu bản sao vào LocalStorage
+            const roomToCopy = allRoomData.find(r => String(r.id) === String(roomId));
+
+            if (roomToCopy) {
+                // Đảo ngược trạng thái của bản sao
+                roomToCopy.status = roomToCopy.status || {};
+                roomToCopy.status.isAvailable = !roomToCopy.status.isAvailable;
+
+                // Thêm bản sao này vào LocalStorage
+                localRooms.push(roomToCopy);
+                writeJSON(STORAGE.LANDLORD_ROOMS, localRooms);
+
+                loadLandlordData();
+            } else {
+                alert("Không tìm thấy thông tin phòng để đổi trạng thái!");
+            }
+        }
+    }
+
     // 12. CÔNG KHAI HÀM ĐƯỢC GỌI TỪ HTML INLINE
     window.loadLandlordData = loadLandlordData;
     window.renderTenantFavorites = renderTenantFavorites;
@@ -1515,6 +1549,7 @@
     window.openEditRoom = openEditRoom;
     window.confirmDelete = confirmDelete;
     window.filterRooms = filterRooms;
+    window.toggleRoomStatus = toggleRoomStatus;
     window.logout = logout;
 
     // Đăng ký xử lý nút bỏ yêu thích sau khi DOM sẵn sàng.

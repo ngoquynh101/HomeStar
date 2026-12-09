@@ -765,6 +765,16 @@ body {
     /* Tự động giãn nở chiếm hết khoảng trống còn lại, đẩy footer xuống dưới */
 }
 
+.management-actions button:first-child {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+
+.management-actions button:first-child:hover {
+    background-color: #e2e8f0;
+}
+
 /* RESPONSIVE CHO TRANG ACCOUNT */
 
 /* --- 1. TABLET (Màn hình dưới 1032px) --- */

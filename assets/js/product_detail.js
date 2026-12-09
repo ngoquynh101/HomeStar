@@ -20,10 +20,18 @@ document.addEventListener("DOMContentLoaded", () => {
             return response.json();
         })
         .then(data => {
-            const roomsList = data.rooms || [];
+            // 1. Lấy danh sách phòng từ file JSON
+            const jsonRooms = data.rooms || [];
 
+            // 2. Lấy danh sách phòng do chủ trọ tự đăng từ LocalStorage
+            const localRooms = JSON.parse(localStorage.getItem("landlord_rooms")) || [];
+
+            // 3. Gộp 2 danh sách lại
+            const roomsList = [...jsonRooms, ...localRooms];
+
+            // 4. Tìm phòng theo ID
             const room = roomId
-                ? roomsList.find(item => item.id === roomId)
+                ? roomsList.find(item => String(item.id) === String(roomId))
                 : roomsList[0];
 
             if (!room) {
@@ -33,10 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             renderRoomDetails(room);
-            setupGallery(room.media);
+            setupGallery(room.media.images);
             setupSaveButton(room.id);
             setupBookingModal(room);
-            renderSimilarRooms(room, roomsList);
         })
         .catch(error => {
             console.error("Lỗi tải dữ liệu phòng:", error);
