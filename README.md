@@ -45,13 +45,12 @@
 - Git
 - Google 
 
-## 5. Phân công 
-
-## 6. Hướng dẫn chạy
+## 5. Hướng dẫn chạy
     1. Clone repository về máy
     2. Mở thư mục HomeStar bằng Visual Studio Code
     3. Mở file index.html
     4. Chạy bằng Live Server
     5. Truy cập website trên trình duyệt
 
-## 7. Link demo
+## 6. Link demo
+https://resplendent-medovik-f70b90.netlify.app/
